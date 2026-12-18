@@ -13,114 +13,113 @@
 /* ============================================================================
    1. CẤU HÌNH BIỂU PHÍ TÁCH RIÊNG CHO TỪNG ỨNG DỤNG VÍ (WALLET_FEE_CONFIGS)
    ----------------------------------------------------------------------------
-   QUAN TRỌNG: Toàn bộ con số bên dưới là SỐ LIỆU MÔ PHỎNG (Placeholder).
-   Sau khi kiểm chứng trực tiếp bằng ảnh chụp màn hình từ biểu phí chính thức
-   của MoMo / ShopeePay / ZaloPay, bạn chỉ cần thay thế trực tiếp các giá trị
-   số trong từng khối ví bên dưới.
+   Số liệu cập nhật năm 2026 từ nguồn công bố chính thức (kiểm tra 18/12/2026):
+   - MoMo (momo.vn, tpb.vn): Phí dịch vụ 33.000đ/tháng (từ 01/05/2026),
+     phí chuyển đổi trả góp 3% × số tiền × số kỳ, phí chậm trả 5,25%–21%.
+   - ShopeePay SPayLater (help.shopee.vn, shopeepay.vn): Phí duy trì 0đ,
+     phí chuyển đổi từ 2,95%/kỳ (đã gồm VAT), phí chậm trả cố định 30.000đ/kỳ.
+   - ZaloPay Tài khoản Trả Sau / Trả Góp CIMB (zalopay.vn, cimbbank.com.vn):
+     Phí quản lý 20.000đ/kỳ sao kê, lãi trả góp tham khảo ~3%/tháng trên dư nợ
+     giảm dần (chưa có % chuyển đổi cố định cho từng mốc), phí chậm trả phân bậc
+     30.000–129.000đ + lãi quá hạn ~0,17%/ngày.
 
-   MỞ RỘNG DỄ DÀNG: Để thêm ví thứ 4 (ví dụ: Viettel Money, VNPay...), bạn chỉ
-   cần sao chép một khối đối tượng ví và thêm vào WALLET_FEE_CONFIGS — giao
-   diện so sánh và logic đề xuất sẽ tự động nhận diện.
+   MỞ RỘNG DỄ DÀNG: Để thêm ví thứ 4 (Viettel Money, VNPay...), chỉ cần thêm
+   một khối đối tượng tương tự vào WALLET_FEE_CONFIGS.
    ============================================================================ */
 const WALLET_FEE_CONFIGS = {
-  // 1) MoMo — Ví Trả Sau
+  // 1) MoMo — Ví Trả Sau (TPBank / MBV)
   momo: {
     id: 'momo',
     name: 'MoMo',
     productName: 'Ví Trả Sau',
     color: '#A50064', // Màu nhận diện hồng đậm MoMo
 
-    // [THAY SỐ THẬT] Phí duy trì/quản lý dịch vụ hàng tháng khi phát sinh dư nợ (VNĐ/tháng)
-    monthlyMaintenanceFee: 20000,
+    // Phí dịch vụ 33.000 VNĐ/tháng khi phát sinh giao dịch (áp dụng từ 01/05/2026)
+    monthlyMaintenanceFee: 33000,
 
-    // [THAY SỐ THẬT] Tỷ lệ phí chuyển đổi trả góp tính trên giá trị món đồ (0.036 = 3,6%)
+    // Công thức chính thức: 3% × Số tiền chuyển đổi × Số kỳ
+    conversionModel: 'flat_rate',
     conversionFeeRates: {
-      3: 0.036,  // Kỳ hạn 3 tháng (mô phỏng)
-      6: 0.068,  // Kỳ hạn 6 tháng (mô phỏng)
-      12: 0.125, // Kỳ hạn 12 tháng (mô phỏng)
+      3: 0.09,  // 3% × 3 kỳ = 9%
+      6: 0.18,  // 3% × 6 kỳ = 18%
+      12: 0.36, // 3% × 12 kỳ = 36%
     },
+    conversionLabelNote: '3%/kỳ × số kỳ (công thức công bố)',
 
-    // [THAY SỐ THẬT] Phí phạt chậm trả cố định tối thiểu khi quá hạn > 0 ngày (VNĐ)
-    latePaymentBaseFee: 50000,
+    // Cơ chế phạt chậm trả theo bậc % trên khoản quá hạn: 1-4 ngày (5,25%), 5-9 ngày (10,5%), 10-14 ngày (15,75%), >=15 ngày (21%)
+    lateFeeMode: 'momo_tiered_percent',
+    latePaymentBaseFee: 0,
+    latePaymentDailyRate: 0,
 
-    // [THAY SỐ THẬT] Tỷ lệ lãi/phí phạt quá hạn mỗi ngày trên kỳ đến hạn (0.0014 = 0,14%/ngày)
-    latePaymentDailyRate: 0.0014,
+    // Hạn mức rút tiền miễn phí về ngân hàng liên kết
+    freeWithdrawalLimit: 'Miễn phí tối đa 10 lần & 30 triệu/tháng (vượt mức 0,5%)',
 
-    // [THAY SỐ THẬT] Thông tin hạn mức rút tiền miễn phí (ghi chú tham khảo từ biểu phí ví)
-    freeWithdrawalLimit: '[Chờ điền hạn mức rút miễn phí đã kiểm chứng]',
-
-    // Nhóm nhu cầu phù hợp nhất ('ecommerce' | 'daily' | 'transfer')
     primaryNeed: 'daily',
-
-    // Điểm mạnh & điểm cần lưu ý hiển thị trong thẻ và khung đề xuất
     strength: 'Thanh toán hóa đơn, ăn uống, hệ sinh thái rộng',
-    caution: 'Phí duy trì khi phát sinh dư nợ',
+    caution: 'Phí dịch vụ 33.000đ/tháng (từ 01/05/2026) & phí chậm trả bậc 5,25%–21%',
   },
 
-  // 2) ShopeePay — SPayLater
+  // 2) ShopeePay — SPayLater (TPBank / VPBank)
   shopeepay: {
     id: 'shopeepay',
     name: 'ShopeePay',
     productName: 'SPayLater',
     color: '#EE4D2D', // Màu nhận diện cam ShopeePay
 
-    // [THAY SỐ THẬT] Phí duy trì hàng tháng (VNĐ/tháng — mô phỏng 0đ, phí tập trung vào phí chuyển đổi)
+    // Miễn phí duy trì hàng tháng (0 VNĐ)
     monthlyMaintenanceFee: 0,
 
-    // [THAY SỐ THẬT] Tỷ lệ phí chuyển đổi trả góp theo từng kỳ hạn (0.045 = 4,5%)
+    // Phí chuyển đổi từ 2,95%/kỳ (đã gồm VAT) cho các kỳ hạn trả góp nhiều kỳ
+    conversionModel: 'flat_rate',
     conversionFeeRates: {
-      3: 0.045,  // Kỳ hạn 3 tháng (mô phỏng)
-      6: 0.088,  // Kỳ hạn 6 tháng (mô phỏng)
-      12: 0.165, // Kỳ hạn 12 tháng (mô phỏng)
+      3: 0.0885, // Từ 2,95% × 3 kỳ = 8,85%
+      6: 0.177,  // Từ 2,95% × 6 kỳ = 17,7%
+      12: 0.354, // Từ 2,95% × 12 kỳ = 35,4%
     },
+    conversionLabelNote: 'Từ 2,95%/kỳ (đã gồm VAT)',
 
-    // [THAY SỐ THẬT] Phí phạt chậm trả cố định khi quá hạn > 0 ngày (VNĐ)
+    // Phí chậm thanh toán cố định 30.000 VNĐ/kỳ (từ ngày trễ thứ 1 + đóng băng tài khoản)
+    lateFeeMode: 'fixed_per_period',
     latePaymentBaseFee: 30000,
+    latePaymentDailyRate: 0,
 
-    // [THAY SỐ THẬT] Tỷ lệ lãi/phí phạt quá hạn mỗi ngày (0.0020 = 0,20%/ngày)
-    latePaymentDailyRate: 0.002,
+    freeWithdrawalLimit: 'Miễn phí rút về ngân hàng liên kết (tối đa 10 triệu/lần)',
 
-    // [THAY SỐ THẬT] Thông tin hạn mức rút tiền miễn phí
-    freeWithdrawalLimit: '[Chờ điền hạn mức rút miễn phí đã kiểm chứng]',
-
-    // Nhóm nhu cầu phù hợp nhất
     primaryNeed: 'ecommerce',
-
-    strength: 'Mua sắm Shopee, nhiều voucher giảm giá',
-    caution: 'Phí chuyển đổi trả góp theo từng kỳ hạn',
+    strength: 'Mua sắm Shopee, nhiều voucher giảm giá, 0đ phí duy trì',
+    caution: 'Phí chuyển đổi từ 2,95%/kỳ & đóng băng tài khoản ngay khi trễ hạn',
   },
 
-  // 3) ZaloPay — Tài khoản Trả Sau
+  // 3) ZaloPay — Tài khoản Trả Sau / Trả Góp (CIMB Bank)
   zalopay: {
     id: 'zalopay',
     name: 'ZaloPay',
     productName: 'Tài khoản Trả Sau',
     color: '#0068FF', // Màu nhận diện xanh dương ZaloPay
 
-    // [THAY SỐ THẬT] Phí duy trì hàng tháng khi phát sinh dư nợ (VNĐ/tháng)
-    monthlyMaintenanceFee: 15000,
+    // Phí quản lý/dịch vụ 20.000 VNĐ/kỳ sao kê khi có phát sinh giao dịch hoặc dư nợ
+    monthlyMaintenanceFee: 20000,
 
-    // [THAY SỐ THẬT] Tỷ lệ phí chuyển đổi trả góp theo từng kỳ hạn (0.032 = 3,2%)
+    // Chưa có % chuyển đổi cố định cho từng mốc; tính tham khảo theo lãi trả góp CIMB ~3%/tháng dư nợ giảm dần
+    conversionModel: 'reducing_balance',
+    monthlyReducingRate: 0.03,
     conversionFeeRates: {
-      3: 0.032,  // Kỳ hạn 3 tháng (mô phỏng)
-      6: 0.062,  // Kỳ hạn 6 tháng (mô phỏng)
-      12: 0.118, // Kỳ hạn 12 tháng (mô phỏng)
+      3: 0.06,  // ~3%/tháng dư nợ giảm dần × (3+1)/2 ≈ 6,0%
+      6: 0.105, // ~3%/tháng dư nợ giảm dần × (6+1)/2 ≈ 10,5%
+      12: 0.195, // ~3%/tháng dư nợ giảm dần × (12+1)/2 ≈ 19,5%
     },
+    conversionLabelNote: 'Lãi tham khảo ~3%/tháng dư nợ giảm dần (xem app)',
 
-    // [THAY SỐ THẬT] Phí phạt chậm trả cố định khi quá hạn > 0 ngày (VNĐ)
-    latePaymentBaseFee: 40000,
+    // Phí chậm trả bậc theo dư nợ (30k / 60k / 99k / 129k) + lãi quá hạn ~0,17%/ngày
+    lateFeeMode: 'zalopay_tiered_plus_daily',
+    latePaymentBaseFee: 30000,
+    latePaymentDailyRate: 0.0017,
 
-    // [THAY SỐ THẬT] Tỷ lệ lãi/phí phạt quá hạn mỗi ngày (0.0016 = 0,16%/ngày)
-    latePaymentDailyRate: 0.0016,
+    freeWithdrawalLimit: 'Miễn phí 5 lần đầu/tháng (từ lần thứ 6: 0,5%)',
 
-    // [THAY SỐ THẬT] Thông tin hạn mức rút tiền miễn phí
-    freeWithdrawalLimit: '[Chờ điền hạn mức rút miễn phí đã kiểm chứng]',
-
-    // Nhóm nhu cầu phù hợp nhất
     primaryNeed: 'transfer',
-
     strength: 'Tích hợp sẵn trong Zalo, tiện chuyển tiền & thanh toán nhanh',
-    caution: 'Kiểm tra kỹ điều khoản phí chậm trả & hạn mức rút tiền',
+    caution: 'Phí quản lý 20.000đ/kỳ, phí trễ 30k–129k + lãi ~0,17%/ngày & miễn phí 5 lần rút/tháng',
   },
 };
 
@@ -160,6 +159,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initMobileMenu();
   initWalletHealthQuiz();
   initCostCalculator();
+  initLateFeeQuickSurvey();
 });
 
 /* ============================================================================
@@ -378,22 +378,71 @@ function initWalletHealthQuiz() {
      4) Nhu cầu sử dụng chính: ecommerce | daily (mặc định) | transfer
    ============================================================================ */
 function calculateWalletCost(wallet, principal, termMonths, delayDays) {
-  const conversionRate =
-    (wallet.conversionFeeRates && wallet.conversionFeeRates[termMonths]) || 0.065;
+  let conversionRate;
+  if (wallet.conversionModel === 'reducing_balance' && wallet.monthlyReducingRate) {
+    // Lãi suất trả góp tính trên dư nợ giảm dần: tổng tỷ lệ ≈ r × (n + 1) / 2
+    conversionRate = (wallet.monthlyReducingRate * (termMonths + 1)) / 2;
+  } else {
+    conversionRate =
+      (wallet.conversionFeeRates && wallet.conversionFeeRates[termMonths]) || 0.09;
+  }
+
   const conversionFee = principal * conversionRate;
   const maintenanceFee = (wallet.monthlyMaintenanceFee || 0) * termMonths;
   const totalConversionAndMaint = conversionFee + maintenanceFee;
 
   // Ước tính khoản góp mỗi tháng (chưa tính phạt trễ hạn)
   const monthlyPayment = (principal + totalConversionAndMaint) / termMonths;
+  const installmentBase = (principal + conversionFee) / termMonths;
 
-  // Phí phạt trễ hạn ước tính khi số ngày lương về trễ > 0
+  // Tính phí phạt trễ hạn theo đúng cơ chế công bố của từng ứng dụng
   let lateFee = 0;
+  let lateFeeExplain = 'Không phát sinh phạt khi trả đúng hạn';
+
   if (delayDays > 0) {
-    const installmentBase = (principal + conversionFee) / termMonths;
-    const dailyPenalty =
-      installmentBase * (wallet.latePaymentDailyRate || 0) * delayDays;
-    lateFee = (wallet.latePaymentBaseFee || 0) + dailyPenalty;
+    if (wallet.lateFeeMode === 'momo_tiered_percent') {
+      let tierRate = 0.0525;
+      let tierLabel = '1–4 ngày (5,25%)';
+      if (delayDays >= 15) {
+        tierRate = 0.21;
+        tierLabel = '≥15 ngày (21%)';
+      } else if (delayDays >= 10) {
+        tierRate = 0.1575;
+        tierLabel = '10–14 ngày (15,75%)';
+      } else if (delayDays >= 5) {
+        tierRate = 0.105;
+        tierLabel = '5–9 ngày (10,5%)';
+      }
+      // Tính trên khoản trả góp kỳ đến hạn bị quá hạn
+      lateFee = installmentBase * tierRate;
+      lateFeeExplain = 'Bậc trễ ' + tierLabel + ' trên khoản kỳ đến hạn';
+    } else if (wallet.lateFeeMode === 'fixed_per_period') {
+      lateFee = wallet.latePaymentBaseFee || 30000;
+      lateFeeExplain = 'Phí cố định 30.000đ/kỳ (gồm VAT) + tạm đóng băng ví';
+    } else if (wallet.lateFeeMode === 'zalopay_tiered_plus_daily') {
+      let tierFixed = 30000;
+      if (installmentBase >= 2500000) {
+        tierFixed = 129000;
+      } else if (installmentBase >= 1500000) {
+        tierFixed = 99000;
+      } else if (installmentBase >= 500000) {
+        tierFixed = 60000;
+      }
+      const dailyInterest =
+        installmentBase * (wallet.latePaymentDailyRate || 0.0017) * delayDays;
+      lateFee = tierFixed + dailyInterest;
+      lateFeeExplain =
+        'Phí bậc ' +
+        formatVND(tierFixed) +
+        ' + lãi quá hạn ~0,17%/ngày (' +
+        delayDays +
+        ' ngày)';
+    } else {
+      const dailyPenalty =
+        installmentBase * (wallet.latePaymentDailyRate || 0) * delayDays;
+      lateFee = (wallet.latePaymentBaseFee || 0) + dailyPenalty;
+      lateFeeExplain = 'Quá hạn ' + delayDays + ' ngày (phí cố định + lãi ngày)';
+    }
   }
 
   const totalExtraCost = totalConversionAndMaint + lateFee;
@@ -411,6 +460,7 @@ function calculateWalletCost(wallet, principal, termMonths, delayDays) {
     totalConversionAndMaint: totalConversionAndMaint,
     monthlyPayment: monthlyPayment,
     lateFee: lateFee,
+    lateFeeExplain: lateFeeExplain,
     totalExtraCost: totalExtraCost,
     extraPercent: extraPercent,
     grandTotal: grandTotal,
@@ -548,13 +598,10 @@ function initCostCalculator() {
       const maintText =
         w.monthlyMaintenanceFee > 0
           ? formatVND(w.monthlyMaintenanceFee) + '/tháng × ' + item.termMonths + 'T'
-          : '0 VNĐ/tháng (mô phỏng)';
+          : '0 VNĐ/tháng (Miễn phí)';
 
       const lateFeeTextClass = item.delayDays > 0 ? 'text-red-600' : 'text-emerald-700';
-      const lateFeeSubText =
-        item.delayDays > 0
-          ? 'Quá hạn ' + item.delayDays + ' ngày (phí cố định + lãi ngày)'
-          : 'Không phát sinh phạt khi trả đúng hạn';
+      const lateFeeSubText = item.lateFeeExplain;
 
       card.innerHTML =
         // Vạch màu nhận diện ở đỉnh thẻ
@@ -862,5 +909,496 @@ function initCostCalculator() {
   applyDefaultState();
   window.addEventListener('pageshow', function () {
     applyDefaultState();
+  });
+}
+
+/* ============================================================================
+   5. KHẢO SÁT NHANH: NẾU TRỄ HẠN THÌ TỐN BAO NHIÊU? (BÊN DƯỚI BẢNG PHẦN 2.4)
+   Áp dụng chính xác biểu phí đã đối chiếu trong bảng Phần 2.4 (du-an.html):
+     - MoMo: 1–4 ngày (5,25%), 5–9 ngày (10,5%), 10–14 ngày (15,75%), ≥15 ngày (21%);
+       phí duy trì 33.000đ/tháng nếu phát sinh giao dịch mới.
+     - ShopeePay (SPayLater): cố định 30.000đ/kỳ (từ ngày trễ 1 + tạm đóng băng);
+       chưa có % lãi quá hạn cố định công bố ngoài 30.000đ/kỳ; phí duy trì 0đ.
+     - ZaloPay (CIMB): phí bậc theo dư nợ (<500k: 30k | <1,5tr: 60k | <2,5tr: 99k | ≥2,5tr: 129k)
+       + lãi quá hạn ~0,17%/ngày; phí duy trì 20.000đ/kỳ khi còn dư nợ.
+   ============================================================================ */
+function initLateFeeQuickSurvey() {
+  const section = document.getElementById('khao-sat-tre-han');
+  if (!section) return;
+
+  const walletBtns = section.querySelectorAll('.late-wallet-btn');
+  const daysBtns = section.querySelectorAll('.late-days-btn');
+  const amountSlider = document.getElementById('late-amount-slider');
+  const amountInput = document.getElementById('late-amount-input');
+  const customTypeEl = document.getElementById('late-custom-type');
+  const customValueEl = document.getElementById('late-custom-value');
+  const customClearBtn = document.getElementById('late-custom-clear');
+
+  // Phần tử hiển thị kết quả
+  const outPenaltyEl = document.getElementById('late-out-penalty');
+  const outPenaltyNoteEl = document.getElementById('late-out-penalty-note');
+  const outMaintEl = document.getElementById('late-out-maint');
+  const outMaintNoteEl = document.getElementById('late-out-maint-note');
+  const outTotalEl = document.getElementById('late-out-total');
+  const outPercentEl = document.getElementById('late-out-percent');
+
+  // Thanh cảnh báo CIC
+  const cicBannerEl = document.getElementById('late-cic-banner');
+  const cicIconEl = document.getElementById('late-cic-icon');
+  const cicTitleEl = document.getElementById('late-cic-title');
+  const cicDescEl = document.getElementById('late-cic-desc');
+
+  // Biểu đồ thanh ngang 3 mốc
+  const barLabel0 = document.getElementById('late-bar-label-0');
+  const barFill0 = document.getElementById('late-bar-fill-0');
+  const barLabel5 = document.getElementById('late-bar-label-5');
+  const barFill5 = document.getElementById('late-bar-fill-5');
+  const barLabel15 = document.getElementById('late-bar-label-15');
+  const barFill15 = document.getElementById('late-bar-fill-15');
+
+  const ACTIVE_CLASSES = [
+    'border-2',
+    'border-navy-600',
+    'bg-navy-50',
+    'font-bold',
+    'text-[#0F172A]',
+    'shadow-sm',
+  ];
+  const INACTIVE_CLASSES = [
+    'border',
+    'border-slate-200',
+    'bg-white',
+    'font-semibold',
+    'text-slate-700',
+    'hover:border-blue-300',
+    'hover:bg-slate-50',
+  ];
+
+  // Trạng thái mặc định: MoMo | 3.000.000 VNĐ | 5 ngày
+  let selectedWallet = 'momo';
+  let selectedBucket = '5';
+
+  function setButtonGroupState(buttons, attrName, activeValue) {
+    buttons.forEach(function (btn) {
+      const isActive = btn.getAttribute(attrName) === activeValue;
+      btn.setAttribute('aria-checked', String(isActive));
+      if (isActive) {
+        btn.classList.remove.apply(btn.classList, INACTIVE_CLASSES);
+        btn.classList.add.apply(btn.classList, ACTIVE_CLASSES);
+      } else {
+        btn.classList.remove.apply(btn.classList, ACTIVE_CLASSES);
+        btn.classList.add.apply(btn.classList, INACTIVE_CLASSES);
+      }
+    });
+  }
+
+  function updateAmountSliderFill() {
+    if (!amountSlider) return;
+    const min = Number(amountSlider.min) || 500000;
+    const max = Number(amountSlider.max) || 10000000;
+    const val = Number(amountSlider.value);
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    amountSlider.style.background =
+      'linear-gradient(to right, #132f57 0%, #132f57 ' +
+      pct +
+      '%, #dbeafe ' +
+      pct +
+      '%, #dbeafe 100%)';
+  }
+
+  function getZaloPayTierFee(amount) {
+    if (amount >= 2500000) return 129000;
+    if (amount >= 1500000) return 99000;
+    if (amount >= 500000) return 60000;
+    return 30000;
+  }
+
+  function formatRangeVND(minVal, maxVal, isPrefixPlus, isFromMinOnly) {
+    const prefix = isPrefixPlus ? '+' : '';
+    if (isFromMinOnly) {
+      return 'Từ ' + prefix + formatVND(minVal) + ' trở lên';
+    }
+    if (Math.round(minVal) === Math.round(maxVal)) {
+      return prefix + formatVND(minVal);
+    }
+    return prefix + formatVND(minVal) + ' – ' + formatVND(maxVal);
+  }
+
+  function getMaintenanceInfo(walletId) {
+    if (walletId === 'momo') {
+      return {
+        fee: 33000,
+        note: '33.000 VNĐ/tháng (từ 01/05/2026) nếu phát sinh giao dịch Ví Trả Sau trong kỳ mới; 0 VNĐ nếu không phát sinh giao dịch mới.',
+      };
+    }
+    if (walletId === 'shopeepay') {
+      return {
+        fee: 0,
+        note: '0 VNĐ — SPayLater miễn phí duy trì/quản lý hàng tháng theo biểu phí công bố.',
+      };
+    }
+    return {
+      fee: 20000,
+      note: '20.000 VNĐ/kỳ sao kê (CIMB) do vẫn còn dư nợ chuyển sang kỳ sao kê mới.',
+    };
+  }
+
+  // Tính phí/lãi phạt chậm trả theo đúng từng ví và mốc ngày (không bịa số)
+  function computePenaltyForBucket(walletId, amount, bucket, customOverride) {
+    // Nếu người dùng nhập mức tự chỉnh trong ô nâng cao
+    if (customOverride && customOverride.active) {
+      const val =
+        customOverride.type === 'percent'
+          ? (amount * customOverride.value) / 100
+          : customOverride.value;
+      const unitLabel =
+        customOverride.type === 'percent'
+          ? customOverride.value + '% × ' + formatVND(amount)
+          : formatVND(customOverride.value);
+
+      if (walletId === 'shopeepay') {
+        // Đối với SPayLater: cộng thêm vào phí phạt cố định 30.000đ/kỳ nếu người dùng nhập lãi/phí bổ sung
+        const base = bucket === '30+' ? 60000 : 30000;
+        return {
+          min: base + val,
+          max: base + val,
+          fromMinOnly: false,
+          note:
+            'Gồm phí trả chậm cố định ' +
+            formatVND(base) +
+            ' + phần bạn tự nhập theo hợp đồng (' +
+            unitLabel +
+            ').',
+        };
+      }
+      return {
+        min: val,
+        max: val,
+        fromMinOnly: false,
+        note: 'Tính theo mức bạn tự nhập từ hợp đồng trên app (' + unitLabel + ').',
+      };
+    }
+
+    // 1. MoMo (Ví Trả Sau) — nguồn: momo.vn/hoi-dap, tpb.vn
+    if (walletId === 'momo') {
+      if (bucket === '1-3') {
+        const fee = amount * 0.0525;
+        return {
+          min: fee,
+          max: fee,
+          fromMinOnly: false,
+          note: 'Bậc 1–4 ngày: 5,25% × số tiền chậm trả (nguồn: momo.vn/hoi-dap).',
+        };
+      }
+      if (bucket === '5' || bucket === '7') {
+        const fee = amount * 0.105;
+        return {
+          min: fee,
+          max: fee,
+          fromMinOnly: false,
+          note: 'Bậc 5–9 ngày: 10,5% × số tiền chậm trả; từ ngày thứ 5 thường tạm khóa thanh toán (nguồn: momo.vn/hoi-dap).',
+        };
+      }
+      if (bucket === '10-30') {
+        return {
+          min: amount * 0.1575,
+          max: amount * 0.21,
+          fromMinOnly: false,
+          note: 'Biên độ theo bậc 10–14 ngày (15,75%) đến từ ngày 15 trở lên (21%) trên tổng dư nợ chậm trả (nguồn: momo.vn/hoi-dap).',
+        };
+      }
+      // 30+
+      const fee30 = amount * 0.21;
+      return {
+        min: fee30,
+        max: fee30,
+        fromMinOnly: true,
+        note: 'Bậc từ 15 ngày trở lên: 21% dư nợ chậm trả; nếu kéo dài nhiều kỳ có thể phát sinh thêm chi phí theo hợp đồng đối tác (TPBank/MBV).',
+      };
+    }
+
+    // 2. ShopeePay (SPayLater) — nguồn: help.shopee.vn, shopeepay.vn
+    if (walletId === 'shopeepay') {
+      if (bucket === '30+') {
+        return {
+          min: 30000,
+          max: 60000,
+          fromMinOnly: false,
+          note: 'Phí trả chậm cố định 30.000 VNĐ/kỳ (tối thiểu 1–2 kỳ quá hạn) + tạm đóng băng tài khoản. Lãi quá hạn bổ sung chưa có số công bố cố định — dùng ô nâng cao nếu hợp đồng trên app quy định thêm.',
+        };
+      }
+      return {
+        min: 30000,
+        max: 30000,
+        fromMinOnly: false,
+        note: 'Phí trả chậm cố định 30.000 VNĐ/kỳ (đã gồm VAT, từ ngày trễ thứ 1) + tạm đóng băng SPayLater. Lãi bổ sung (nếu có) chưa công bố số cố định — xem trên hợp đồng app.',
+      };
+    }
+
+    // 3. ZaloPay (Tài khoản Trả Sau — CIMB) — nguồn: zalopay.vn, cimbbank.com.vn
+    const tierFee = getZaloPayTierFee(amount);
+    const dailyRate = 0.0017; // ~0,17%/ngày trên dư nợ gốc chưa thanh toán
+    if (bucket === '1-3') {
+      return {
+        min: tierFee + amount * dailyRate * 1,
+        max: tierFee + amount * dailyRate * 3,
+        fromMinOnly: false,
+        note:
+          'Phí bậc ' +
+          formatVND(tierFee) +
+          ' + lãi quá hạn ~0,17%/ngày trong 1–3 ngày (nguồn: zalopay.vn, CIMB).',
+      };
+    }
+    if (bucket === '5') {
+      const fee = tierFee + amount * dailyRate * 5;
+      return {
+        min: fee,
+        max: fee,
+        fromMinOnly: false,
+        note:
+          'Phí bậc ' +
+          formatVND(tierFee) +
+          ' + lãi quá hạn ~0,17%/ngày × 5 ngày (nguồn: zalopay.vn, CIMB).',
+      };
+    }
+    if (bucket === '7') {
+      const fee = tierFee + amount * dailyRate * 7;
+      return {
+        min: fee,
+        max: fee,
+        fromMinOnly: false,
+        note:
+          'Phí bậc ' +
+          formatVND(tierFee) +
+          ' + lãi quá hạn ~0,17%/ngày × 7 ngày (nguồn: zalopay.vn, CIMB).',
+      };
+    }
+    if (bucket === '10-30') {
+      return {
+        min: tierFee + amount * dailyRate * 10,
+        max: tierFee + amount * dailyRate * 30,
+        fromMinOnly: false,
+        note:
+          'Phí bậc ' +
+          formatVND(tierFee) +
+          ' + lãi quá hạn ~0,17%/ngày trong 10–30 ngày (nguồn: zalopay.vn, CIMB).',
+      };
+    }
+    // 30+
+    const fee31 = tierFee + amount * dailyRate * 31;
+    return {
+      min: fee31,
+      max: fee31,
+      fromMinOnly: true,
+      note:
+        'Phí bậc ' +
+        formatVND(tierFee) +
+        ' + lãi quá hạn ~0,17%/ngày cộng dồn từ ngày thứ 31 trở đi đến khi tất toán (nguồn: zalopay.vn, CIMB).',
+    };
+  }
+
+  // Tính mốc 15–30 ngày cho biểu đồ thanh ngang so sánh 3 mốc
+  function computeChartMilestone15to30(walletId, amount, customOverride, maintFee) {
+    if (customOverride && customOverride.active) {
+      const p = computePenaltyForBucket(walletId, amount, '10-30', customOverride);
+      return { min: p.min + maintFee, max: p.max + maintFee };
+    }
+    if (walletId === 'momo') {
+      const fee = amount * 0.21 + maintFee;
+      return { min: fee, max: fee };
+    }
+    if (walletId === 'shopeepay') {
+      return { min: 30000 + maintFee, max: 30000 + maintFee };
+    }
+    const tierFee = getZaloPayTierFee(amount);
+    return {
+      min: tierFee + amount * 0.0017 * 15 + maintFee,
+      max: tierFee + amount * 0.0017 * 30 + maintFee,
+    };
+  }
+
+  function updateLateSurvey() {
+    const rawAmount = Number(amountSlider.value);
+    const amount = Math.min(10000000, Math.max(500000, rawAmount || 3000000));
+    updateAmountSliderFill();
+
+    const customRaw = customValueEl ? customValueEl.value.trim() : '';
+    const customNum = Number(customRaw);
+    const customOverride = {
+      active: customRaw !== '' && !Number.isNaN(customNum) && customNum >= 0,
+      type: customTypeEl ? customTypeEl.value : 'percent',
+      value: customNum,
+    };
+
+    const penalty = computePenaltyForBucket(selectedWallet, amount, selectedBucket, customOverride);
+    const maint = getMaintenanceInfo(selectedWallet);
+
+    const totalMin = penalty.min + maint.fee;
+    const totalMax = penalty.max + maint.fee;
+    const pctMin = (totalMin / amount) * 100;
+    const pctMax = (totalMax / amount) * 100;
+
+    // 1. Dòng Phí/Lãi phạt chậm trả
+    if (outPenaltyEl) {
+      outPenaltyEl.textContent = formatRangeVND(penalty.min, penalty.max, false, penalty.fromMinOnly);
+    }
+    if (outPenaltyNoteEl) {
+      outPenaltyNoteEl.textContent = penalty.note;
+    }
+
+    // 2. Dòng Phí duy trì sang kỳ mới
+    if (outMaintEl) {
+      outMaintEl.textContent = formatVND(maint.fee);
+    }
+    if (outMaintNoteEl) {
+      outMaintNoteEl.textContent = maint.note;
+    }
+
+    // 3. Dòng Tổng chi phí phát sinh thêm + % tăng thêm
+    if (outTotalEl) {
+      outTotalEl.textContent = formatRangeVND(totalMin, totalMax, true, penalty.fromMinOnly);
+    }
+    if (outPercentEl) {
+      if (penalty.fromMinOnly) {
+        outPercentEl.textContent =
+          'Tăng thêm từ +' + pctMin.toFixed(1) + '% trở lên so với số tiền sao kê ban đầu';
+      } else if (Math.round(totalMin) === Math.round(totalMax)) {
+        outPercentEl.textContent =
+          'Tăng thêm +' + pctMin.toFixed(1) + '% so với số tiền sao kê ban đầu';
+      } else {
+        outPercentEl.textContent =
+          'Tăng thêm khoảng +' +
+          pctMin.toFixed(1) +
+          '% – +' +
+          pctMax.toFixed(1) +
+          '% so với số tiền sao kê ban đầu';
+      }
+    }
+
+    // 4. Thanh cảnh báo rủi ro CIC theo Thông tư 31/2024/TT-NHNN
+    const isHighCicRisk = selectedBucket === '10-30' || selectedBucket === '30+';
+    if (cicBannerEl && cicIconEl && cicTitleEl && cicDescEl) {
+      if (isHighCicRisk) {
+        cicBannerEl.className =
+          'p-4 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 bg-red-50 border-red-300 text-red-950';
+        cicIconEl.className = 'w-5 h-5 shrink-0 mt-0.5 text-red-600';
+        cicTitleEl.textContent =
+          selectedBucket === '30+'
+            ? 'Cảnh báo Đỏ CIC (Trên 30 ngày quá hạn — Thông tư 31/2024/TT-NHNN)'
+            : 'Cảnh báo Đỏ CIC (10–30 ngày quá hạn — Thông tư 31/2024/TT-NHNN)';
+        cicDescEl.textContent =
+          'Nguy cơ chuyển Nhóm 2 (nợ cần chú ý) trên CIC, ảnh hưởng hồ sơ vay/mở thẻ sau này. Nếu kéo dài từ 91 ngày trở lên sẽ rơi vào Nợ xấu (Nhóm 3–5).';
+      } else {
+        cicBannerEl.className =
+          'p-4 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 bg-amber-50 border-amber-300 text-amber-950';
+        cicIconEl.className = 'w-5 h-5 shrink-0 mt-0.5 text-amber-600';
+        cicTitleEl.textContent =
+          selectedBucket === '5'
+            ? 'Cảnh báo Vàng Cam (Mốc 5 ngày — Thông tư 31/2024/TT-NHNN)'
+            : 'Cảnh báo Vàng Cam (1–9 ngày quá hạn — Thông tư 31/2024/TT-NHNN)';
+        cicDescEl.textContent =
+          'Vẫn có thể bị thu phí phạt/lãi quá hạn và tạm khóa ví dù thường chưa nhảy sang Nhóm 2 CIC (đặc biệt từ mốc 5 ngày nhiều ví bắt đầu tăng bậc phạt hoặc tạm khóa tính năng thanh toán).';
+      }
+    }
+
+    // 5. Biểu đồ thanh ngang 3 mốc: Đúng hạn (0 ngày) vs Trễ 5 ngày vs Trễ 15–30 ngày
+    const day5Penalty = computePenaltyForBucket(selectedWallet, amount, '5', customOverride);
+    const totalDay5 = day5Penalty.max + maint.fee;
+    const day15to30 = computeChartMilestone15to30(selectedWallet, amount, customOverride, maint.fee);
+    const maxChartVal = Math.max(totalDay5, day15to30.max, 1);
+
+    if (barLabel0 && barFill0) {
+      barLabel0.textContent = '0 VNĐ (0%)';
+      barFill0.style.width = '2%';
+    }
+    if (barLabel5 && barFill5) {
+      barLabel5.textContent =
+        '+' + formatVND(totalDay5) + ' (+' + ((totalDay5 / amount) * 100).toFixed(1) + '%)';
+      barFill5.style.width = Math.max(6, Math.round((totalDay5 / maxChartVal) * 100)) + '%';
+    }
+    if (barLabel15 && barFill15) {
+      const pct15Min = ((day15to30.min / amount) * 100).toFixed(1);
+      const pct15Max = ((day15to30.max / amount) * 100).toFixed(1);
+      barLabel15.textContent =
+        Math.round(day15to30.min) === Math.round(day15to30.max)
+          ? '+' + formatVND(day15to30.max) + ' (+' + pct15Max + '%)'
+          : '+' +
+            formatVND(day15to30.min) +
+            ' – ' +
+            formatVND(day15to30.max) +
+            ' (+' +
+            pct15Min +
+            '%–' +
+            pct15Max +
+            '%)';
+      barFill15.style.width = Math.max(8, Math.round((day15to30.max / maxChartVal) * 100)) + '%';
+    }
+  }
+
+  function applyDefaultLateSurveyState() {
+    selectedWallet = 'momo';
+    selectedBucket = '5';
+    if (amountSlider) amountSlider.value = '3000000';
+    if (amountInput) amountInput.value = '3000000';
+    if (customValueEl) customValueEl.value = '';
+    setButtonGroupState(walletBtns, 'data-late-wallet', selectedWallet);
+    setButtonGroupState(daysBtns, 'data-late-bucket', selectedBucket);
+    updateLateSurvey();
+  }
+
+  // Gắn sự kiện cho 3 nút ví
+  walletBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectedWallet = btn.getAttribute('data-late-wallet') || 'momo';
+      setButtonGroupState(walletBtns, 'data-late-wallet', selectedWallet);
+      updateLateSurvey();
+    });
+  });
+
+  // Gắn sự kiện cho 5 nút mốc ngày trễ
+  daysBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectedBucket = btn.getAttribute('data-late-bucket') || '5';
+      setButtonGroupState(daysBtns, 'data-late-bucket', selectedBucket);
+      updateLateSurvey();
+    });
+  });
+
+  // Đồng bộ 2 chiều giữa thanh trượt và ô nhập số tiền sao kê
+  if (amountSlider && amountInput) {
+    amountSlider.addEventListener('input', function () {
+      amountInput.value = amountSlider.value;
+      updateLateSurvey();
+    });
+    amountInput.addEventListener('input', function () {
+      const val = Number(amountInput.value);
+      if (!Number.isNaN(val) && val >= 500000 && val <= 10000000) {
+        amountSlider.value = String(val);
+        updateLateSurvey();
+      }
+    });
+    amountInput.addEventListener('blur', function () {
+      let val = Number(amountInput.value);
+      if (Number.isNaN(val) || val < 500000) val = 500000;
+      if (val > 10000000) val = 10000000;
+      amountInput.value = String(val);
+      amountSlider.value = String(val);
+      updateLateSurvey();
+    });
+  }
+
+  // Gắn sự kiện cho tùy chọn nâng cao
+  if (customTypeEl) customTypeEl.addEventListener('change', updateLateSurvey);
+  if (customValueEl) customValueEl.addEventListener('input', updateLateSurvey);
+  if (customClearBtn) {
+    customClearBtn.addEventListener('click', function () {
+      if (customValueEl) customValueEl.value = '';
+      updateLateSurvey();
+    });
+  }
+
+  applyDefaultLateSurveyState();
+  window.addEventListener('pageshow', function () {
+    applyDefaultLateSurveyState();
   });
 }

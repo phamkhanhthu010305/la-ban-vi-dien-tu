@@ -9,11 +9,11 @@
     content="Trang chủ giới thiệu cá nhân và cổng nộp 4 sản phẩm dự án La Bàn Ví Điện Tử tại kthuxinhiu.name.vn"
   />
 
-  <!-- Google Fonts: Be Vietnam Pro hỗ trợ hiển thị tiếng Việt sắc nét, chuẩn học thuật -->
+  <!-- Google Fonts: Playfair Display (Tiêu đề) & Be Vietnam Pro (Nội dung tiếng Việt sắc nét) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
     rel="stylesheet"
   />
 
@@ -25,17 +25,18 @@
         extend: {
           colors: {
             navy: {
-              50: '#f3f7fd',
-              100: '#e8f0fe',
-              200: '#c7dbfc',
-              600: '#1d4ed8',
-              700: '#1e3a8a',
-              800: '#132f57',
-              900: '#0b1f3a',
+              50: '#FFF7F9',
+              100: '#FDE8EE',
+              200: '#E6C674',
+              600: '#8E2443',
+              700: '#8E2443',
+              800: '#4A2535',
+              900: '#2D1B3D',
             },
           },
           fontFamily: {
             sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
           },
         },
       },
@@ -45,7 +46,18 @@
   <!-- CSS tùy chỉnh dùng chung -->
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="min-h-screen flex flex-col text-slate-800 bg-slate-50">
+<body class="min-h-screen flex flex-col text-[#2D1B3D] bg-[#FFFDF9]">
+  <!-- Hiệu ứng cánh hoa anh đào rơi nhẹ bằng CSS thuần (tự tắt khi bật prefers-reduced-motion) -->
+  <div class="sakura-petals-layer" aria-hidden="true">
+    <span class="sakura-petal"></span>
+    <span class="sakura-petal"></span>
+    <span class="sakura-petal"></span>
+    <span class="sakura-petal"></span>
+    <span class="sakura-petal"></span>
+    <span class="sakura-petal"></span>
+    <span class="sakura-petal"></span>
+  </div>
+
   <!-- =======================================================================
        THANH ĐIỀU HƯỚNG DÙNG CHUNG (NAVBAR)
        ======================================================================= -->
@@ -55,20 +67,23 @@
         <!-- Logo & Tên miền chính thức -->
         <a href="index.html" class="flex items-center gap-2.5 group">
           <span
-            class="w-9 h-9 rounded-lg bg-navy-800 text-white flex items-center justify-center shadow-sm group-hover:bg-navy-600 transition-colors"
+            class="sakura-brand-emblem w-9 h-9 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105"
             aria-hidden="true"
           >
-            <!-- Biểu tượng La bàn -->
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"></circle>
-              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="currentColor" stroke="none"></polygon>
+            <!-- Huy hiệu la bàn cánh sao nét vàng ánh kim / tím than -->
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+              <path d="M5 13C2.5 13 1.5 15 2.5 16.5C3.5 18 6.5 18 8.5 16.5" stroke="#E8C670" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M27 13C29.5 13 30.5 15 29.5 16.5C28.5 18 25.5 18 23.5 16.5" stroke="#E8C670" stroke-width="1.3" stroke-linecap="round" />
+              <circle cx="16" cy="16" r="8.5" stroke="#E8C670" stroke-width="1.4" />
+              <polygon points="16,9 18,14 23,16 18,18 16,23 14,18 9,16 14,14" fill="#E8C670" stroke="#2D1B3D" stroke-width="0.6" />
+              <circle cx="16" cy="16" r="2" fill="#8E2443" stroke="#FFFDF9" stroke-width="0.7" />
             </svg>
           </span>
           <div class="leading-tight">
             <span class="block text-sm sm:text-base font-bold text-navy-900 tracking-tight">
               kthuxinhiu.name.vn
             </span>
-            <span class="block text-[11px] text-slate-500 font-medium">
+            <span class="block text-[11px] text-[#8E2443] font-semibold">
               La Bàn Ví Điện Tử
             </span>
           </div>
@@ -172,34 +187,40 @@
          ===================================================================== -->
     <section class="academic-grid-bg border-b border-slate-200">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <!-- Thanh nhấn màu xanh dương đậm ở viền trên -->
-          <div class="h-1.5 bg-gradient-to-r from-navy-900 via-navy-700 to-blue-500"></div>
+        <div class="sakura-frame rounded-2xl overflow-hidden">
+          <!-- Thanh nhấn sắc rượu vang – vàng ánh kim – hồng sakura -->
+          <div class="h-1.5 bg-gradient-to-r from-[#8E2443] via-[#C89B3C] to-[#F5B8CC]"></div>
 
           <div class="p-6 sm:p-10">
             <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
-              <!-- Ảnh đại diện (Placeholder tròn) -->
-              <!-- ===========================================================
-                   CẦN ĐIỀN THÔNG TIN CÁ NHÂN:
-                   Nếu muốn dùng ảnh thật, thay khối div placeholder bên dưới
-                   bằng thẻ <img src="duong-dan-anh.jpg" alt="Ảnh đại diện"
-                   class="w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover border-4 border-navy-100 shadow-sm" />
-                   =========================================================== -->
+              <!-- Ảnh đại diện tròn viền kép vàng ánh kim có gắn hoa anh đào & ngôi sao -->
+              <!-- Đảm bảo tải kèm file avatar.jpg vào cùng thư mục với index.html -->
               <div class="shrink-0 flex flex-col items-center">
-                <div
-                  class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-navy-50 border-4 border-navy-100 shadow-sm flex flex-col items-center justify-center text-navy-800 select-none"
-                  role="img"
-                  aria-label="Ảnh đại diện cá nhân"
-                >
-                  <svg class="w-12 h-12 text-navy-700/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
-                  </svg>
-                  <span class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-navy-700/80">
-                    Ảnh đại diện
+                <div class="sakura-avatar-ring">
+                  <div class="sakura-avatar-inner">
+                    <img
+                      id="profile-avatar-img"
+                      src="avatar.jpg"
+                      alt="Ảnh đại diện"
+                      class="sakura-avatar-img"
+                    />
+                  </div>
+                  <!-- Hoa anh đào nhỏ bằng SVG ở góc trên phải -->
+                  <span class="sakura-avatar-ornament top-right" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2.5C13.6 5.2 14.3 7.5 12 10.2C9.7 7.5 10.4 5.2 12 2.5Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M21 9.5C18.3 10.8 16.2 11.4 13.6 10.1C15.5 7.9 18 7.8 21 9.5Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M17.5 20C15.2 17.9 14.1 16.1 13.8 13.3C16.5 14 18 16.5 17.5 20Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M6.5 20C6 16.5 7.5 14 10.2 13.3C9.9 16.1 8.8 17.9 6.5 20Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M3 9.5C6 7.8 8.5 7.9 10.4 10.1C7.8 11.4 5.7 10.8 3 9.5Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
+                      <circle cx="12" cy="11.8" r="2" fill="#C89B3C" />
+                    </svg>
                   </span>
+                  <!-- Ngôi sao 4 cánh ánh kim ở góc dưới trái -->
+                  <span class="sakura-avatar-ornament bottom-left" aria-hidden="true">✦</span>
                 </div>
-                <span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-navy-50 text-navy-800 border border-navy-100">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/55">
+                  <span class="text-[#C89B3C]" aria-hidden="true">✦</span>
                   Hồ sơ học thuật
                 </span>
               </div>
@@ -211,7 +232,7 @@
                 </div>
 
                 <!-- CẦN ĐIỀN: Thay "[Điền Họ và Tên]" bằng họ tên đầy đủ của bạn -->
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+                <h1 id="profile-name-display" class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
                   [Điền Họ và Tên]
                 </h1>
 
@@ -222,7 +243,7 @@
                     <svg class="w-4 h-4 text-navy-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0" />
                     </svg>
-                    MSSV: <strong class="text-navy-900">[Điền MSSV]</strong>
+                    MSSV: <strong id="profile-mssv-display" class="text-navy-900">[Điền MSSV]</strong>
                   </span>
 
                   <!-- CẦN ĐIỀN: Thay "[Điền Lớp - Ngành]" bằng Lớp và Ngành học của bạn -->
@@ -231,12 +252,12 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z" />
                     </svg>
-                    Lớp/Ngành: <strong class="text-navy-900">[Điền Lớp - Ngành]</strong>
+                    Lớp/Ngành: <strong id="profile-class-display" class="text-navy-900">[Điền Lớp - Ngành]</strong>
                   </span>
                 </div>
 
                 <!-- CẦN ĐIỀN: Có thể điều chỉnh đoạn giới thiệu bản thân ngắn gọn theo phong cách cá nhân -->
-                <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+                <p id="profile-bio-display" class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
                   Xin chào Thầy/Cô và các bạn! Mình là sinh viên thực hiện bài tập lớn ứng dụng công nghệ web và AI có kiểm chứng dữ liệu. Website này tổng hợp đầy đủ trang trình bày kết quả nghiên cứu, nguồn dữ liệu gốc, nhật ký cộng tác với AI và bảng đối chiếu nguồn chính thống để phục vụ công tác chấm điểm và tra cứu minh bạch.
                 </p>
 
@@ -274,7 +295,157 @@
                   >
                     Đi tới Cổng nộp 4 sản phẩm
                   </a>
+                  <button
+                    id="btn-toggle-profile-editor"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="profile-editor-panel"
+                    class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/70 text-sm font-semibold hover:bg-[#FDE8EE] transition-colors cursor-pointer"
+                  >
+                    <span aria-hidden="true">✦</span>
+                    <span>Cập nhật ảnh &amp; thông tin</span>
+                  </button>
                 </div>
+              </div>
+            </div>
+
+            <!-- ===============================================================
+                 MỤC CẬP NHẬT HÌNH ẢNH & GHI THÔNG TIN CÁ NHÂN (Mặc định thu gọn)
+                 =============================================================== -->
+            <div
+              id="profile-editor-panel"
+              class="hidden mt-8 pt-6 border-t border-[#C89B3C]/40"
+            >
+              <div class="rounded-2xl bg-[#FFF7F9] border border-[#C89B3C]/60 p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#C89B3C]/30">
+                  <div>
+                    <h2 class="text-lg font-bold text-navy-900">
+                      ✦ Cập nhật ảnh đại diện &amp; thông tin cá nhân
+                    </h2>
+                    <p class="mt-0.5 text-xs text-slate-600">
+                      Chọn ảnh từ máy tính và điền Họ tên, MSSV, Lớp/Ngành để xem thay đổi trực tiếp trên trang chủ.
+                    </p>
+                  </div>
+                  <button
+                    id="btn-close-profile-editor"
+                    type="button"
+                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                  >
+                    Ẩn khung
+                  </button>
+                </div>
+
+                <form id="profile-editor-form" class="mt-4 space-y-4">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Chọn ảnh đại diện từ máy -->
+                    <div class="md:col-span-2">
+                      <label for="input-profile-avatar" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
+                        1. Chọn ảnh đại diện (JPG / PNG)
+                      </label>
+                      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <input
+                          id="input-profile-avatar"
+                          type="file"
+                          accept="image/*"
+                          class="block w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border file:border-[#C89B3C] file:text-xs file:font-semibold file:bg-white file:text-[#8E2443] hover:file:bg-[#FDE8EE] cursor-pointer"
+                        />
+                        <button
+                          id="btn-clear-avatar"
+                          type="button"
+                          class="shrink-0 px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                        >
+                          Dùng lại avatar.jpg
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Họ và Tên -->
+                    <div>
+                      <label for="input-profile-name" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
+                        2. Họ và tên
+                      </label>
+                      <input
+                        id="input-profile-name"
+                        type="text"
+                        placeholder="VD: Nguyễn Khánh Thư"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm font-medium text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
+                      />
+                    </div>
+
+                    <!-- MSSV -->
+                    <div>
+                      <label for="input-profile-mssv" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
+                        3. Mã số sinh viên (MSSV)
+                      </label>
+                      <input
+                        id="input-profile-mssv"
+                        type="text"
+                        placeholder="VD: 22123456"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm font-medium text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
+                      />
+                    </div>
+
+                    <!-- Lớp / Ngành -->
+                    <div>
+                      <label for="input-profile-class" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
+                        4. Lớp / Ngành học
+                      </label>
+                      <input
+                        id="input-profile-class"
+                        type="text"
+                        placeholder="VD: DH22KT - Tài chính Ngân hàng"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm font-medium text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
+                      />
+                    </div>
+
+                    <!-- Link Thư mục dữ liệu gốc -->
+                    <div>
+                      <label for="input-profile-drive" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
+                        5. Link Thư mục dữ liệu gốc (Drive / GitHub)
+                      </label>
+                      <input
+                        id="input-profile-drive"
+                        type="url"
+                        placeholder="https://drive.google.com/... hoặc https://github.com/..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm font-medium text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
+                      />
+                    </div>
+
+                    <!-- Giới thiệu ngắn -->
+                    <div class="md:col-span-2">
+                      <label for="input-profile-bio" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
+                        6. Giới thiệu ngắn về bản thân
+                      </label>
+                      <textarea
+                        id="input-profile-bio"
+                        rows="3"
+                        placeholder="Viết vài dòng giới thiệu ngắn về bản thân và đề tài của bạn..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
+                      ></textarea>
+                    </div>
+                  </div>
+
+                  <!-- Nút lưu & khôi phục -->
+                  <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <button
+                      type="submit"
+                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-bold cursor-pointer"
+                    >
+                      <span>✦ Lưu &amp; Áp dụng ngay</span>
+                    </button>
+                    <button
+                      id="btn-reset-profile"
+                      type="button"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    >
+                      Khôi phục mặc định
+                    </button>
+                  </div>
+
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    <strong>Lưu ý khi nộp bài lên GitHub:</strong> Thay đổi ở đây được lưu ngay trên trình duyệt của bạn để xem trước. Để giảng viên mở <code>kthuxinhiu.name.vn</code> trên máy khác cũng thấy đúng tên &amp; ảnh đại diện, hãy đặt file ảnh tên <code>avatar.jpg</code> vào kho GitHub và điền cố định Họ tên/MSSV/Lớp vào <code>index.html</code>.
+                  </p>
+                </form>
               </div>
             </div>
           </div>
@@ -389,7 +560,7 @@
               </div>
 
               <!-- CẦN ĐIỀN: Dán link Google Drive hoặc GitHub thật vào thuộc tính href và data-copy-link bên dưới -->
-              <div class="mt-3 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+              <div id="drive-url-display" class="mt-3 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
                 [DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]
               </div>
             </div>
@@ -397,6 +568,7 @@
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
               <!-- CẦN ĐIỀN: Thay "[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]" bằng URL thật -->
               <a
+                id="drive-open-link"
                 href="[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -410,6 +582,7 @@
               </a>
               <!-- CẦN ĐIỀN: Cập nhật cùng URL thật vào data-copy-link -->
               <button
+                id="drive-copy-btn"
                 type="button"
                 data-copy-link="[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]"
                 class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
@@ -636,10 +809,202 @@
           const href = anchor.getAttribute('href') || '';
           if (href.includes('[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]')) {
             event.preventDefault();
-            showToast('Hãy thay [DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY] bằng link thật trong index.html.');
+            showToast('Hãy bấm "Cập nhật ảnh & thông tin" hoặc dán link thật vào index.html.');
           }
         });
       });
+
+      // 3. MỤC CẬP NHẬT ẢNH ĐẠI DIỆN & GHI TÊN (LƯU TRÊN TRÌNH DUYỆT)
+      const STORAGE_KEY = 'kthuxinhiu_profile_v1';
+      const FALLBACK_AVATAR_SVG =
+        'data:image/svg+xml;charset=UTF-8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+            '<rect width="200" height="200" fill="#FFF7F9"/>' +
+            '<circle cx="100" cy="76" r="34" fill="#F5B8CC" stroke="#C89B3C" stroke-width="3"/>' +
+            '<path d="M40 176c8-36 32-54 60-54s52 18 60 54" fill="#F5B8CC" stroke="#C89B3C" stroke-width="3"/>' +
+            '<text x="100" y="190" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#8E2443">Chọn ảnh đại diện</text>' +
+          '</svg>'
+        );
+
+      const avatarImgEl = document.getElementById('profile-avatar-img');
+      const nameDisplayEl = document.getElementById('profile-name-display');
+      const mssvDisplayEl = document.getElementById('profile-mssv-display');
+      const classDisplayEl = document.getElementById('profile-class-display');
+      const bioDisplayEl = document.getElementById('profile-bio-display');
+      const driveUrlDisplayEl = document.getElementById('drive-url-display');
+      const driveOpenLinkEl = document.getElementById('drive-open-link');
+      const driveCopyBtnEl = document.getElementById('drive-copy-btn');
+
+      const toggleBtn = document.getElementById('btn-toggle-profile-editor');
+      const closeBtn = document.getElementById('btn-close-profile-editor');
+      const editorPanel = document.getElementById('profile-editor-panel');
+      const editorForm = document.getElementById('profile-editor-form');
+      const inputAvatar = document.getElementById('input-profile-avatar');
+      const btnClearAvatar = document.getElementById('btn-clear-avatar');
+      const inputName = document.getElementById('input-profile-name');
+      const inputMssv = document.getElementById('input-profile-mssv');
+      const inputClass = document.getElementById('input-profile-class');
+      const inputDrive = document.getElementById('input-profile-drive');
+      const inputBio = document.getElementById('input-profile-bio');
+      const btnResetProfile = document.getElementById('btn-reset-profile');
+
+      const DEFAULTS = {
+        name: nameDisplayEl ? nameDisplayEl.textContent.trim() : '[Điền Họ và Tên]',
+        mssv: mssvDisplayEl ? mssvDisplayEl.textContent.trim() : '[Điền MSSV]',
+        className: classDisplayEl ? classDisplayEl.textContent.trim() : '[Điền Lớp - Ngành]',
+        bio: bioDisplayEl ? bioDisplayEl.textContent.trim() : '',
+        driveUrl: driveUrlDisplayEl ? driveUrlDisplayEl.textContent.trim() : '[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]',
+        avatarDataUrl: '',
+      };
+
+      let pendingAvatarDataUrl = '';
+
+      // Nếu chưa có file avatar.jpg trên máy thì hiển thị hình minh họa sakura gọn gàng
+      if (avatarImgEl) {
+        avatarImgEl.addEventListener('error', function () {
+          if (avatarImgEl.src !== FALLBACK_AVATAR_SVG) {
+            avatarImgEl.src = FALLBACK_AVATAR_SVG;
+          }
+        });
+      }
+
+      function applyProfileToUI(profile) {
+        const data = Object.assign({}, DEFAULTS, profile || {});
+        if (nameDisplayEl) nameDisplayEl.textContent = data.name || DEFAULTS.name;
+        if (mssvDisplayEl) mssvDisplayEl.textContent = data.mssv || DEFAULTS.mssv;
+        if (classDisplayEl) classDisplayEl.textContent = data.className || DEFAULTS.className;
+        if (bioDisplayEl) bioDisplayEl.textContent = data.bio || DEFAULTS.bio;
+
+        const finalDrive = data.driveUrl || DEFAULTS.driveUrl;
+        if (driveUrlDisplayEl) driveUrlDisplayEl.textContent = finalDrive;
+        if (driveOpenLinkEl) driveOpenLinkEl.setAttribute('href', finalDrive);
+        if (driveCopyBtnEl) driveCopyBtnEl.setAttribute('data-copy-link', finalDrive);
+
+        if (avatarImgEl) {
+          avatarImgEl.src = data.avatarDataUrl ? data.avatarDataUrl : 'avatar.jpg';
+        }
+
+        // Đồng bộ vào các ô nhập của form
+        if (inputName) inputName.value = data.name === '[Điền Họ và Tên]' ? '' : data.name;
+        if (inputMssv) inputMssv.value = data.mssv === '[Điền MSSV]' ? '' : data.mssv;
+        if (inputClass) inputClass.value = data.className === '[Điền Lớp - Ngành]' ? '' : data.className;
+        if (inputDrive) {
+          inputDrive.value =
+            data.driveUrl === '[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]' ? '' : data.driveUrl;
+        }
+        if (inputBio) inputBio.value = data.bio || '';
+        pendingAvatarDataUrl = data.avatarDataUrl || '';
+      }
+
+      function loadSavedProfile() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            applyProfileToUI(JSON.parse(raw));
+          } else {
+            applyProfileToUI(DEFAULTS);
+          }
+        } catch (err) {
+          applyProfileToUI(DEFAULTS);
+        }
+      }
+
+      function toggleEditor(forceOpen) {
+        if (!editorPanel || !toggleBtn) return;
+        const shouldOpen =
+          typeof forceOpen === 'boolean'
+            ? forceOpen
+            : editorPanel.classList.contains('hidden');
+        editorPanel.classList.toggle('hidden', !shouldOpen);
+        toggleBtn.setAttribute('aria-expanded', String(shouldOpen));
+        if (shouldOpen) {
+          editorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          toggleEditor();
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          toggleEditor(false);
+        });
+      }
+
+      // Nén nhẹ ảnh khi người dùng chọn từ máy để lưu bền trong localStorage
+      if (inputAvatar) {
+        inputAvatar.addEventListener('change', function () {
+          const file = inputAvatar.files && inputAvatar.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const maxSide = 420;
+              const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              pendingAvatarDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              if (avatarImgEl) avatarImgEl.src = pendingAvatarDataUrl;
+              showToast('Đã xem trước ảnh đại diện — bấm "Lưu & Áp dụng ngay" để lưu!');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (btnClearAvatar) {
+        btnClearAvatar.addEventListener('click', function () {
+          pendingAvatarDataUrl = '';
+          if (inputAvatar) inputAvatar.value = '';
+          if (avatarImgEl) avatarImgEl.src = 'avatar.jpg';
+          showToast('Đã chuyển về ảnh mặc định avatar.jpg.');
+        });
+      }
+
+      if (editorForm) {
+        editorForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          const updated = {
+            name: (inputName && inputName.value.trim()) || DEFAULTS.name,
+            mssv: (inputMssv && inputMssv.value.trim()) || DEFAULTS.mssv,
+            className: (inputClass && inputClass.value.trim()) || DEFAULTS.className,
+            driveUrl: (inputDrive && inputDrive.value.trim()) || DEFAULTS.driveUrl,
+            bio: (inputBio && inputBio.value.trim()) || DEFAULTS.bio,
+            avatarDataUrl: pendingAvatarDataUrl,
+          };
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+          } catch (err) {
+            showToast('Ảnh hơi lớn so với bộ nhớ trình duyệt, hãy chọn ảnh nhẹ hơn.');
+          }
+          applyProfileToUI(updated);
+          toggleEditor(false);
+          showToast('Đã lưu ảnh đại diện & thông tin cá nhân!');
+        });
+      }
+
+      if (btnResetProfile) {
+        btnResetProfile.addEventListener('click', function () {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {
+            // Bỏ qua nếu trình duyệt chặn storage
+          }
+          if (inputAvatar) inputAvatar.value = '';
+          applyProfileToUI(DEFAULTS);
+          showToast('Đã khôi phục thông tin mặc định.');
+        });
+      }
+
+      loadSavedProfile();
     })();
   </script>
 </body>

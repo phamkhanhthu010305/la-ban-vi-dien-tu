@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ &amp; Cổng Nộp Bài — kthuxinhiu.name.vn</title>
+  <meta
+    name="description"
+    content="Trang chủ giới thiệu cá nhân và cổng nộp 4 sản phẩm dự án La Bàn Ví Điện Tử tại kthuxinhiu.name.vn"
+  />
+
+  <!-- Google Fonts: Be Vietnam Pro hỗ trợ hiển thị tiếng Việt sắc nét, chuẩn học thuật -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#f3f7fd',
+              100: '#e8f0fe',
+              200: '#c7dbfc',
+              600: '#1d4ed8',
+              700: '#1e3a8a',
+              800: '#132f57',
+              900: '#0b1f3a',
+            },
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- CSS tùy chỉnh dùng chung -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 bg-slate-50">
+  <!-- =======================================================================
+       THANH ĐIỀU HƯỚNG DÙNG CHUNG (NAVBAR)
+       ======================================================================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo & Tên miền chính thức -->
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <span
+            class="w-9 h-9 rounded-lg bg-navy-800 text-white flex items-center justify-center shadow-sm group-hover:bg-navy-600 transition-colors"
+            aria-hidden="true"
+          >
+            <!-- Biểu tượng La bàn -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="currentColor" stroke="none"></polygon>
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-bold text-navy-900 tracking-tight">
+              kthuxinhiu.name.vn
+            </span>
+            <span class="block text-[11px] text-slate-500 font-medium">
+              La Bàn Ví Điện Tử
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu trên máy tính (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1.5" aria-label="Điều hướng chính">
+          <a
+            href="index.html"
+            aria-current="page"
+            class="nav-link nav-link-active px-3.5 py-2 rounded-lg text-sm"
+          >
+            Trang chủ &amp; Nộp bài
+          </a>
+          <a
+            href="du-an.html"
+            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
+          >
+            Trình bày Dự án
+          </a>
+          <a
+            href="khao-sat.html"
+            class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35"
+          >
+            ✦ Khảo sát Game
+          </a>
+          <a
+            href="nhat-ky-ai.html"
+            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
+          >
+            Nhật ký AI
+          </a>
+          <a
+            href="kiem-chung.html"
+            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
+          >
+            Bảng Kiểm chứng
+          </a>
+        </nav>
+
+        <!-- Nút mở menu trên điện thoại (Mobile) -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-navy-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-600"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Mở menu điều hướng"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Danh sách menu trên điện thoại -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white">
+      <nav class="px-4 py-3 space-y-1" aria-label="Điều hướng di động">
+        <a
+          href="index.html"
+          aria-current="page"
+          class="block px-3.5 py-2.5 rounded-lg text-sm nav-link-active"
+        >
+          Trang chủ &amp; Nộp bài
+        </a>
+        <a
+          href="du-an.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+        >
+          Trình bày Dự án
+        </a>
+        <a
+          href="khao-sat.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35"
+        >
+          ✦ Khảo sát Game
+        </a>
+        <a
+          href="nhat-ky-ai.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+        >
+          Nhật ký AI
+        </a>
+        <a
+          href="kiem-chung.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+        >
+          Bảng Kiểm chứng
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       NỘI DUNG CHÍNH
+       ======================================================================= -->
+  <main class="flex-1">
+    <!-- =====================================================================
+         PHẦN A: GIỚI THIỆU CÁ NHÂN (HERO PROFILE)
+         ===================================================================== -->
+    <section class="academic-grid-bg border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Thanh nhấn màu xanh dương đậm ở viền trên -->
+          <div class="h-1.5 bg-gradient-to-r from-navy-900 via-navy-700 to-blue-500"></div>
+
+          <div class="p-6 sm:p-10">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+              <!-- Ảnh đại diện (Placeholder tròn) -->
+              <!-- ===========================================================
+                   CẦN ĐIỀN THÔNG TIN CÁ NHÂN:
+                   Nếu muốn dùng ảnh thật, thay khối div placeholder bên dưới
+                   bằng thẻ <img src="duong-dan-anh.jpg" alt="Ảnh đại diện"
+                   class="w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover border-4 border-navy-100 shadow-sm" />
+                   =========================================================== -->
+              <div class="shrink-0 flex flex-col items-center">
+                <div
+                  class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-navy-50 border-4 border-navy-100 shadow-sm flex flex-col items-center justify-center text-navy-800 select-none"
+                  role="img"
+                  aria-label="Ảnh đại diện cá nhân"
+                >
+                  <svg class="w-12 h-12 text-navy-700/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
+                  </svg>
+                  <span class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-navy-700/80">
+                    Ảnh đại diện
+                  </span>
+                </div>
+                <span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-navy-50 text-navy-800 border border-navy-100">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Hồ sơ học thuật
+                </span>
+              </div>
+
+              <!-- Thông tin sinh viên & Đề tài -->
+              <div class="flex-1 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy-700 bg-navy-50 px-3 py-1 rounded-md border border-navy-100 mb-3">
+                  Trang Chủ Cá Nhân &amp; Cổng Nộp Sản Phẩm
+                </div>
+
+                <!-- CẦN ĐIỀN: Thay "[Điền Họ và Tên]" bằng họ tên đầy đủ của bạn -->
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+                  [Điền Họ và Tên]
+                </h1>
+
+                <!-- Thẻ thông tin MSSV và Lớp/Ngành -->
+                <div class="mt-3 flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-sm">
+                  <!-- CẦN ĐIỀN: Thay "[Điền MSSV]" bằng Mã số sinh viên của bạn -->
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                    <svg class="w-4 h-4 text-navy-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0" />
+                    </svg>
+                    MSSV: <strong class="text-navy-900">[Điền MSSV]</strong>
+                  </span>
+
+                  <!-- CẦN ĐIỀN: Thay "[Điền Lớp - Ngành]" bằng Lớp và Ngành học của bạn -->
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                    <svg class="w-4 h-4 text-navy-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z" />
+                    </svg>
+                    Lớp/Ngành: <strong class="text-navy-900">[Điền Lớp - Ngành]</strong>
+                  </span>
+                </div>
+
+                <!-- CẦN ĐIỀN: Có thể điều chỉnh đoạn giới thiệu bản thân ngắn gọn theo phong cách cá nhân -->
+                <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+                  Xin chào Thầy/Cô và các bạn! Mình là sinh viên thực hiện bài tập lớn ứng dụng công nghệ web và AI có kiểm chứng dữ liệu. Website này tổng hợp đầy đủ trang trình bày kết quả nghiên cứu, nguồn dữ liệu gốc, nhật ký cộng tác với AI và bảng đối chiếu nguồn chính thống để phục vụ công tác chấm điểm và tra cứu minh bạch.
+                </p>
+
+                <!-- Khung nổi bật Tên đề tài nhóm -->
+                <div class="mt-5 p-4 rounded-xl bg-navy-50/80 border border-navy-200/80 text-left">
+                  <div class="flex items-start gap-3">
+                    <div class="shrink-0 w-9 h-9 rounded-lg bg-navy-800 text-white flex items-center justify-center mt-0.5">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold uppercase tracking-wider text-navy-700">
+                        Đề tài nhóm — Dự án “La Bàn Ví Điện Tử”
+                      </p>
+                      <p class="mt-1 text-sm sm:text-base font-bold text-navy-900">
+                        “Phí và tiện ích của ví điện tử đối với người mới đi làm thu nhập trung bình/thấp”
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nút hành động chính (CTA) -->
+                <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                  <a
+                    href="du-an.html"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-navy-800 text-white text-sm sm:text-base font-semibold shadow-sm hover:bg-navy-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-600 transition-colors"
+                  >
+                    <span>Xem Trang Trình Bày Dự Án</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                  <a
+                    href="#cong-nop-bai"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-navy-800 border border-slate-300 text-sm sm:text-base font-medium hover:bg-slate-50 hover:border-navy-600 transition-colors"
+                  >
+                    Đi tới Cổng nộp 4 sản phẩm
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PHẦN B: CỔNG NỘP 4 SẢN PHẨM CHO GIẢNG VIÊN
+         ===================================================================== -->
+    <section id="cong-nop-bai" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Tiêu đề khu vực -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+              Danh mục bàn giao chính thức
+            </span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+              Cổng Nộp 4 Sản Phẩm Cho Giảng Viên
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+              Toàn bộ 4 hạng mục bắt buộc được tổ chức thống nhất trên tên miền
+              <span class="font-semibold text-navy-800">https://kthuxinhiu.name.vn/</span>.
+              Giảng viên có thể mở trực tiếp hoặc sao chép nhanh đường dẫn của từng sản phẩm.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lưới 4 thẻ sản phẩm (4 Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- THẺ 1: Trang web trình bày kết quả -->
+          <article class="academic-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-12 h-12 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-800 border border-navy-100">
+                  Sản phẩm 01
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-lg font-bold text-navy-900">
+                1. Trang web trình bày kết quả
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Trang trình bày dự án <strong>“La Bàn Ví Điện Tử”</strong> gồm tổng quan vấn đề, công cụ chẩn đoán sức khỏe ví thang điểm 100, thanh trượt mô phỏng chi phí trả góp/trễ hạn và bảng khung so sánh biểu phí.
+              </p>
+
+              <div class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+                https://kthuxinhiu.name.vn/du-an.html
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
+              <a
+                href="du-an.html"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
+              >
+                <span>Mở sản phẩm</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-copy-link="https://kthuxinhiu.name.vn/du-an.html"
+                class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
+                title="Sao chép đường dẫn sản phẩm 1"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy link</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- THẺ 2: Thư mục dữ liệu gốc (Drive hoặc GitHub) -->
+          <article class="academic-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+                  Sản phẩm 02
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-lg font-bold text-navy-900">
+                2. Thư mục dữ liệu gốc (Drive hoặc GitHub)
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Lưu trữ toàn bộ bằng chứng kiểm chứng biểu phí (ảnh chụp màn hình), tài liệu thu thập dữ liệu gốc và mã nguồn của dự án để phục vụ hậu kiểm.
+              </p>
+
+              <!-- Ghi chú nhắc cấp quyền xem công khai -->
+              <div class="mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-2 text-xs text-amber-900">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                </svg>
+                <span>
+                  <strong>Lưu ý quyền truy cập:</strong> Vui lòng bật chế độ chia sẻ công khai
+                  (<em>“Bất kỳ ai có đường liên kết đều có thể xem”</em> trên Google Drive hoặc repo <em>Public</em> trên GitHub) trước khi nộp cho giảng viên.
+                </span>
+              </div>
+
+              <!-- CẦN ĐIỀN: Dán link Google Drive hoặc GitHub thật vào thuộc tính href và data-copy-link bên dưới -->
+              <div class="mt-3 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+                [DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
+              <!-- CẦN ĐIỀN: Thay "[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]" bằng URL thật -->
+              <a
+                href="[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-placeholder-link="true"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
+              >
+                <span>Mở sản phẩm</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+              <!-- CẦN ĐIỀN: Cập nhật cùng URL thật vào data-copy-link -->
+              <button
+                type="button"
+                data-copy-link="[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]"
+                class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
+                title="Sao chép đường dẫn thư mục dữ liệu gốc"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy link</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- THẺ 3: Nhật ký làm việc với AI -->
+          <article class="academic-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                  Sản phẩm 03
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-lg font-bold text-navy-900">
+                3. Nhật ký làm việc với AI
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Ghi chép minh bạch 6 giai đoạn phối hợp với AI (ngày 18/12/2026): yêu cầu đầu vào, kết quả hỗ trợ, các lỗi/hạn chế đã phát hiện và lý do nhóm chủ động điều chỉnh.
+              </p>
+
+              <div class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+                https://kthuxinhiu.name.vn/nhat-ky-ai.html
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
+              <a
+                href="nhat-ky-ai.html"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
+              >
+                <span>Mở sản phẩm</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-copy-link="https://kthuxinhiu.name.vn/nhat-ky-ai.html"
+                class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
+                title="Sao chép đường dẫn Nhật ký AI"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy link</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- THẺ 4: Bảng kiểm chứng -->
+          <article class="academic-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  Sản phẩm 04
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-lg font-bold text-navy-900">
+                4. Bảng kiểm chứng
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Hệ thống đối chiếu 6 nguồn công bố chính thức gồm NAPAS, MoMo, ShopeePay, ZaloPay, Ngân hàng Nhà nước VN (SBV) và Trung tâm Thông tin Tín dụng Quốc gia (CIC).
+              </p>
+
+              <div class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+                https://kthuxinhiu.name.vn/kiem-chung.html
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
+              <a
+                href="kiem-chung.html"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
+              >
+                <span>Mở sản phẩm</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-copy-link="https://kthuxinhiu.name.vn/kiem-chung.html"
+                class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
+                title="Sao chép đường dẫn Bảng kiểm chứng"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy link</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       CHÂN TRANG (FOOTER)
+       ======================================================================= -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <div class="text-center sm:text-left">
+          <p class="font-semibold text-navy-900">kthuxinhiu.name.vn — Dự án La Bàn Ví Điện Tử</p>
+          <p class="text-xs mt-1">
+            Đề tài: Phí và tiện ích của ví điện tử đối với người mới đi làm thu nhập trung bình/thấp.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium">
+          <a href="index.html" class="text-navy-700 hover:underline">Trang chủ</a>
+          <a href="du-an.html" class="hover:text-navy-700 hover:underline">Trình bày Dự án</a>
+          <a href="khao-sat.html" class="text-[#9E2A4B] font-semibold hover:underline">✦ Khảo sát Game</a>
+          <a href="nhat-ky-ai.html" class="hover:text-navy-700 hover:underline">Nhật ký AI</a>
+          <a href="kiem-chung.html" class="hover:text-navy-700 hover:underline">Bảng Kiểm chứng</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thông báo nổi (Toast) khi sao chép liên kết -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="copy-toast bg-navy-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="copy-toast-text">Đã sao chép đường dẫn!</span>
+  </div>
+
+  <!-- Script tương tác nhẹ riêng cho trang chủ (Menu mobile & Nút Copy link) -->
+  <script>
+    (function () {
+      // 1. Đóng/mở menu trên thiết bị di động
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      // 2. Xử lý thông báo Toast và sao chép đường dẫn sản phẩm
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('copy-toast-text');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toast || !toastText) return;
+        toastText.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2500);
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            resolve();
+          } catch (err) {
+            reject(err);
+          } finally {
+            document.body.removeChild(textarea);
+          }
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const link = button.getAttribute('data-copy-link') || '';
+          if (link.includes('[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]')) {
+            showToast('Chưa dán link Drive/GitHub thật trong index.html!');
+            return;
+          }
+          copyTextToClipboard(link)
+            .then(function () {
+              showToast('Đã sao chép đường dẫn: ' + link);
+            })
+            .catch(function () {
+              showToast('Không thể sao chép tự động, vui lòng sao chép thủ công.');
+            });
+        });
+      });
+
+      // Nhắc nhẹ nếu người dùng bấm mở liên kết Drive/GitHub khi chưa thay placeholder
+      document.querySelectorAll('a[data-placeholder-link="true"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (event) {
+          const href = anchor.getAttribute('href') || '';
+          if (href.includes('[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]')) {
+            event.preventDefault();
+            showToast('Hãy thay [DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY] bằng link thật trong index.html.');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trình bày Dự án “La Bàn Ví Điện Tử” — kthuxinhiu.name.vn</title>
+  <meta name="description"
+    content="Trang trình bày kết quả dự án La Bàn Ví Điện Tử: Phân tích phí và tiện ích ví điện tử, công cụ chẩn đoán sức khỏe ví thang điểm 100 và mô phỏng chi phí thực tế." />
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#f3f7fd',
+              100: '#e8f0fe',
+              200: '#c7dbfc',
+              600: '#1d4ed8',
+              700: '#1e3a8a',
+              800: '#132f57',
+              900: '#0b1f3a',
+            },
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- CSS tùy chỉnh dùng chung -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="min-h-screen flex flex-col text-slate-800 bg-slate-50">
+  <!-- =======================================================================
+       THANH ĐIỀU HƯỚNG DÙNG CHUNG (NAVBAR)
+       ======================================================================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo & Tên miền -->
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <span
+            class="w-9 h-9 rounded-lg bg-navy-800 text-white flex items-center justify-center shadow-sm group-hover:bg-navy-600 transition-colors"
+            aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="currentColor" stroke="none">
+              </polygon>
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-bold text-navy-900 tracking-tight">
+              kthuxinhiu.name.vn
+            </span>
+            <span class="block text-[11px] text-slate-500 font-medium">
+              La Bàn Ví Điện Tử
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-1.5" aria-label="Điều hướng chính">
+          <a href="index.html"
+            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
+            Trang chủ &amp; Nộp bài
+          </a>
+          <a href="du-an.html" aria-current="page" class="nav-link nav-link-active px-3.5 py-2 rounded-lg text-sm">
+            Trình bày Dự án
+          </a>
+          <a href="khao-sat.html"
+            class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35">
+            ✦ Khảo sát Game
+          </a>
+          <a href="nhat-ky-ai.html"
+            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
+            Nhật ký AI
+          </a>
+          <a href="kiem-chung.html"
+            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
+            Bảng Kiểm chứng
+          </a>
+        </nav>
+
+        <!-- Nút Menu Mobile -->
+        <button id="mobile-menu-btn" type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-navy-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-600"
+          aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu điều hướng">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white">
+      <nav class="px-4 py-3 space-y-1" aria-label="Điều hướng di động">
+        <a href="index.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
+          Trang chủ &amp; Nộp bài
+        </a>
+        <a href="du-an.html" aria-current="page" class="block px-3.5 py-2.5 rounded-lg text-sm nav-link-active">
+          Trình bày Dự án
+        </a>
+        <a href="khao-sat.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35">
+          ✦ Khảo sát Game
+        </a>
+        <a href="nhat-ky-ai.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
+          Nhật ký AI
+        </a>
+        <a href="kiem-chung.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
+          Bảng Kiểm chứng
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       NỘI DUNG CHÍNH — 4 PHẦN CHỨC NĂNG LIÊN HOÀN
+       ======================================================================= -->
+  <main class="flex-1">
+    <!-- =====================================================================
+         PHẦN 2.1: TỔNG QUAN VẤN ĐỀ
+         ===================================================================== -->
+    <section id="tong-quan" class="academic-grid-bg border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider">
+            Dự án nghiên cứu ứng dụng • Phần 2.1
+          </div>
+          <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight leading-tight">
+            La Bàn Ví Điện Tử
+          </h1>
+          <p class="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
+            Phân tích <strong class="text-navy-900">phí và tiện ích của ví điện tử đối với người mới đi làm thu nhập
+              trung bình/thấp</strong> — giúp nhận diện sớm rủi ro dòng tiền, phí chuyển đổi trả góp và nguy cơ trễ hạn
+            ảnh hưởng điểm tín dụng CIC.
+          </p>
+        </div>
+
+        <!-- Khung Đối tượng mục tiêu -->
+        <div class="mt-8 bg-white rounded-2xl border border-navy-200 shadow-sm p-6 sm:p-7">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-800 text-white flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-navy-600">
+                  Đối tượng mục tiêu của nghiên cứu
+                </p>
+                <h2 class="mt-1 text-lg sm:text-xl font-bold text-navy-900">
+                  Người mới đi làm (22–25 tuổi)
+                </h2>
+                <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                  Nhóm lao động trẻ mới ra trường, thu nhập ở mức trung bình/thấp, thường chọn ví điện tử và tính năng
+                  <em>Ví trả sau / Mua trước trả sau (BNPL)</em> như giải pháp thay thế khi chưa đủ điều kiện mở thẻ tín
+                  dụng ngân hàng.
+                </p>
+              </div>
+            </div>
+
+            <!-- 4 chỉ báo nhanh về chân dung đối tượng -->
+            <div class="grid grid-cols-2 gap-2.5 shrink-0 md:w-80">
+              <div class="px-3.5 py-2.5 rounded-xl bg-navy-50 border border-navy-100">
+                <span class="block text-[11px] font-medium text-slate-500">Độ tuổi</span>
+                <span class="text-sm font-bold text-navy-900">22 – 25 tuổi</span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-navy-50 border border-navy-100">
+                <span class="block text-[11px] font-medium text-slate-500">Thu nhập ròng</span>
+                <span class="text-sm font-bold text-navy-900">6 – 10 triệu/tháng</span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-navy-50 border border-navy-100">
+                <span class="block text-[11px] font-medium text-slate-500">Công cụ tín dụng</span>
+                <span class="text-sm font-bold text-navy-900">Chưa có thẻ tín dụng</span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-navy-50 border border-navy-100">
+                <span class="block text-[11px] font-medium text-slate-500">Đệm tài chính</span>
+                <span class="text-sm font-bold text-navy-900">Ít quỹ dự phòng</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Hoàn cảnh phát sinh vấn đề -->
+        <div class="mt-8">
+          <h2 class="text-lg font-bold text-navy-900 mb-4">
+            3 hoàn cảnh điển hình làm phát sinh “bẫy phí” và áp lực dòng tiền
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Hoàn cảnh 1 -->
+            <article class="academic-card rounded-2xl p-6">
+              <div
+                class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center font-extrabold text-sm">
+                01
+              </div>
+              <h3 class="mt-4 text-base font-bold text-navy-900">
+                Chia trả góp món đồ lớn nhưng bỏ qua phí ẩn
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Khi mua điện thoại, laptop hoặc đồ gia dụng qua Ví trả sau/BNPL, người dùng thường chỉ nhìn số tiền góp
+                mỗi tháng mà bỏ qua <strong>phí chuyển đổi trả góp</strong> và <strong>phí duy trì hàng tháng</strong>.
+              </p>
+            </article>
+
+            <!-- Hoàn cảnh 2 -->
+            <article class="academic-card rounded-2xl p-6">
+              <div
+                class="w-10 h-10 rounded-xl bg-red-50 text-red-700 border border-red-200 flex items-center justify-center font-extrabold text-sm">
+                02
+              </div>
+              <h3 class="mt-4 text-base font-bold text-navy-900">
+                Lương về trễ 3–5 ngày: phạt chậm trả &amp; rủi ro CIC
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Thiếu quỹ dự phòng khiến chỉ cần công ty trả lương chậm vài ngày là lập tức dính <strong>lãi/phí phạt
+                  chậm trả</strong>, thậm chí đối mặt nguy cơ ghi nhận nợ quá hạn trên <strong>hệ thống tín dụng
+                  CIC</strong>.
+              </p>
+            </article>
+
+            <!-- Hoàn cảnh 3 -->
+            <article class="academic-card rounded-2xl p-6">
+              <div
+                class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center font-extrabold text-sm">
+                03
+              </div>
+              <h3 class="mt-4 text-base font-bold text-navy-900">
+                Cộng dồn các khoản phí giao dịch lặt vặt
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Phí rút tiền về ngân hàng vượt hạn mức miễn phí, phí thanh toán hóa đơn hay chuyển tiền lặp lại nhiều
+                lần mỗi tháng tuy nhỏ lẻ nhưng cộng dồn lại bào mòn đáng kể thu nhập ròng.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Nút CTA cuộn xuống phần Khảo sát -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#chan-doan"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-navy-800 text-white text-sm sm:text-base font-semibold shadow-sm hover:bg-navy-600 transition-colors">
+            <span>Bắt đầu Chẩn đoán Sức khỏe Ví (Thang điểm 100)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="#mo-phong-chi-phi"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-navy-800 border border-slate-300 text-sm sm:text-base font-medium hover:bg-slate-50 hover:border-navy-600 transition-colors">
+            Đi tới Mini Calculator
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PHẦN 2.2: HỆ THỐNG CHẨN ĐOÁN SỨC KHỎE VÍ — THANG ĐIỂM 100
+         ===================================================================== -->
+    <section id="chan-doan" class="py-12 sm:py-16 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+            Phần 2.2 • Công cụ đánh giá tương tác
+          </span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+            Hệ Thống Chẩn Đoán Sức Khỏe Ví (Thang Điểm 100)
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Trả lời đầy đủ 5 câu hỏi bên dưới để đo lường mức độ rủi ro phí và trễ hạn dựa trên 3 trụ cột trọng số:
+            <strong>Dòng tiền &amp; Dự phòng (35%)</strong>,
+            <strong>Mức độ dùng Ví trả sau (40%)</strong> và
+            <strong>Tần suất giao dịch &amp; Nhận thức biểu phí (25%)</strong>.
+          </p>
+        </div>
+
+        <form id="wallet-quiz-form" class="space-y-5" novalidate>
+          <!-- CÂU 1: Thu nhập ròng hàng tháng (Tối đa 15đ) -->
+          <fieldset id="question-card-1" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <legend class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <span class="text-base font-bold text-navy-900">
+                Câu 1. Thu nhập ròng hàng tháng hiện tại của bạn ở mức nào?
+              </span>
+              <span
+                class="text-xs font-semibold px-2.5 py-1 rounded-full bg-navy-50 text-navy-800 border border-navy-100">
+                Trọng số tối đa: 15 điểm
+              </span>
+            </legend>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="quiz-option-label block">
+                <input type="radio" name="q1" value="0" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Trên 10 triệu VNĐ</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-emerald-700">0 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q1" value="8" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Từ 7 – 10 triệu VNĐ</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-amber-700">8 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q1" value="15" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Dưới 7 triệu VNĐ</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-red-700">15 điểm rủi ro</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- CÂU 2: Quỹ dự phòng khi lương trễ/đột xuất (Tối đa 20đ) -->
+          <fieldset id="question-card-2" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <legend class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <span class="text-base font-bold text-navy-900">
+                Câu 2. Quỹ dự phòng của bạn khi lương về trễ hoặc có việc đột xuất?
+              </span>
+              <span
+                class="text-xs font-semibold px-2.5 py-1 rounded-full bg-navy-50 text-navy-800 border border-navy-100">
+                Trọng số tối đa: 20 điểm
+              </span>
+            </legend>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="quiz-option-label block">
+                <input type="radio" name="q2" value="0" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Đủ sống trên 1 tháng</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-emerald-700">0 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q2" value="10" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Đủ trang trải 1 – 2 tuần</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-amber-700">10 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q2" value="20" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Không có quỹ dự phòng</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-red-700">20 điểm rủi ro</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- CÂU 3: Mức độ dùng Ví trả sau / Mua trước trả sau (Tối đa 40đ) -->
+          <fieldset id="question-card-3" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <legend class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <span class="text-base font-bold text-navy-900">
+                Câu 3. Mức độ sử dụng Ví trả sau / Mua trước trả sau (BNPL) của bạn?
+              </span>
+              <span
+                class="text-xs font-semibold px-2.5 py-1 rounded-full bg-navy-50 text-navy-800 border border-navy-100">
+                Trọng số tối đa: 40 điểm
+              </span>
+            </legend>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="quiz-option-label block">
+                <input type="radio" name="q3" value="0" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Chỉ dùng ví thường (tiền có sẵn)</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-emerald-700">0 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q3" value="15" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Thỉnh thoảng dùng, luôn trả đủ 1 kỳ đúng hạn</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-amber-700">15 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q3" value="40" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Thường xuyên trả góp 3–12 tháng hoặc từng trễ
+                    hạn</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-red-700">40 điểm rủi ro</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- CÂU 4: Tần suất rút tiền/chuyển khoản/hóa đơn qua ví (Tối đa 10đ) -->
+          <fieldset id="question-card-4" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <legend class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <span class="text-base font-bold text-navy-900">
+                Câu 4. Tần suất rút tiền, chuyển khoản hoặc thanh toán hóa đơn qua ví?
+              </span>
+              <span
+                class="text-xs font-semibold px-2.5 py-1 rounded-full bg-navy-50 text-navy-800 border border-navy-100">
+                Trọng số tối đa: 10 điểm
+              </span>
+            </legend>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="quiz-option-label block">
+                <input type="radio" name="q4" value="0" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Dưới 5 lần/tháng</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-emerald-700">0 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q4" value="5" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Từ 5 – 15 lần/tháng</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-amber-700">5 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q4" value="10" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Trên 15 lần/tháng</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-red-700">10 điểm rủi ro</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- CÂU 5: Mức độ nắm rõ biểu phí ví đang dùng (Tối đa 15đ) -->
+          <fieldset id="question-card-5" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <legend class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <span class="text-base font-bold text-navy-900">
+                Câu 5. Mức độ nắm rõ biểu phí và điều khoản của ví bạn đang sử dụng?
+              </span>
+              <span
+                class="text-xs font-semibold px-2.5 py-1 rounded-full bg-navy-50 text-navy-800 border border-navy-100">
+                Trọng số tối đa: 15 điểm
+              </span>
+            </legend>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="quiz-option-label block">
+                <input type="radio" name="q5" value="0" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Đọc kỹ hợp đồng &amp; biểu phí</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-emerald-700">0 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q5" value="8" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Chỉ nhìn số tiền trả góp hàng tháng</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-amber-700">8 điểm rủi ro</span>
+                </div>
+              </label>
+              <label class="quiz-option-label block">
+                <input type="radio" name="q5" value="15" class="quiz-option-input sr-only" />
+                <div
+                  class="quiz-option-box h-full p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <span class="text-sm font-semibold text-navy-900">Không biết rõ phí phạt khi trễ hạn</span>
+                  <span class="mt-2 inline-block text-xs font-medium text-red-700">15 điểm rủi ro</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Hộp thông báo lỗi khi chưa chọn đủ 5 câu -->
+          <div id="quiz-error" role="alert"
+            class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800 flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <span id="quiz-error-text">Vui lòng chọn đáp án cho tất cả 5 câu hỏi.</span>
+          </div>
+
+          <!-- Nút hành động chấm điểm -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-navy-800 text-white text-sm sm:text-base font-bold shadow-sm hover:bg-navy-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-600 transition-colors">
+              <span>Chấm Điểm Sức Khỏe Ví</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+            <button id="quiz-reset-btn" type="button"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-slate-700 border border-slate-300 text-sm font-semibold hover:bg-slate-100 transition-colors">
+              Làm lại khảo sát
+            </button>
+          </div>
+        </form>
+
+        <!-- KHUNG HIỂN THỊ KẾT QUẢ CHẨN ĐOÁN (Ẩn cho đến khi bấm chấm điểm) -->
+        <div id="quiz-result" class="hidden mt-8 bg-white rounded-2xl border-2 border-navy-200 shadow-md p-6 sm:p-8"
+          aria-live="polite">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Kết quả chẩn đoán rủi ro ví điện tử
+              </p>
+              <div class="mt-2 flex flex-wrap items-center gap-3">
+                <span id="result-score-value" class="text-3xl sm:text-4xl font-extrabold text-navy-900">
+                  0 / 100
+                </span>
+                <span id="result-risk-badge"
+                  class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                  Đang đánh giá
+                </span>
+              </div>
+            </div>
+
+            <!-- 3 chỉ số thành phần -->
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="block text-[11px] text-slate-500">Dòng tiền</span>
+                <span id="subscore-cashflow" class="text-sm font-bold text-navy-900">0 / 35đ</span>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="block text-[11px] text-slate-500">Ví trả sau</span>
+                <span id="subscore-bnpl" class="text-sm font-bold text-navy-900">0 / 40đ</span>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="block text-[11px] text-slate-500">Phí &amp; Biết phí</span>
+                <span id="subscore-fee" class="text-sm font-bold text-navy-900">0 / 25đ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thanh tiến trình điểm số (0 – 100) -->
+          <div class="mt-6">
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-2">
+              <span>0đ (An toàn)</span>
+              <span>35đ (Ranh giới nhạy cảm)</span>
+              <span>70đ (Vùng cảnh báo)</span>
+              <span>100đ</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+              <div id="result-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                class="h-full rounded-full transition-all duration-500 ease-out bg-emerald-500" style="width: 0%"></div>
+            </div>
+            <div class="mt-2.5 flex flex-wrap gap-4 text-xs text-slate-600">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> 0–35: Kiểm soát tốt
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> 36–69: Nhạy cảm dòng tiền
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> 70–100: Cảnh báo bẫy phí &amp; trễ hạn
+              </span>
+            </div>
+          </div>
+
+          <!-- Cảnh báo chính về rủi ro trễ hạn / CIC -->
+          <div id="result-warning-box" class="mt-6 p-4 rounded-xl border bg-slate-50 border-slate-200">
+            <h3 id="result-warning-title" class="text-base font-bold">
+              Cảnh báo rủi ro
+            </h3>
+            <p id="result-warning-desc" class="mt-1.5 text-sm leading-relaxed">
+              Nội dung cảnh báo sẽ hiển thị tại đây.
+            </p>
+          </div>
+
+          <!-- Gợi ý hành động cụ thể -->
+          <div class="mt-6">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-navy-800 mb-3">
+              Gợi ý hành động cụ thể cho bạn
+            </h3>
+            <ul id="result-action-list" class="space-y-2.5"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PHẦN 2.3: MINI CALCULATOR — SO SÁNH PHÍ TỪNG VÍ & ĐỀ XUẤT PHÙ HỢP
+         ===================================================================== -->
+    <section id="mo-phong-chi-phi" class="py-12 sm:py-16 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+            Phần 2.3 • Mini Calculator so sánh trực quan
+          </span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+            So Sánh Chi Phí Thực Tế 3 Ví &amp; Gợi Ý Phù Hợp
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Điều chỉnh giá trị món đồ, kỳ hạn trả góp, số ngày lương về trễ và nhu cầu sử dụng chính để đối chiếu trực
+            tiếp mức phí ước tính giữa <strong>MoMo</strong>, <strong>ShopeePay</strong> và <strong>ZaloPay</strong>.
+          </p>
+        </div>
+
+        <!-- Thông báo học thuật về dữ liệu mô phỏng (WALLET_FEE_CONFIGS) -->
+        <div
+          class="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3 text-xs sm:text-sm text-amber-900">
+          <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+          </svg>
+          <div>
+            <strong>Ghi chú minh bạch học thuật:</strong> Các thông số phí của từng ví hiện được khai báo trong đối
+            tượng mô phỏng
+            (<code class="font-mono bg-amber-100 px-1.5 py-0.5 rounded">WALLET_FEE_CONFIGS</code> trong <code
+              class="font-mono bg-amber-100 px-1.5 py-0.5 rounded">script.js</code>) để minh họa sự chênh lệch chi phí.
+            Nhóm sẽ thay bằng biểu phí thật đã kiểm chứng bằng ảnh chụp màn hình trước khi công bố chính thức.
+          </div>
+        </div>
+
+        <!-- BỘ ĐIỀU KHIỂN ĐẦU VÀO (4 MỤC INPUT) -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-7">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+            <!-- Điều khiển 1: Giá trị món đồ -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <label for="calc-price-slider" class="text-sm font-bold text-navy-900">
+                  1. Giá trị món đồ cần mua
+                </label>
+                <span id="calc-price-display"
+                  class="text-base font-extrabold text-navy-700 bg-white px-3 py-1 rounded-lg border border-navy-100">
+                  5.000.000 VNĐ
+                </span>
+              </div>
+              <input id="calc-price-slider" type="range" min="1000000" max="20000000" step="500000" value="5000000"
+                autocomplete="off" class="custom-slider" />
+              <div class="mt-1.5 grid grid-cols-3 text-xs text-slate-500">
+                <span class="text-left">1.000.000 VNĐ</span>
+                <span class="text-center">10.500.000 VNĐ</span>
+                <span class="text-right">20.000.000 VNĐ</span>
+              </div>
+            </div>
+
+            <!-- Điều khiển 2: Kỳ hạn trả góp (Mặc định chọn 6 tháng) -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span id="calc-term-label" class="text-sm font-bold text-navy-900">
+                  2. Kỳ hạn trả góp dự kiến
+                </span>
+                <span id="calc-term-display" class="text-sm font-bold text-navy-700">
+                  6 tháng
+                </span>
+              </div>
+              <div id="calc-term-group" role="radiogroup" aria-labelledby="calc-term-label"
+                class="grid grid-cols-3 gap-2.5">
+                <button type="button" role="radio" aria-checked="false" data-term="3"
+                  class="calc-term-btn text-center py-3 px-2 rounded-xl border border-slate-200 bg-white font-semibold text-sm text-slate-700 hover:border-blue-300 hover:bg-slate-50 transition-all cursor-pointer">
+                  3 tháng
+                </button>
+                <button type="button" role="radio" aria-checked="true" data-term="6"
+                  class="calc-term-btn text-center py-3 px-2 rounded-xl border-2 border-navy-600 bg-navy-50 font-bold text-sm text-navy-900 shadow-sm transition-all cursor-pointer">
+                  6 tháng
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-term="12"
+                  class="calc-term-btn text-center py-3 px-2 rounded-xl border border-slate-200 bg-white font-semibold text-sm text-slate-700 hover:border-blue-300 hover:bg-slate-50 transition-all cursor-pointer">
+                  12 tháng
+                </button>
+              </div>
+            </div>
+
+            <!-- Điều khiển 3: Số ngày dự kiến lương về trễ (Mặc định 5 ngày, giữa khoảng 0–10) -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <label for="calc-delay-slider" class="text-sm font-bold text-navy-900">
+                  3. Số ngày dự kiến lương về trễ
+                </label>
+                <span id="calc-delay-display"
+                  class="text-base font-extrabold text-red-600 bg-white px-3 py-1 rounded-lg border border-red-100">
+                  5 ngày
+                </span>
+              </div>
+              <input id="calc-delay-slider" type="range" min="0" max="10" step="1" value="5" autocomplete="off"
+                class="custom-slider" />
+              <div class="mt-1.5 grid grid-cols-3 text-xs text-slate-500">
+                <span class="text-left">0 ngày (Đúng hạn)</span>
+                <span class="text-center">5 ngày</span>
+                <span class="text-right">10 ngày</span>
+              </div>
+            </div>
+
+            <!-- Điều khiển 4: Nhu cầu sử dụng chính của bạn -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span id="calc-need-label" class="text-sm font-bold text-navy-900">
+                  4. Nhu cầu sử dụng chính của bạn
+                </span>
+              </div>
+              <div id="calc-need-group" role="radiogroup" aria-labelledby="calc-need-label"
+                class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button type="button" role="radio" aria-checked="false" data-need="ecommerce"
+                  class="calc-need-btn text-left sm:text-center py-2.5 px-3 rounded-xl border border-slate-200 bg-white font-semibold text-xs sm:text-sm text-slate-700 hover:border-blue-300 hover:bg-slate-50 transition-all cursor-pointer leading-snug">
+                  Mua sắm TMĐT &amp; săn ưu đãi
+                </button>
+                <button type="button" role="radio" aria-checked="true" data-need="daily"
+                  class="calc-need-btn text-left sm:text-center py-2.5 px-3 rounded-xl border-2 border-navy-600 bg-navy-50 font-bold text-xs sm:text-sm text-navy-900 shadow-sm transition-all cursor-pointer leading-snug">
+                  Chi tiêu hằng ngày &amp; đóng hóa đơn
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-need="transfer"
+                  class="calc-need-btn text-left sm:text-center py-2.5 px-3 rounded-xl border border-slate-200 bg-white font-semibold text-xs sm:text-sm text-slate-700 hover:border-blue-300 hover:bg-slate-50 transition-all cursor-pointer leading-snug">
+                  Thường xuyên rút/chuyển tiền về ngân hàng
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KẾT QUẢ TÁCH RIÊNG 3 ỨNG DỤNG (MOMO | SHOPEEPAY | ZALOPAY) -->
+        <div class="mt-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base font-bold text-navy-900">
+              Đối chiếu chi phí ước tính theo từng ứng dụng
+            </h3>
+            <span id="calc-scenario-summary" class="text-xs font-medium text-slate-500">
+              Giá gốc: 5.000.000 VNĐ • Kỳ hạn: 6 tháng • Trễ: 5 ngày
+            </span>
+          </div>
+
+          <!-- Lưới 3 thẻ so sánh đặt ngang hàng (render động từ WALLET_FEE_CONFIGS trong script.js) -->
+          <div id="wallet-comparison-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5" aria-live="polite">
+            <!-- Các thẻ MoMo, ShopeePay, ZaloPay được tự động tạo bởi script.js -->
+          </div>
+        </div>
+
+        <!-- KHUNG ĐỀ XUẤT VÍ PHÙ HỢP NHẤT CHO BẠN (SMART RECOMMENDATION BOX) -->
+        <div id="smart-recommendation-box" class="mt-6 rounded-2xl border border-navy-200 bg-navy-50/70 p-6 shadow-sm"
+          aria-live="polite">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-navy-800 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold uppercase tracking-wider text-navy-600">
+                Đề xuất ví phù hợp nhất cho bạn
+              </p>
+              <h3 id="rec-headline" class="mt-1 text-base sm:text-lg font-extrabold text-navy-900">
+                Đang phân tích kịch bản phù hợp...
+              </h3>
+              <p id="rec-reason" class="mt-2 text-sm text-slate-700 leading-relaxed"></p>
+              <p id="rec-fee-note" class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+
+              <!-- Dòng cảnh báo màu đỏ nhạt khi số ngày dự kiến lương về trễ > 0 -->
+              <div id="rec-delay-warning"
+                class="hidden mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-900 flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+                <span id="rec-delay-warning-text"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             KHỐI BỔ SUNG 1: HƯỚNG DẪN NHANH — VÍ NÀO PHÙ HỢP VỚI BẠN?
+             ================================================================= -->
+        <div class="mt-6 bg-slate-50 rounded-2xl border border-slate-200 p-6">
+          <div class="mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-navy-900">
+              Hướng dẫn nhanh: Ví nào phù hợp với bạn?
+            </h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600">
+              Tóm tắt nhanh tình huống nên tận dụng tiện ích và thời điểm cần cân nhắc tránh phát sinh phí ngoài ý muốn
+              ở từng ví.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- MoMo -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col gap-3">
+              <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #A50064;"
+                  aria-hidden="true"></span>
+                <h4 class="text-sm font-bold text-navy-900">MoMo <span class="font-normal text-slate-500">(Ví Trả
+                    Sau)</span></h4>
+              </div>
+              <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+                <p class="flex items-start gap-2 text-slate-700">
+                  <span class="font-extrabold text-emerald-600 shrink-0" aria-hidden="true">✓</span>
+                  <span><strong class="text-emerald-800">Nên dùng khi:</strong> Thanh toán hóa đơn, ăn uống, chi tiêu
+                    hằng ngày trong hệ sinh thái rộng và luôn trả đủ 1 kỳ đúng hạn.</span>
+                </p>
+                <p class="flex items-start gap-2 text-slate-700">
+                  <span class="font-extrabold text-red-600 shrink-0" aria-hidden="true">✕</span>
+                  <span><strong class="text-red-800">Cân nhắc tránh khi:</strong> Phát sinh dư nợ nhỏ lẻ dễ bị tính phí
+                    duy trì hàng tháng hoặc mua trả góp khi chưa tính tổng phí chuyển đổi.</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- ShopeePay -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col gap-3">
+              <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #EE4D2D;"
+                  aria-hidden="true"></span>
+                <h4 class="text-sm font-bold text-navy-900">ShopeePay <span
+                    class="font-normal text-slate-500">(SPayLater)</span></h4>
+              </div>
+              <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+                <p class="flex items-start gap-2 text-slate-700">
+                  <span class="font-extrabold text-emerald-600 shrink-0" aria-hidden="true">✓</span>
+                  <span><strong class="text-emerald-800">Nên dùng khi:</strong> Mua sắm trên Shopee có nhiều voucher/mã
+                    giảm giá đủ lớn để bù chi phí và thanh toán gọn trong kỳ ngắn.</span>
+                </p>
+                <p class="flex items-start gap-2 text-slate-700">
+                  <span class="font-extrabold text-red-600 shrink-0" aria-hidden="true">✕</span>
+                  <span><strong class="text-red-800">Cân nhắc tránh khi:</strong> Trả góp dài hạn (6–12 tháng) không có
+                    ưu đãi bù phí vì phí chuyển đổi theo từng kỳ hạn làm tổng tiền đội lên cao.</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- ZaloPay -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col gap-3">
+              <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #0068FF;"
+                  aria-hidden="true"></span>
+                <h4 class="text-sm font-bold text-navy-900">ZaloPay <span class="font-normal text-slate-500">(Tài khoản
+                    Trả Sau)</span></h4>
+              </div>
+              <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+                <p class="flex items-start gap-2 text-slate-700">
+                  <span class="font-extrabold text-emerald-600 shrink-0" aria-hidden="true">✓</span>
+                  <span><strong class="text-emerald-800">Nên dùng khi:</strong> Giao dịch nhanh ngay trong Zalo, tiện
+                    chuyển tiền và thanh toán gọn trong hạn mức miễn phí của ví.</span>
+                </p>
+                <p class="flex items-start gap-2 text-slate-700">
+                  <span class="font-extrabold text-red-600 shrink-0" aria-hidden="true">✕</span>
+                  <span><strong class="text-red-800">Cân nhắc tránh khi:</strong> Dòng tiền lương hay về trễ hoặc chưa
+                    kiểm tra kỹ điều khoản phí chậm trả và hạn mức rút tiền về ngân hàng.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             KHỐI BỔ SUNG 2: CẢNH BÁO ĐỎ NỔI BẬT — QUÁ HẠN TRÊN 5 NGÀY
+             (Tự động làm nổi bật hơn và hiện nhãn báo động khi delayDays >= 5)
+             ================================================================= -->
+        <div id="overdue-warning-box"
+          class="mt-6 rounded-2xl border-2 border-red-500 bg-[#FEF2F2] p-6 shadow-md ring-4 ring-red-100 transition-all"
+          aria-live="polite">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-red-200">
+            <div class="flex items-start gap-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-red-900">
+                  CẢNH BÁO: Điều gì xảy ra nếu bạn quá hạn trên 5 ngày?
+                </h3>
+                <p class="mt-0.5 text-xs sm:text-sm text-red-800">
+                  Người dùng mới đi làm tuyệt đối <strong>KHÔNG NÊN</strong> để khoản thanh toán Ví trả sau rơi vào tình
+                  trạng quá hạn.
+                </p>
+              </div>
+            </div>
+
+            <!-- Nhãn chỉ hiển thị khi số ngày lương về trễ >= 5 ngày -->
+            <span id="overdue-alarm-badge"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-600 text-white text-xs font-extrabold tracking-wide uppercase shadow-sm shrink-0 self-start">
+              <span class="w-2 h-2 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+              ĐANG Ở NGƯỠNG BÁO ĐỘNG QUÁ HẠN
+            </span>
+          </div>
+
+          <!-- 4 hậu quả chính -->
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-red-950">
+            <div class="p-3.5 rounded-xl bg-white/85 border border-red-200 flex items-start gap-3">
+              <span
+                class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p class="leading-relaxed">
+                <strong>Phí phạt &amp; lãi quá hạn cộng dồn theo từng ngày</strong> (mức tính cụ thể tùy theo biểu phí
+                từng ứng dụng).
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/85 border border-red-200 flex items-start gap-3">
+              <span
+                class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p class="leading-relaxed">
+                <strong>Bị tạm khóa hạn mức Ví Trả Sau / SPayLater / Tài khoản Trả Sau</strong> cho đến khi thanh toán
+                đầy đủ khoản quá hạn.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/85 border border-red-200 flex items-start gap-3">
+              <span
+                class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p class="leading-relaxed">
+                <strong>Nhận thông báo và cuộc gọi nhắc nợ</strong> liên tục từ đơn vị tài chính đối tác cấp hạn mức.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/85 border border-red-200 flex items-start gap-3">
+              <span
+                class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <p class="leading-relaxed">
+                <strong>Nguy cơ ảnh hưởng điểm tín dụng CIC</strong> (nếu kéo dài quá 10 ngày có thể rơi vào
+                <strong>Nhóm 2 - Nợ cần chú ý</strong>, ảnh hưởng khả năng vay ngân hàng sau này).
+              </p>
+            </div>
+          </div>
+
+          <!-- Dòng lưu ý nhỏ phía dưới -->
+          <p class="mt-4 pt-3.5 border-t border-red-200/80 text-xs text-red-900/90 leading-relaxed">
+            <em>Lưu ý:</em> Cơ chế tính phạt và thời điểm khóa tài khoản có sự khác nhau giữa MoMo, ShopeePay và ZaloPay
+            tùy theo ngân hàng/công ty tài chính đối tác — hãy đối chiếu trực tiếp tại
+            <a href="kiem-chung.html" class="font-bold underline hover:text-red-700">Bảng Kiểm Chứng Nguồn</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PHẦN 2.4: BẢNG SO SÁNH BIỂU PHÍ KHUNG (MOMO / SHOPEEPAY / ZALOPAY)
+         ===================================================================== -->
+    <section id="bang-so-sanh" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+              Phần 2.4 • Khung đối chiếu dữ liệu kiểm chứng
+            </span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+              Bảng So Sánh Biểu Phí Khung 3 Ví Điện Tử Phổ Biến
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Nhóm không sử dụng số liệu do AI tự ghi nhớ. Các ô bên dưới được thiết kế sẵn khung chuẩn để nhóm cập nhật
+              trực tiếp sau khi chụp màn hình đối chiếu từ nguồn công bố chính thức.
+            </p>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             CẦN ĐIỀN SỐ LIỆU BIỂU PHÍ THẬT:
+             Thay các giá trị "[Chờ điền số liệu kiểm chứng]" bên dưới sau khi
+             đối chiếu trực tiếp từ biểu phí chính thức và lưu ảnh chụp màn hình
+             vào Thư mục dữ liệu gốc (Sản phẩm 02).
+             =================================================================== -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="academic-table w-full text-left border-collapse min-w-[720px]">
+              <thead>
+                <tr class="border-b border-slate-200 text-sm">
+                  <th class="py-4 px-5 w-1/4">Tiêu chí so sánh</th>
+                  <th class="py-4 px-5 w-1/4">
+                    <span class="block font-bold text-navy-900">MoMo</span>
+                    <span class="text-xs font-normal text-slate-500">(Ví Trả Sau)</span>
+                  </th>
+                  <th class="py-4 px-5 w-1/4">
+                    <span class="block font-bold text-navy-900">ShopeePay</span>
+                    <span class="text-xs font-normal text-slate-500">(SPayLater)</span>
+                  </th>
+                  <th class="py-4 px-5 w-1/4">
+                    <span class="block font-bold text-navy-900">ZaloPay</span>
+                    <span class="text-xs font-normal text-slate-500">(Tài khoản Trả Sau)</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
+                <!-- Hàng 1 -->
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/60">
+                    Đối tác cấp hạn mức
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Hàng 2 -->
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/60">
+                    Phí duy trì hàng tháng
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Hàng 3 -->
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/60">
+                    Phí chuyển đổi trả góp (3/6/12 tháng)
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Hàng 4 -->
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/60">
+                    Phí/Lãi phạt chậm trả
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Hàng 5 -->
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/60">
+                    Ảnh hưởng CIC
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Hàng 6 -->
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/60">
+                    Hạn mức rút tiền miễn phí
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                  <td class="py-4 px-5">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                      [Chờ điền số liệu kiểm chứng]
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Nút chuyển sang Bảng kiểm chứng & Nhật ký AI -->
+        <div
+          class="mt-8 bg-navy-50 border border-navy-200 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-navy-900">
+              Tra cứu tính minh bạch của nguồn dữ liệu &amp; quá trình làm việc với AI
+            </h3>
+            <p class="mt-1 text-sm text-slate-600">
+              Xem danh sách 6 đơn vị công bố chính thức và toàn bộ 6 giai đoạn kiểm soát kết quả AI của nhóm.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="kiem-chung.html"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors">
+              <span>Xem Bảng Kiểm chứng</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="nhat-ky-ai.html"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-navy-800 border border-navy-300 text-sm font-semibold hover:bg-navy-100 transition-colors">
+              <span>Xem Nhật ký AI</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       CHÂN TRANG (FOOTER)
+       ======================================================================= -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <div class="text-center sm:text-left">
+          <p class="font-semibold text-navy-900">kthuxinhiu.name.vn — Dự án La Bàn Ví Điện Tử</p>
+          <p class="text-xs mt-1">
+            Đề tài: Phí và tiện ích của ví điện tử đối với người mới đi làm thu nhập trung bình/thấp.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium">
+          <a href="index.html" class="hover:text-navy-700 hover:underline">Trang chủ</a>
+          <a href="du-an.html" class="text-navy-700 hover:underline">Trình bày Dự án</a>
+          <a href="khao-sat.html" class="text-[#9E2A4B] font-semibold hover:underline">✦ Khảo sát Game</a>
+          <a href="nhat-ky-ai.html" class="hover:text-navy-700 hover:underline">Nhật ký AI</a>
+          <a href="kiem-chung.html" class="hover:text-navy-700 hover:underline">Bảng Kiểm chứng</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Logic chấm điểm rủi ro 100 điểm và Mini Calculator -->
+  <script src="script.js"></script>
+</body>
+
+</html>

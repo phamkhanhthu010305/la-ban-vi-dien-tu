@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Lá Bài Tài Chính — La Bàn Ví Điện Tử | kthuxinhiu.name.vn</title>
+  <meta
+    name="description"
+    content="Trắc nghiệm phân nhánh thông minh phong cách Thủ Lĩnh Thẻ Bài giúp khám phá hồ sơ rủi ro phí ẩn và chọn ví điện tử phù hợp nhất."
+  />
+
+  <!-- Google Fonts tiếng Việt: Playfair Display (Tiêu đề) & Be Vietnam Pro (Nội dung & Nút bấm) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sakura: {
+              cream: '#FFFDF9',
+              blush: '#FDE8EE',
+              pink: '#F5B8CC',
+              gold: '#C89B3C',
+              goldLight: '#F3E3B8',
+              wine: '#9E2A4B',
+              wineDark: '#7C1D38',
+              plum: '#4A2535',
+            },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- =======================================================================
+       CSS RIÊNG PHONG CÁCH "THỦ LĨNH THẺ BÀI" (CARDCAPTOR SAKURA - TINH TẾ)
+       Viết gọn trong khao-sat.html để không ảnh hưởng style.css của 4 trang cũ
+       ======================================================================= -->
+  <style>
+    :root {
+      --sakura-cream: #FFFDF9;
+      --sakura-blush: #FDE8EE;
+      --sakura-pink: #F5B8CC;
+      --sakura-gold: #C89B3C;
+      --sakura-gold-soft: rgba(200, 155, 60, 0.38);
+      --sakura-wine: #9E2A4B;
+      --sakura-plum: #4A2535;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.sakura-body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--sakura-plum);
+      background-color: var(--sakura-cream);
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(253, 232, 238, 0.92) 0%, transparent 45%),
+        radial-gradient(circle at 86% 80%, rgba(245, 184, 204, 0.38) 0%, transparent 48%),
+        linear-gradient(180deg, #FFFDF9 0%, #FFF7FA 55%, #FFFDF9 100%);
+      overflow-x: hidden;
+    }
+
+    .font-sakura-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Vòng tròn ma pháp SVG xoay cực chậm phía sau khung game */
+    @keyframes magicCircleSpin {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    @keyframes magicCircleReverseSpin {
+      from {
+        transform: rotate(360deg);
+      }
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    .magic-circle-bg {
+      position: fixed;
+      top: 52%;
+      left: 50%;
+      width: min(820px, 130vw);
+      height: min(820px, 130vw);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+      animation: magicCircleSpin 80s linear infinite;
+    }
+
+    .magic-ring-slow {
+      transform-origin: center;
+      animation: magicCircleReverseSpin 45s linear infinite;
+    }
+
+    /* Khung thẻ bài Sakura viền đôi ánh kim + 4 ngôi sao 4 cánh ở 4 góc */
+    .sakura-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
+      border: 2px solid var(--sakura-gold);
+      border-radius: 1.5rem;
+      box-shadow:
+        0 18px 42px -18px rgba(158, 42, 75, 0.16),
+        0 6px 16px -6px rgba(200, 155, 60, 0.18);
+    }
+
+    .sakura-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--sakura-gold-soft);
+      border-radius: 1.15rem;
+      pointer-events: none;
+    }
+
+    .sakura-corner-star {
+      position: absolute;
+      color: var(--sakura-gold);
+      font-size: 0.9rem;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+
+    .sakura-corner-star.tl { top: 14px; left: 16px; }
+    .sakura-corner-star.tr { top: 14px; right: 16px; }
+    .sakura-corner-star.bl { bottom: 14px; left: 16px; }
+    .sakura-corner-star.br { bottom: 14px; right: 16px; }
+
+    /* Hiệu ứng chuyển câu hỏi mượt (fade + slide) */
+    @keyframes cardFadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-enter {
+      animation: cardFadeSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Nút đáp án dạng thẻ mềm mại, tương phản rõ */
+    .sakura-option-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(200, 155, 60, 0.42);
+      border-radius: 1rem;
+      padding: 1rem 1.15rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .sakura-option-btn:hover {
+      border-color: var(--sakura-wine);
+      background: #FFF7FA;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -10px rgba(158, 42, 75, 0.25);
+    }
+
+    .sakura-option-btn.is-selected {
+      border-color: var(--sakura-wine);
+      background: linear-gradient(135deg, #FFF3F7 0%, #FFFBF0 100%);
+      box-shadow: 0 0 0 2px rgba(200, 155, 60, 0.45);
+    }
+
+    /* Nút chính màu đỏ rượu vang viền ánh kim */
+    .sakura-cta-btn {
+      background: linear-gradient(135deg, #9E2A4B 0%, #B7355B 100%);
+      color: #FFFDF9;
+      border: 1.5px solid #C89B3C;
+      box-shadow: 0 10px 22px -10px rgba(158, 42, 75, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .sakura-cta-btn:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 26px -10px rgba(158, 42, 75, 0.62);
+    }
+
+    /* =====================================================================
+       HIỆU ỨNG LẬT LÁ BÀI 3D (CSS 3D CARD FLIP)
+       ===================================================================== */
+    .tarot-stage {
+      perspective: 1300px;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .tarot-flipper {
+      position: relative;
+      width: 100%;
+      min-height: 465px;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-flipper.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+
+    /* Mặt sau lá bài úp (hoa văn vòng tròn ma pháp ánh kim / hồng rượu vang) */
+    .tarot-back {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(245, 184, 204, 0.28) 0%, transparent 58%),
+        linear-gradient(160deg, #8F2242 0%, #63162D 55%, #4A1123 100%);
+      border: 2.5px solid #D9B058;
+      box-shadow:
+        0 24px 44px -16px rgba(74, 37, 53, 0.45),
+        inset 0 0 0 8px rgba(255, 253, 249, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem;
+      cursor: pointer;
+    }
+
+    .tarot-back::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(230, 198, 116, 0.65);
+      border-radius: 1.05rem;
+      pointer-events: none;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .tarot-stage:not(.has-flipped) {
+      animation: subtleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Mặt trước lá bài kết quả (sau khi lật 180deg) */
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFF5F8 100%);
+      border: 3px solid var(--card-accent, #C89B3C);
+      box-shadow:
+        0 24px 44px -16px rgba(158, 42, 75, 0.25),
+        0 0 0 1px rgba(200, 155, 60, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 1.35rem;
+      text-align: center;
+    }
+
+    .tarot-front::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid var(--card-accent-soft, rgba(200, 155, 60, 0.55));
+      border-radius: 1.05rem;
+      pointer-events: none;
+    }
+
+    /* Trạng thái màu viền lá bài kết quả */
+    .card-theme-jade {
+      --card-accent: #0F9D76;
+      --card-accent-soft: rgba(15, 157, 118, 0.45);
+    }
+    .card-theme-amber {
+      --card-accent: #D97706;
+      --card-accent-soft: rgba(217, 119, 6, 0.45);
+    }
+    .card-theme-wine {
+      --card-accent: #9E2A4B;
+      --card-accent-soft: rgba(158, 42, 75, 0.5);
+    }
+
+    /* Thanh điều hướng hài hòa với tông kem & vàng ánh kim */
+    .sakura-nav-active {
+      background-color: #FDE8EE;
+      color: #9E2A4B;
+      font-weight: 700;
+      border: 1px solid rgba(200, 155, 60, 0.45);
+    }
+
+    /* Giảm chuyển động nếu người dùng bật chế độ Reduce Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .magic-circle-bg,
+      .magic-ring-slow,
+      .tarot-stage:not(.has-flipped) {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="sakura-body min-h-screen flex flex-col">
+  <!-- =======================================================================
+       VÒNG TRÒN MA PHÁP SVG NÉT MẢNH MÀU VÀNG ÁNH KIM XOAY CỰC CHẬM PHÍA SAU
+       (Thuần SVG hình học — KHÔNG dùng ảnh anime bản quyền)
+       ======================================================================= -->
+  <svg
+    class="magic-circle-bg"
+    viewBox="0 0 600 600"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <circle cx="300" cy="300" r="286" stroke="#C89B3C" stroke-width="1.5" />
+    <circle cx="300" cy="300" r="268" stroke="#C89B3C" stroke-width="1" stroke-dasharray="6 6" />
+    <circle cx="300" cy="300" r="218" stroke="#C89B3C" stroke-width="1.2" />
+    <circle cx="300" cy="300" r="150" stroke="#C89B3C" stroke-width="1" stroke-dasharray="3 5" />
+    <circle cx="300" cy="300" r="88" stroke="#C89B3C" stroke-width="1.2" />
+    <!-- Ngôi sao 8 cánh hình học -->
+    <polygon points="300,32 345,255 568,300 345,345 300,568 255,345 32,300 255,255" stroke="#C89B3C" stroke-width="1.2" />
+    <polygon points="110,110 300,220 490,110 380,300 490,490 300,380 110,490 220,300" stroke="#C89B3C" stroke-width="1" />
+    <!-- 12 điểm mốc cung tròn -->
+    <circle cx="300" cy="23" r="4" fill="#C89B3C" />
+    <circle cx="300" cy="577" r="4" fill="#C89B3C" />
+    <circle cx="23" cy="300" r="4" fill="#C89B3C" />
+    <circle cx="577" cy="300" r="4" fill="#C89B3C" />
+    <circle cx="104" cy="104" r="3.5" fill="#C89B3C" />
+    <circle cx="496" cy="104" r="3.5" fill="#C89B3C" />
+    <circle cx="104" cy="496" r="3.5" fill="#C89B3C" />
+    <circle cx="496" cy="496" r="3.5" fill="#C89B3C" />
+  </svg>
+
+  <!-- =======================================================================
+       THANH ĐIỀU HƯỚNG (NAVBAR) — CÓ LINK "✦ Khảo sát Game"
+       ======================================================================= -->
+  <header class="sticky top-0 z-50 bg-[#FFFDF9]/95 backdrop-blur border-b border-[#C89B3C]/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo & Tên miền -->
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <span
+            class="w-9 h-9 rounded-lg bg-[#9E2A4B] text-[#FFFDF9] border border-[#C89B3C] flex items-center justify-center shadow-sm group-hover:brightness-110 transition"
+            aria-hidden="true"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="#F3E3B8" stroke="none"></polygon>
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-bold text-[#4A2535] tracking-tight">
+              kthuxinhiu.name.vn
+            </span>
+            <span class="block text-[11px] text-[#9E2A4B] font-medium">
+              La Bàn Ví Điện Tử
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
+          <a
+            href="index.html"
+            class="px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
+          >
+            Trang chủ &amp; Nộp bài
+          </a>
+          <a
+            href="du-an.html"
+            class="px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
+          >
+            Trình bày Dự án
+          </a>
+          <a
+            href="khao-sat.html"
+            aria-current="page"
+            class="sakura-nav-active px-3.5 py-2 rounded-lg text-sm transition"
+          >
+            ✦ Khảo sát Game
+          </a>
+          <a
+            href="nhat-ky-ai.html"
+            class="px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
+          >
+            Nhật ký AI
+          </a>
+          <a
+            href="kiem-chung.html"
+            class="px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
+          >
+            Bảng Kiểm chứng
+          </a>
+        </nav>
+
+        <!-- Nút mở Menu Mobile -->
+        <button
+          id="sakura-mobile-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#4A2535] hover:bg-[#FDE8EE] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
+          aria-expanded="false"
+          aria-controls="sakura-mobile-menu"
+          aria-label="Mở menu điều hướng"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="sakura-mobile-menu" class="hidden md:hidden border-t border-[#C89B3C]/20 bg-[#FFFDF9]">
+      <nav class="px-4 py-3 space-y-1" aria-label="Điều hướng di động">
+        <a href="index.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#4A2535] hover:bg-[#FDE8EE]/60">
+          Trang chủ &amp; Nộp bài
+        </a>
+        <a href="du-an.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#4A2535] hover:bg-[#FDE8EE]/60">
+          Trình bày Dự án
+        </a>
+        <a href="khao-sat.html" aria-current="page" class="block px-3.5 py-2.5 rounded-lg text-sm sakura-nav-active">
+          ✦ Khảo sát Game
+        </a>
+        <a href="nhat-ky-ai.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#4A2535] hover:bg-[#FDE8EE]/60">
+          Nhật ký AI
+        </a>
+        <a href="kiem-chung.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#4A2535] hover:bg-[#FDE8EE]/60">
+          Bảng Kiểm chứng
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       NỘI DUNG CHÍNH — SÂN KHẤU TRẮC NGHIỆM LÁ BÀI TÀI CHÍNH
+       ======================================================================= -->
+  <main class="relative z-10 flex-1 flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6">
+    <div class="w-full max-w-3xl mx-auto">
+      <!-- ===================================================================
+           MÀN HÌNH 1: MÀN HÌNH CHÀO (INTRO)
+           =================================================================== -->
+      <section id="screen-intro" class="sakura-card p-8 sm:p-12 text-center card-enter">
+        <span class="sakura-corner-star tl" aria-hidden="true">✦</span>
+        <span class="sakura-corner-star tr" aria-hidden="true">✦</span>
+        <span class="sakura-corner-star bl" aria-hidden="true">✦</span>
+        <span class="sakura-corner-star br" aria-hidden="true">✦</span>
+
+        <!-- Huy hiệu nhỏ -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FDE8EE] border border-[#C89B3C]/45 text-xs font-bold tracking-wider uppercase text-[#9E2A4B]">
+          <span>✦</span>
+          <span>Trắc Nghiệm Lá Bài Tài Chính • La Bàn Ví Điện Tử</span>
+          <span>✦</span>
+        </div>
+
+        <!-- Biểu tượng Lá bài & Vòng tròn ánh kim trang trí -->
+        <div class="mt-6 mb-5 flex justify-center">
+          <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-[#FDE8EE] to-[#FFFDF9] border-2 border-[#C89B3C] flex items-center justify-center shadow-sm">
+            <svg class="w-16 h-16 text-[#9E2A4B]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="44" stroke="#C89B3C" stroke-width="1.5" stroke-dasharray="4 3" class="magic-ring-slow" />
+              <rect x="33" y="21" width="34" height="58" rx="5" fill="#9E2A4B" stroke="#C89B3C" stroke-width="2" />
+              <rect x="37" y="25" width="26" height="50" rx="3" stroke="#F3E3B8" stroke-width="1" />
+              <polygon points="50,35 53.5,46.5 64,50 53.5,53.5 50,65 46.5,53.5 36,50 46.5,46.5" fill="#F3E3B8" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tiêu đề chính -->
+        <h1 class="font-sakura-title text-3xl sm:text-4xl font-bold text-[#9E2A4B] tracking-tight leading-snug">
+          Khám Phá Lá Bài Ví Điện Tử Của Bạn
+        </h1>
+
+        <!-- Mô tả ngắn -->
+        <p class="mt-4 text-sm sm:text-base text-[#4A2535]/90 leading-relaxed max-w-xl mx-auto">
+          Trả lời nhanh 5–7 câu hỏi phân nhánh thông minh (1 phút) để biết hồ sơ rủi ro phí ẩn và ứng dụng ví phù hợp nhất với bạn.
+        </p>
+
+        <!-- 2 nhánh tóm tắt tinh tế -->
+        <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto text-left">
+          <div class="p-4 rounded-xl bg-[#FFFDF9] border border-[#C89B3C]/35">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#C89B3C]">✦ Nhánh A • 5 lá bài</p>
+            <p class="mt-1 text-sm font-bold text-[#4A2535]">Người dùng Ví Thường</p>
+            <p class="mt-0.5 text-xs text-[#4A2535]/75">Đo độ hao hụt phí lặt vặt &amp; chọn ví tiện lợi nhất.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FFFDF9] border border-[#C89B3C]/35">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#9E2A4B]">✦ Nhánh B • 7 lá bài</p>
+            <p class="mt-1 text-sm font-bold text-[#4A2535]">Người dùng Ví Trả Sau / Trả Góp</p>
+            <p class="mt-0.5 text-xs text-[#4A2535]/75">Chấm điểm rủi ro thang 100 &amp; cảnh báo trễ hạn CIC.</p>
+          </div>
+        </div>
+
+        <!-- Nút CTA đỏ rượu vang viền vàng -->
+        <div class="mt-8">
+          <button
+            id="btn-start-game"
+            type="button"
+            class="sakura-cta-btn inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold cursor-pointer"
+          >
+            <span>✦ Bắt đầu rút bài &rarr;</span>
+          </button>
+        </div>
+
+        <p class="mt-5 text-xs text-[#4A2535]/65">
+          Không thu thập thông tin cá nhân • Kết quả tính toán trực tiếp trên trình duyệt
+        </p>
+      </section>
+
+      <!-- ===================================================================
+           MÀN HÌNH 2: CHƠI GAME TRẮC NGHIỆM (1 CÂU / MÀN HÌNH)
+           =================================================================== -->
+      <section id="screen-quiz" class="hidden">
+        <!-- Thanh tiến trình (Progress Bar) + Nhãn nhánh đang đi -->
+        <div class="mb-5 bg-white/90 backdrop-blur rounded-2xl border border-[#C89B3C]/35 px-5 py-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <span id="quiz-progress-label" class="font-bold text-[#9E2A4B]">
+              Lá bài khởi đầu
+            </span>
+            <span
+              id="quiz-branch-badge"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FDE8EE] text-[#9E2A4B] border border-[#C89B3C]/35"
+            >
+              ✦ Phân nhánh thông minh
+            </span>
+          </div>
+          <div class="mt-3 w-full h-2.5 bg-[#FDE8EE] rounded-full overflow-hidden border border-[#C89B3C]/25">
+            <div
+              id="quiz-progress-bar"
+              class="h-full rounded-full transition-all duration-400 ease-out"
+              style="width: 10%; background: linear-gradient(90deg, #C89B3C 0%, #9E2A4B 100%);"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Khung câu hỏi Sakura -->
+        <div id="quiz-card-container" class="sakura-card p-6 sm:p-10">
+          <span class="sakura-corner-star tl" aria-hidden="true">✦</span>
+          <span class="sakura-corner-star tr" aria-hidden="true">✦</span>
+          <span class="sakura-corner-star bl" aria-hidden="true">✦</span>
+          <span class="sakura-corner-star br" aria-hidden="true">✦</span>
+
+          <div id="quiz-question-content" class="card-enter">
+            <p id="quiz-step-eyebrow" class="text-xs font-bold uppercase tracking-widest text-[#C89B3C] mb-2">
+              Câu hỏi phân nhánh
+            </p>
+            <h2 id="quiz-question-text" class="font-sakura-title text-xl sm:text-2xl font-bold text-[#4A2535] leading-snug">
+              Đang tải câu hỏi...
+            </h2>
+            <p id="quiz-question-hint" class="mt-2 text-xs sm:text-sm text-[#4A2535]/70"></p>
+
+            <!-- Danh sách đáp án -->
+            <div id="quiz-options-list" class="mt-6 space-y-3"></div>
+          </div>
+
+          <!-- Thanh điều khiển dưới thẻ: Nút Quay lại -->
+          <div class="mt-7 pt-5 border-t border-[#C89B3C]/25 flex items-center justify-between gap-3">
+            <button
+              id="btn-prev-question"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-[#4A2535] bg-[#FFFDF9] border border-[#C89B3C]/45 hover:bg-[#FDE8EE]/60 hover:text-[#9E2A4B] transition cursor-pointer"
+            >
+              <span>&larr; Quay lại</span>
+            </button>
+            <span class="text-xs text-[#4A2535]/60">
+              Chọn 1 đáp án để sang lá bài tiếp theo
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MÀN HÌNH 3: LÁ BÀI ÚP MẶT & LẬT LÁ BÀI KẾT QUẢ 3D
+           =================================================================== -->
+      <section id="screen-reveal" class="hidden space-y-7">
+        <!-- Dòng dẫn phía trên lá bài -->
+        <div class="text-center card-enter">
+          <span
+            id="reveal-branch-pill"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#FDE8EE] text-[#9E2A4B] border border-[#C89B3C]/45"
+          >
+            ✦ Đã hoàn tất rút bài
+          </span>
+          <h2 id="reveal-title" class="mt-3 font-sakura-title text-2xl sm:text-3xl font-bold text-[#9E2A4B]">
+            Lá Bài Tài Chính Của Bạn Đã Sẵn Sàng
+          </h2>
+          <p id="reveal-subtitle" class="mt-1.5 text-sm text-[#4A2535]/80">
+            Chạm vào lá bài hoặc nhấn nút bên dưới để giải mã hồ sơ phí ẩn của bạn.
+          </p>
+        </div>
+
+        <!-- Lá bài 3D (Mặt sau úp -> Lật 180 độ ra Mặt trước) -->
+        <div id="tarot-stage" class="tarot-stage">
+          <div id="tarot-flipper" class="tarot-flipper">
+            <!-- MẶT SAU: LÁ BÀI ÚP (Vòng tròn ma pháp vàng / hồng) -->
+            <div
+              id="tarot-back-face"
+              class="tarot-face tarot-back"
+              role="button"
+              tabindex="0"
+              aria-label="Lật lá bài kết quả"
+            >
+              <div class="w-full flex items-center justify-between text-[#F3E3B8] text-xs tracking-widest font-semibold">
+                <span>✦</span>
+                <span>LA BÀN VÍ ĐIỆN TỬ</span>
+                <span>✦</span>
+              </div>
+
+              <!-- Hoa văn Vòng tròn ma pháp SVG trên mặt sau lá bài -->
+              <svg class="w-56 h-56 my-2" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <circle cx="120" cy="120" r="108" stroke="#E6C674" stroke-width="1.8" />
+                <circle cx="120" cy="120" r="96" stroke="#F5B8CC" stroke-width="1" stroke-dasharray="4 4" />
+                <circle cx="120" cy="120" r="72" stroke="#E6C674" stroke-width="1.3" />
+                <circle cx="120" cy="120" r="34" fill="rgba(245, 184, 204, 0.14)" stroke="#E6C674" stroke-width="1.5" />
+                <!-- Ngôi sao 8 cánh trung tâm -->
+                <polygon points="120,16 136,104 224,120 136,136 120,224 104,136 16,120 104,104" stroke="#E6C674" stroke-width="1.5" fill="rgba(230, 198, 116, 0.08)" />
+                <polygon points="50,50 120,92 190,50 148,120 190,190 120,148 50,190 92,120" stroke="#F5B8CC" stroke-width="1" />
+                <!-- Mặt trời / trăng hình học nhỏ -->
+                <circle cx="120" cy="120" r="10" fill="#F3E3B8" />
+                <circle cx="120" cy="34" r="4" fill="#F5B8CC" />
+                <circle cx="120" cy="206" r="4" fill="#F5B8CC" />
+                <circle cx="34" cy="120" r="4" fill="#F5B8CC" />
+                <circle cx="206" cy="120" r="4" fill="#F5B8CC" />
+              </svg>
+
+              <div class="w-full text-center">
+                <p class="font-sakura-title italic text-sm text-[#F3E3B8]">
+                  “Chạm để mở khóa lá bài”
+                </p>
+                <div class="mt-2 flex items-center justify-between text-[#F3E3B8] text-xs">
+                  <span>✦</span>
+                  <span class="tracking-widest text-[10px] opacity-85">KTHUXINHIU.NAME.VN</span>
+                  <span>✦</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MẶT TRƯỚC: LÁ BÀI KẾT QUẢ SAU KHI LẬT -->
+            <div id="tarot-front-face" class="tarot-face tarot-front card-theme-jade">
+              <div class="w-full flex items-center justify-between text-[#C89B3C] text-xs font-bold tracking-widest">
+                <span>✦</span>
+                <span id="card-front-code">LÁ BÀI TÀI CHÍNH</span>
+                <span>✦</span>
+              </div>
+
+              <!-- Huy hiệu biểu tượng động theo loại lá bài -->
+              <div id="card-front-emblem" class="my-2 flex items-center justify-center"></div>
+
+              <div>
+                <p id="card-front-score-pill" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold mb-2"></p>
+                <h3 id="card-front-name" class="font-sakura-title text-xl font-extrabold text-[#4A2535] leading-snug px-2">
+                  Tên lá bài
+                </h3>
+                <p id="card-front-tagline" class="mt-2 text-xs text-[#4A2535]/80 leading-relaxed px-2"></p>
+              </div>
+
+              <div class="w-full pt-3 border-t border-[#C89B3C]/30">
+                <p class="text-[11px] uppercase tracking-wider text-[#4A2535]/65">Ví gợi ý phù hợp nhất</p>
+                <p id="card-front-wallet" class="mt-0.5 text-sm font-extrabold text-[#9E2A4B]"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút lật lá bài (ẩn đi sau khi đã lật) -->
+        <div id="flip-btn-wrapper" class="text-center">
+          <button
+            id="btn-flip-card"
+            type="button"
+            class="sakura-cta-btn inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold cursor-pointer"
+          >
+            <span>✦ Lật Lá Bài Kết Quả</span>
+          </button>
+          <div class="mt-3">
+            <button
+              id="btn-back-from-reveal"
+              type="button"
+              class="text-xs font-semibold text-[#4A2535]/70 hover:text-[#9E2A4B] underline cursor-pointer"
+            >
+              &larr; Quay lại sửa câu trả lời cuối
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             BẢNG GIẢI MÃ CHI TIẾT (Hiện mượt sau khi lật lá bài 3D)
+             ================================================================= -->
+        <div id="result-details-panel" class="hidden sakura-card p-6 sm:p-9 card-enter">
+          <span class="sakura-corner-star tl" aria-hidden="true">✦</span>
+          <span class="sakura-corner-star tr" aria-hidden="true">✦</span>
+          <span class="sakura-corner-star bl" aria-hidden="true">✦</span>
+          <span class="sakura-corner-star br" aria-hidden="true">✦</span>
+
+          <!-- Tóm tắt điểm & thanh mức độ -->
+          <div class="pb-6 border-b border-[#C89B3C]/25">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p id="detail-branch-label" class="text-xs font-bold uppercase tracking-wider text-[#C89B3C]">
+                  Giải mã lá bài
+                </p>
+                <h3 id="detail-card-title" class="mt-1 font-sakura-title text-2xl font-bold text-[#9E2A4B]">
+                  Tên lá bài
+                </h3>
+              </div>
+              <div id="detail-score-box" class="px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#C89B3C]/40 text-left sm:text-right shrink-0">
+                <span id="detail-score-caption" class="block text-[11px] font-semibold text-[#4A2535]/70">Điểm đánh giá</span>
+                <span id="detail-score-number" class="text-xl font-extrabold text-[#9E2A4B]">0 / 100</span>
+              </div>
+            </div>
+
+            <!-- Thanh tiến trình điểm số -->
+            <div class="mt-4">
+              <div class="w-full h-3 bg-[#FDE8EE] rounded-full overflow-hidden border border-[#C89B3C]/25">
+                <div id="detail-score-bar" class="h-full rounded-full transition-all duration-700" style="width: 0%;"></div>
+              </div>
+              <div id="detail-score-scale" class="mt-1.5 flex justify-between text-[11px] text-[#4A2535]/65"></div>
+            </div>
+
+            <p id="detail-summary-text" class="mt-4 text-sm sm:text-base text-[#4A2535] leading-relaxed"></p>
+          </div>
+
+          <!-- Khung Ứng dụng ví phù hợp nhất -->
+          <div id="detail-wallet-card" class="mt-6 p-5 rounded-2xl bg-white border border-[#C89B3C]/35 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span id="detail-wallet-dot" class="w-4 h-4 rounded-full shrink-0" style="background-color: #A50064;"></span>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#4A2535]/65">
+                    Ứng dụng ví phù hợp nhất theo thói quen của bạn
+                  </p>
+                  <h4 id="detail-wallet-name" class="text-lg font-extrabold text-[#4A2535]">MoMo</h4>
+                </div>
+              </div>
+              <span id="detail-wallet-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#FDE8EE] text-[#9E2A4B] self-start sm:self-center">
+                Đề xuất chính
+              </span>
+            </div>
+            <p id="detail-wallet-reason" class="mt-3 text-sm text-[#4A2535]/90 leading-relaxed"></p>
+            <p id="detail-wallet-caution" class="mt-2 text-xs text-[#4A2535]/75 leading-relaxed"></p>
+          </div>
+
+          <!-- Khung Cảnh báo Quá hạn Trên 5 Ngày (Bật nổi bật ở Nhánh B High Risk 70–100đ) -->
+          <div id="detail-high-risk-box" class="hidden mt-6 rounded-2xl border-2 border-[#9E2A4B] bg-[#FEF2F2] p-5 sm:p-6">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#9E2A4B] text-white flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+              </div>
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#9E2A4B] text-white text-[11px] font-bold uppercase tracking-wider">
+                  Cảnh báo quá hạn trên 5 ngày
+                </span>
+                <h4 class="mt-1.5 text-base font-extrabold text-red-900">
+                  4 hệ quả nghiêm trọng nếu bạn để Ví Trả Sau trễ hạn
+                </h4>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-red-950">
+              <div class="p-3 rounded-xl bg-white/90 border border-red-200 flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <p><strong>Lãi phạt &amp; phí quá hạn cộng dồn theo từng ngày</strong>, làm tổng số tiền phải trả tăng nhanh ngoài dự kiến.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/90 border border-red-200 flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <p><strong>Bị tạm khóa hạn mức</strong> Ví Trả Sau / SPayLater / Tài khoản Trả Sau cho đến khi tất toán đủ.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/90 border border-red-200 flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <p><strong>Áp lực nhắc nợ liên tục</strong> qua thông báo ứng dụng và cuộc gọi từ đơn vị tài chính đối tác.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/90 border border-red-200 flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <p><strong>Nguy cơ ghi nhận nợ Nhóm 2 (Nợ cần chú ý) trên CIC</strong> nếu kéo dài quá 10 ngày, ảnh hưởng khả năng vay ngân hàng sau này.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lời khuyên hành động cụ thể -->
+          <div class="mt-6">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#9E2A4B] mb-3">
+              ✦ Gợi ý hành động cho bạn
+            </h4>
+            <ul id="detail-tips-list" class="space-y-2.5 text-sm text-[#4A2535]"></ul>
+          </div>
+
+          <!-- 2 NÚT HÀNH ĐỘNG SAU KHI LẬT LÁ BÀI (CẢ 2 NHÁNH) -->
+          <div class="mt-8 pt-6 border-t border-[#C89B3C]/25 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <a
+              href="du-an.html#mo-phong-chi-phi"
+              class="sakura-cta-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-center"
+            >
+              <span>✦ Mô phỏng chi phí 3 ví chi tiết &rarr;</span>
+            </a>
+            <button
+              id="btn-restart-game"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-[#9E2A4B] bg-[#FFFDF9] border-2 border-[#C89B3C] hover:bg-[#FDE8EE] transition cursor-pointer"
+            >
+              <span>Làm lại khảo sát</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       CHÂN TRANG (FOOTER)
+       ======================================================================= -->
+  <footer class="relative z-10 bg-[#FFFDF9]/90 border-t border-[#C89B3C]/25 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#4A2535]/75">
+        <p class="font-semibold text-[#4A2535]">
+          ✦ kthuxinhiu.name.vn — Trắc Nghiệm Lá Bài Tài Chính (La Bàn Ví Điện Tử)
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
+          <a href="index.html" class="hover:text-[#9E2A4B] hover:underline">Trang chủ</a>
+          <a href="du-an.html" class="hover:text-[#9E2A4B] hover:underline">Trình bày Dự án</a>
+          <a href="khao-sat.html" class="text-[#9E2A4B] font-bold hover:underline">✦ Khảo sát Game</a>
+          <a href="nhat-ky-ai.html" class="hover:text-[#9E2A4B] hover:underline">Nhật ký AI</a>
+          <a href="kiem-chung.html" class="hover:text-[#9E2A4B] hover:underline">Bảng Kiểm chứng</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Logic trắc nghiệm phân nhánh 2 nhánh & hiệu ứng lật lá bài 3D -->
+  <script src="khao-sat.js"></script>
+</body>
+</html>

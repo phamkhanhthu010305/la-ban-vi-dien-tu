@@ -1228,7 +1228,8 @@ function initSakuraCardGame() {
      Hướng dẫn: Triển khai scripts/google-apps-script.gs rồi dán 2 đường dẫn
      vào 2 hằng số ngay bên dưới.
      ========================================================================== */
-  const GOOGLE_SHEETS_WEBAPP_URL = ''; // Dán URL Web App Apps Script (https://script.google.com/macros/s/.../exec)
+  const GOOGLE_SHEETS_WEBAPP_URL =
+    'https://script.google.com/a/macros/ntu.edu.vn/s/AKfycbzs_vvGDedLAE10t2Dbqo_h0e-icmSXHjQQFd8a36i1hp63KyMh-ux30ltS2ML2RMQFTg/exec'; // URL Web App Apps Script chính thức
   const GOOGLE_SHEETS_VIEW_URL =
     'https://docs.google.com/spreadsheets/d/1PzfGRaFHJEYMSNyHMEEMlElMIj79QRZeJ1goZcwIW98/edit?usp=sharing'; // Link xem công khai Google Sheet gốc
 

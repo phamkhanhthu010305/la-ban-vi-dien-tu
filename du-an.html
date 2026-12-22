@@ -50,7 +50,7 @@
         if (localStorage.getItem('laban_theme') === 'academic') {
           document.documentElement.setAttribute('data-theme', 'academic');
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 </head>
@@ -106,7 +106,8 @@
             class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Trang chủ &amp; Nộp bài
           </a>
-          <a href="du-an.html" aria-current="page" class="nav-link nav-link-active whitespace-nowrap px-3 py-2 rounded-lg text-sm">
+          <a href="du-an.html" aria-current="page"
+            class="nav-link nav-link-active whitespace-nowrap px-3 py-2 rounded-lg text-sm">
             Trình bày Dự án
           </a>
           <a href="khao-sat.html"
@@ -296,7 +297,8 @@
 
         <!-- Ví dụ kịch bản định lượng ngắn (tính đúng theo công thức script.js & bảng 2026) -->
         <div class="mt-8 sakura-frame rounded-2xl p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#C89B3C]/35">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#C89B3C]/35">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
                 Minh họa định lượng theo biểu phí 2026
@@ -305,12 +307,14 @@
                 Ví dụ thực tế: Mua món 5.000.000 VNĐ trả góp 6 kỳ, lương về trễ 5 ngày
               </h3>
             </div>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50 self-start sm:self-center">
+            <span
+              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50 self-start sm:self-center">
               So với thu nhập 7.000.000 VNĐ/tháng
             </span>
           </div>
           <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Tính theo đúng công thức trong <code>script.js</code> (không tính phạt chậm trả chồng lên phí chuyển đổi trả góp; dư nợ gốc bình quân mỗi kỳ là <strong>833.333 VNĐ</strong>):
+            Tính theo đúng công thức trong <code>script.js</code> (không tính phạt chậm trả chồng lên phí chuyển đổi trả
+            góp; dư nợ gốc bình quân mỗi kỳ là <strong>833.333 VNĐ</strong>):
           </p>
           <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
             <div class="p-4 rounded-xl bg-white border border-slate-200">
@@ -318,8 +322,10 @@
               <ul class="mt-2 space-y-1 text-slate-600 list-disc pl-4">
                 <li>Phí chuyển đổi (18%): <strong>900.000 VNĐ</strong></li>
                 <li>Phạt trễ 5 ngày (10,5% gốc kỳ): <strong>87.500 VNĐ</strong></li>
-                <li><strong>Không giao dịch mới</strong> (0đ duy trì): tổng <strong>987.500 VNĐ</strong> (~<strong>14,1%</strong> lương tháng).</li>
-                <li><strong>Có giao dịch mới đều 6 tháng</strong> (+198.000đ duy trì): tổng <strong>1.185.500 VNĐ</strong> (~<strong>16,9%</strong> lương tháng).</li>
+                <li><strong>Không giao dịch mới</strong> (0đ duy trì): tổng <strong>987.500 VNĐ</strong>
+                  (~<strong>14,1%</strong> lương tháng).</li>
+                <li><strong>Có giao dịch mới đều 6 tháng</strong> (+198.000đ duy trì): tổng <strong>1.185.500
+                    VNĐ</strong> (~<strong>16,9%</strong> lương tháng).</li>
               </ul>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200">
@@ -352,8 +358,10 @@
             Câu hỏi nghiên cứu (Research Questions)
           </h3>
           <ol class="mt-3 space-y-2.5 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
-            <li>Cơ cấu phí thực tế và mức chi phí cộng dồn khi trả góp / trễ hạn 3–5 ngày trên 3 ví phổ biến khác nhau như thế nào?</li>
-            <li>Mức độ rủi ro tín dụng (CIC) và tác động tài chính với người mới đi làm thu nhập 6–10 triệu/tháng ra sao?</li>
+            <li>Cơ cấu phí thực tế và mức chi phí cộng dồn khi trả góp / trễ hạn 3–5 ngày trên 3 ví phổ biến khác nhau
+              như thế nào?</li>
+            <li>Mức độ rủi ro tín dụng (CIC) và tác động tài chính với người mới đi làm thu nhập 6–10 triệu/tháng ra
+              sao?</li>
             <li>Người dùng nên chọn ví và kiểm soát lịch thanh toán thế nào để giảm thiểu phí phát sinh?</li>
           </ol>
         </div>
@@ -369,13 +377,16 @@
                 Bằng chứng thực tế vấn đề tồn tại (Số liệu chính thống &amp; Quan sát thực địa)
               </h3>
             </div>
-            <span data-evidence-count class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300 self-start sm:self-center">
+            <span data-evidence-count
+              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300 self-start sm:self-center">
               Chờ nhóm bổ sung minh chứng thật
             </span>
           </div>
 
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-            <strong>Phương pháp tiếp cận:</strong> Nhóm lựa chọn kết hợp dữ liệu biểu phí chính thức, số liệu thứ cấp từ cơ quan quản lý và quan sát thực địa (phù hợp với dự án phân tích công cụ tài chính thực tiễn) thay cho khảo sát xã hội học diện rộng.
+            <strong>Phương pháp tiếp cận:</strong> Nhóm lựa chọn kết hợp dữ liệu biểu phí chính thức, số liệu thứ cấp từ
+            cơ quan quản lý và quan sát thực địa (phù hợp với dự án phân tích công cụ tài chính thực tiễn) thay cho khảo
+            sát xã hội học diện rộng.
           </p>
 
           <!-- Lưới minh chứng thật đọc tự động từ du-lieu-cap-nhat.js (ảnh có Lightbox phóng to; PDF dạng thẻ mở tab mới) -->
@@ -393,27 +404,34 @@
                 (a) Số liệu thứ cấp từ cơ quan quản lý / hạ tầng thanh toán
               </p>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
+                <div
+                  class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
                   <div>
                     <p class="font-bold text-navy-900">1. Thống kê thanh toán không tiền mặt / ví điện tử (NHNN)</p>
                     <p class="mt-1.5 text-slate-600 leading-relaxed">
-                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Ghi con số công bố chính thức về tốc độ tăng trưởng hoặc quy mô giao dịch ví điện tử / thanh toán số tại Việt Nam.
+                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Ghi con số công bố chính thức về tốc độ tăng trưởng
+                      hoặc quy mô giao dịch ví điện tử / thanh toán số tại Việt Nam.
                     </p>
                   </div>
                   <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
-                    Nguồn &amp; ngày xem: Chờ nhóm bổ sung minh chứng thật (đơn vị công bố, URL bài cụ thể &amp; ngày xem)
+                    Nguồn &amp; ngày xem: Chờ nhóm bổ sung minh chứng thật (đơn vị công bố, URL bài cụ thể &amp; ngày
+                    xem)
                   </p>
                 </div>
 
-                <div class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
+                <div
+                  class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
                   <div>
-                    <p class="font-bold text-navy-900">2. Số liệu hạ tầng thanh toán / tín dụng tiêu dùng (NAPAS hoặc báo cáo chính thống)</p>
+                    <p class="font-bold text-navy-900">2. Số liệu hạ tầng thanh toán / tín dụng tiêu dùng (NAPAS hoặc
+                      báo cáo chính thống)</p>
                     <p class="mt-1.5 text-slate-600 leading-relaxed">
-                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Ghi số liệu thứ cấp đã kiểm chứng về tần suất giao dịch QR/chuyển mạch hoặc tăng trưởng dịch vụ trả sau.
+                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Ghi số liệu thứ cấp đã kiểm chứng về tần suất giao
+                      dịch QR/chuyển mạch hoặc tăng trưởng dịch vụ trả sau.
                     </p>
                   </div>
                   <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
-                    Nguồn &amp; ngày xem: Chờ nhóm bổ sung minh chứng thật (đơn vị công bố, URL bài cụ thể &amp; ngày xem)
+                    Nguồn &amp; ngày xem: Chờ nhóm bổ sung minh chứng thật (đơn vị công bố, URL bài cụ thể &amp; ngày
+                    xem)
                   </p>
                 </div>
               </div>
@@ -425,27 +443,34 @@
                 (b) Quan sát thực tế trải nghiệm ví &amp; phản ánh người dùng công khai
               </p>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
+                <div
+                  class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
                   <div>
                     <p class="font-bold text-navy-900">1. Ảnh màn hình bước xác nhận phí trong app</p>
                     <p class="mt-1.5 text-slate-600 leading-relaxed">
-                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Quan sát vị trí hiển thị phí chuyển đổi trả góp, phí dịch vụ hàng tháng và tổng tiền thực trả tại bước xác nhận giao dịch trên MoMo / ShopeePay / ZaloPay.
+                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Quan sát vị trí hiển thị phí chuyển đổi trả góp, phí
+                      dịch vụ hàng tháng và tổng tiền thực trả tại bước xác nhận giao dịch trên MoMo / ShopeePay /
+                      ZaloPay.
                     </p>
                   </div>
                   <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
-                    Minh chứng: Chờ nhóm bổ sung minh chứng thật (chép ảnh chụp đã kiểm tra vào thư mục <code>evidence/</code>)
+                    Minh chứng: Chờ nhóm bổ sung minh chứng thật (chép ảnh chụp đã kiểm tra vào thư mục
+                    <code>evidence/</code>)
                   </p>
                 </div>
 
-                <div class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
+                <div
+                  class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
                   <div>
                     <p class="font-bold text-navy-900">2. Ảnh đánh giá công khai đã che thông tin cá nhân</p>
                     <p class="mt-1.5 text-slate-600 leading-relaxed">
-                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Tổng hợp phản ánh công khai trên kho ứng dụng/cộng đồng về tình huống bất ngờ với phí duy trì, phí trễ hạn hoặc tạm khóa hạn mức.
+                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Tổng hợp phản ánh công khai trên kho ứng dụng/cộng
+                      đồng về tình huống bất ngờ với phí duy trì, phí trễ hạn hoặc tạm khóa hạn mức.
                     </p>
                   </div>
                   <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
-                    Minh chứng: Chờ nhóm bổ sung minh chứng thật (chép ảnh chụp đã che dữ liệu cá nhân vào <code>evidence/</code>)
+                    Minh chứng: Chờ nhóm bổ sung minh chứng thật (chép ảnh chụp đã che dữ liệu cá nhân vào
+                    <code>evidence/</code>)
                   </p>
                 </div>
               </div>
@@ -488,8 +513,11 @@
             <strong>Mức độ dùng Ví trả sau (40%)</strong> và
             <strong>Tần suất giao dịch &amp; Nhận thức biểu phí (25%)</strong>.
           </p>
-          <p class="mt-2.5 text-xs sm:text-sm text-[#4A2535] bg-[#FFF7F9] border border-[#C89B3C]/45 rounded-xl px-4 py-2.5">
-            <strong>Lưu ý phân biệt 2 công cụ trắc nghiệm:</strong> Phần 2.2 bên dưới là <em>bản biểu mẫu đánh giá nhanh trực tiếp trên trang dự án</em>; nếu muốn trải nghiệm <em>bản trắc nghiệm lá bài phân nhánh riêng 2 nhánh</em> (Ví Thường 5 câu vs Ví Trả Sau 7 câu) kèm hiệu ứng lật bài 3D, bạn có thể mở trang
+          <p
+            class="mt-2.5 text-xs sm:text-sm text-[#4A2535] bg-[#FFF7F9] border border-[#C89B3C]/45 rounded-xl px-4 py-2.5">
+            <strong>Lưu ý phân biệt 2 công cụ trắc nghiệm:</strong> Phần 2.2 bên dưới là <em>bản biểu mẫu đánh giá nhanh
+              trực tiếp trên trang dự án</em>; nếu muốn trải nghiệm <em>bản trắc nghiệm lá bài phân nhánh riêng 2
+              nhánh</em> (Ví Thường 5 câu vs Ví Trả Sau 7 câu) kèm hiệu ứng lật bài 3D, bạn có thể mở trang
             <a href="khao-sat.html" class="font-bold text-[#8E2443] underline hover:opacity-80">✦ Khảo sát Game</a>.
           </p>
         </div>
@@ -799,16 +827,19 @@
         </div>
 
         <!-- Banner kêu gọi trải nghiệm Khảo Sát Game & xuất PDF 1 trang -->
-        <div class="mt-8 sakura-frame rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div
+          class="mt-8 sakura-frame rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FDE8EE] text-[#8E2443] border border-[#C89B3C]/45 text-[11px] font-bold uppercase tracking-wider">
+            <span
+              class="inline-block px-2.5 py-0.5 rounded-full bg-[#FDE8EE] text-[#8E2443] border border-[#C89B3C]/45 text-[11px] font-bold uppercase tracking-wider">
               Trải nghiệm tương tác • Có mã QR &amp; Xuất PDF 1 trang
             </span>
             <h3 class="mt-1.5 text-base sm:text-lg font-extrabold text-navy-900">
               Muốn làm bản trắc nghiệm lá bài phân nhánh 2 nhánh (Ví thường vs. Ví trả sau)?
             </h3>
             <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Chơi nhanh trong 1 phút, lật lá bài 3D và tải ngay <strong>Phiếu Kết Quả PDF (1 trang A4)</strong> hoặc chia sẻ link công khai
+              Chơi nhanh trong 1 phút, lật lá bài 3D và tải ngay <strong>Phiếu Kết Quả PDF (1 trang A4)</strong> hoặc
+              chia sẻ link công khai
               <a href="https://www.kthuxinhiu.name.vn/khao-sat.html" target="_blank" rel="noopener noreferrer"
                 class="font-semibold text-[#8E2443] underline break-all">https://www.kthuxinhiu.name.vn/khao-sat.html</a>.
             </p>
@@ -1184,12 +1215,14 @@
             </h2>
             <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
               Số liệu đối chiếu trực tiếp từ nguồn công bố chính thức của MoMo, ShopeePay, ZaloPay, ngân hàng đối tác và
-              Thông tư 31/2024/TT-NHNN (kiểm tra gần nhất ngày <strong data-last-updated>18/12/2026</strong>). Các tiêu chí biến thiên theo hợp
+              Thông tư 31/2024/TT-NHNN (kiểm tra gần nhất ngày <strong data-last-updated>18/12/2026</strong>). Các tiêu
+              chí biến thiên theo hợp
               đồng cá nhân đều được ghi chú minh bạch.
             </p>
           </div>
           <div class="shrink-0">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs sm:text-sm font-semibold">
+            <span
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs sm:text-sm font-semibold">
               <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
               Dữ liệu cập nhật gần nhất: <strong data-last-updated>18/12/2026</strong>
             </span>
@@ -1499,24 +1532,38 @@
           </h3>
           <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
             <div class="p-4 rounded-xl bg-white border border-slate-200">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#EE4D2D]">Phát hiện 1 • ShopeePay (SPayLater)</p>
-              <p class="mt-1.5 font-bold text-navy-900">Đánh đổi giữa 0 VNĐ phí duy trì và chế tài khóa ngay khi trễ hạn</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#EE4D2D]">Phát hiện 1 • ShopeePay (SPayLater)
+              </p>
+              <p class="mt-1.5 font-bold text-navy-900">Đánh đổi giữa 0 VNĐ phí duy trì và chế tài khóa ngay khi trễ hạn
+              </p>
               <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                SPayLater miễn phí duy trì (<strong>0 VNĐ</strong>), 0% cho trả sau 1 kỳ và phí trả chậm công bố cố định <strong>30.000 VNĐ/kỳ</strong>, nhưng <strong>tạm đóng băng tài khoản ngay từ ngày trễ thứ 1</strong> và trả góp nhiều kỳ áp phí từ <strong>2,95%/kỳ</strong> (chưa công bố cố định lãi quá hạn bổ sung nếu kéo dài).
+                SPayLater miễn phí duy trì (<strong>0 VNĐ</strong>), 0% cho trả sau 1 kỳ và phí trả chậm công bố cố định
+                <strong>30.000 VNĐ/kỳ</strong>, nhưng <strong>tạm đóng băng tài khoản ngay từ ngày trễ thứ 1</strong> và
+                trả góp nhiều kỳ áp phí từ <strong>2,95%/kỳ</strong> (chưa công bố cố định lãi quá hạn bổ sung nếu kéo
+                dài).
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200">
               <p class="text-xs font-bold uppercase tracking-wider text-[#A50064]">Phát hiện 2 • MoMo (Ví Trả Sau)</p>
-              <p class="mt-1.5 font-bold text-navy-900">Phí dịch vụ 33.000 VNĐ/tháng (từ 01/05/2026) &amp; phạt bậc tăng mạnh</p>
+              <p class="mt-1.5 font-bold text-navy-900">Phí dịch vụ 33.000 VNĐ/tháng (từ 01/05/2026) &amp; phạt bậc tăng
+                mạnh</p>
               <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Dù ví thường có hạn mức rút miễn phí rộng (<strong>10 lần &amp; 30 triệu/tháng</strong>), Ví Trả Sau thu <strong>33.000 VNĐ/tháng</strong> khi phát sinh giao dịch (từ 01/05/2026), phí chuyển đổi <strong>3% × số tiền × số kỳ</strong> (9%–36%) và phạt chậm trả tăng gấp 4 lần từ <strong>5,25%</strong> (1–4 ngày) lên <strong>21%</strong> (≥15 ngày).
+                Dù ví thường có hạn mức rút miễn phí rộng (<strong>10 lần &amp; 30 triệu/tháng</strong>), Ví Trả Sau thu
+                <strong>33.000 VNĐ/tháng</strong> khi phát sinh giao dịch (từ 01/05/2026), phí chuyển đổi <strong>3% ×
+                  số tiền × số kỳ</strong> (9%–36%) và phạt chậm trả tăng gấp 4 lần từ <strong>5,25%</strong> (1–4 ngày)
+                lên <strong>21%</strong> (≥15 ngày).
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#0068FF]">Phát hiện 3 • ZaloPay (TK Trả Sau CIMB)</p>
-              <p class="mt-1.5 font-bold text-navy-900">Phí quản lý 20.000 VNĐ/kỳ nhưng cần soi kỹ hợp đồng app &amp; số lần rút</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#0068FF]">Phát hiện 3 • ZaloPay (TK Trả Sau
+                CIMB)</p>
+              <p class="mt-1.5 font-bold text-navy-900">Phí quản lý 20.000 VNĐ/kỳ nhưng cần soi kỹ hợp đồng app &amp; số
+                lần rút</p>
               <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                ZaloPay có phí quản lý <strong>20.000 VNĐ/kỳ</strong> và lãi trả góp tham khảo ~3%/tháng dư nợ giảm dần, nhưng <strong>chưa công bố % chuyển đổi cố định</strong> cho từng mốc 3/6/12 tháng trên web công khai; đồng thời phí chậm trả kết hợp 2 tầng (bậc <strong>30k–129k</strong> + <strong>~0,17%/ngày</strong>) và ví thường chỉ miễn phí <strong>5 lần rút đầu/tháng</strong>.
+                ZaloPay có phí quản lý <strong>20.000 VNĐ/kỳ</strong> và lãi trả góp tham khảo ~3%/tháng dư nợ giảm dần,
+                nhưng <strong>chưa công bố % chuyển đổi cố định</strong> cho từng mốc 3/6/12 tháng trên web công khai;
+                đồng thời phí chậm trả kết hợp 2 tầng (bậc <strong>30k–129k</strong> + <strong>~0,17%/ngày</strong>) và
+                ví thường chỉ miễn phí <strong>5 lần rút đầu/tháng</strong>.
               </p>
             </div>
           </div>
@@ -1626,20 +1673,15 @@
               </div>
 
               <!-- Checkbox điều kiện phí duy trì MoMo (chỉ hiện khi đang chọn MoMo) -->
-              <label
-                id="late-momo-tx-wrap"
-                class="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950 cursor-pointer select-none"
-              >
-                <input
-                  id="late-momo-new-tx"
-                  type="checkbox"
-                  autocomplete="off"
-                  class="mt-0.5 h-4 w-4 rounded border-amber-400 text-[#8E2443] focus:ring-[#8E2443]"
-                />
+              <label id="late-momo-tx-wrap"
+                class="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950 cursor-pointer select-none">
+                <input id="late-momo-new-tx" type="checkbox" autocomplete="off"
+                  class="mt-0.5 h-4 w-4 rounded border-amber-400 text-[#8E2443] focus:ring-[#8E2443]" />
                 <span>
                   <strong>Có phát sinh giao dịch Ví Trả Sau mới trong kỳ sao kê này</strong>
                   <span class="block text-[11px] text-amber-900/80 mt-0.5">
-                    Bỏ chọn: phí duy trì MoMo = 0 VNĐ. Chọn: cộng 33.000 VNĐ/tháng (áp dụng từ 01/05/2026) đồng nhất cho cả 3 mốc biểu đồ.
+                    Bỏ chọn: phí duy trì MoMo = 0 VNĐ. Chọn: cộng 33.000 VNĐ/tháng (áp dụng từ 01/05/2026) đồng nhất cho
+                    cả 3 mốc biểu đồ.
                   </span>
                 </span>
               </label>
@@ -1801,7 +1843,8 @@
                 Canh Ngày Lương &amp; Tải Lịch Nhắc Thanh Toán (.ics)
               </h3>
               <p class="mt-1 text-xs sm:text-sm text-slate-600">
-                Kiểm tra khoảng đệm giữa ngày nhận lương và ngày đến hạn sao kê, đồng thời tạo tệp nhắc lịch tự động hằng tháng cho Google Calendar, Apple Calendar hoặc Outlook.
+                Kiểm tra khoảng đệm giữa ngày nhận lương và ngày đến hạn sao kê, đồng thời tạo tệp nhắc lịch tự động
+                hằng tháng cho Google Calendar, Apple Calendar hoặc Outlook.
               </p>
             </div>
           </div>
@@ -1823,7 +1866,8 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label for="ics-salary-day" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  <label for="ics-salary-day"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                     2. Ngày nhận lương (1–28)
                   </label>
                   <select id="ics-salary-day"
@@ -1835,7 +1879,8 @@
                 </div>
 
                 <div>
-                  <label for="ics-due-day" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  <label for="ics-due-day"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                     3. Ngày đến hạn (1–28)
                   </label>
                   <select id="ics-due-day"
@@ -1922,7 +1967,8 @@
                 </div>
 
                 <!-- Thước đo ngày -->
-                <div class="flex items-center justify-between text-[11px] font-medium text-slate-400 pt-1 border-t border-slate-100">
+                <div
+                  class="flex items-center justify-between text-[11px] font-medium text-slate-400 pt-1 border-t border-slate-100">
                   <span>Ngày 1</span>
                   <span>Ngày 7</span>
                   <span>Ngày 14</span>
@@ -1955,7 +2001,8 @@
                 </p>
                 <p id="ics-alert-desc" class="mt-1 leading-relaxed"></p>
                 <p class="mt-1.5 text-[11px] opacity-80">
-                  * Đây là quy tắc nhắc lịch tham khảo giúp chủ động tránh trễ hạn; ngày chốt và hạn thanh toán chính thức căn cứ theo sao kê trên ứng dụng.
+                  * Đây là quy tắc nhắc lịch tham khảo giúp chủ động tránh trễ hạn; ngày chốt và hạn thanh toán chính
+                  thức căn cứ theo sao kê trên ứng dụng.
                 </p>
               </div>
 
@@ -1989,30 +2036,37 @@
           </h3>
           <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
             <div class="p-4 rounded-xl bg-white border border-slate-200">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
+              <span
+                class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
                 Bước 1 • Trước khi bấm trả góp
               </span>
               <p class="mt-2 font-bold text-navy-900">Đo sức khỏe dòng tiền cá nhân</p>
               <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Làm nhanh Phần 2.2 hoặc <a href="khao-sat.html" class="font-semibold text-[#8E2443] underline">✦ Khảo sát Game</a> (1 phút) để biết mình đang ở vùng An toàn, Nhạy cảm dòng tiền hay Cảnh báo đỏ trước khi mở hạn mức trả sau.
+                Làm nhanh Phần 2.2 hoặc <a href="khao-sat.html" class="font-semibold text-[#8E2443] underline">✦ Khảo
+                  sát Game</a> (1 phút) để biết mình đang ở vùng An toàn, Nhạy cảm dòng tiền hay Cảnh báo đỏ trước khi
+                mở hạn mức trả sau.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
+              <span
+                class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
                 Bước 2 • Khi chọn / so sánh ví
               </span>
               <p class="mt-2 font-bold text-navy-900">Kéo thanh trượt so sánh 3 ứng dụng</p>
               <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Nhập đúng giá món đồ, kỳ hạn và nhu cầu chính tại Phần 2.3 để đối chiếu tổng phí đội thêm giữa MoMo, ShopeePay và ZaloPay thay vì chỉ nhìn số tiền góp mỗi tháng.
+                Nhập đúng giá món đồ, kỳ hạn và nhu cầu chính tại Phần 2.3 để đối chiếu tổng phí đội thêm giữa MoMo,
+                ShopeePay và ZaloPay thay vì chỉ nhìn số tiền góp mỗi tháng.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
+              <span
+                class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
                 Bước 3 • Sắp tới ngày sao kê / lương trễ
               </span>
               <p class="mt-2 font-bold text-navy-900">Kiểm tra ngay thiệt hại &amp; mốc CIC</p>
               <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Dùng <em>Khảo sát nhanh trễ hạn</em> để thấy mức phạt ở mốc 5 ngày vs 10–30 ngày và chủ động thanh toán trước mốc ngày thứ 10 để bảo vệ điểm tín dụng CIC.
+                Dùng <em>Khảo sát nhanh trễ hạn</em> để thấy mức phạt ở mốc 5 ngày vs 10–30 ngày và chủ động thanh toán
+                trước mốc ngày thứ 10 để bảo vệ điểm tín dụng CIC.
               </p>
             </div>
           </div>
@@ -2030,35 +2084,51 @@
           </h3>
           <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-slate-700">
             <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span
+                class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
               <p class="leading-relaxed">
-                <strong>Biểu phí mang tính động:</strong> Các ví điện tử và ngân hàng đối tác có thể điều chỉnh phí dịch vụ, phí chuyển đổi hoặc hạn mức rút tiền miễn phí theo từng thời kỳ nên dữ liệu tĩnh trên web cần được rà soát và cập nhật định kỳ.
+                <strong>Biểu phí mang tính động:</strong> Các ví điện tử và ngân hàng đối tác có thể điều chỉnh phí dịch
+                vụ, phí chuyển đổi hoặc hạn mức rút tiền miễn phí theo từng thời kỳ nên dữ liệu tĩnh trên web cần được
+                rà soát và cập nhật định kỳ.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span
+                class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
               <p class="leading-relaxed">
-                <strong>Phụ thuộc thông tin tự khai:</strong> Kết quả chẩn đoán thang điểm 100 phụ thuộc độ trung thực và khả năng ước lượng dòng tiền/quỹ dự phòng của chính người dùng khi nhập liệu.
+                <strong>Phụ thuộc thông tin tự khai:</strong> Kết quả chẩn đoán thang điểm 100 phụ thuộc độ trung thực
+                và khả năng ước lượng dòng tiền/quỹ dự phòng của chính người dùng khi nhập liệu.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span
+                class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
               <p class="leading-relaxed">
-                <strong>Biến thiên theo hợp đồng cá nhân:</strong> Mức phí chuyển đổi, lãi suất trả góp hoặc lãi phạt thực tế thay đổi theo hạng tài khoản, chương trình voucher và điều khoản hợp đồng tín dụng hiển thị trực tiếp trong ứng dụng.
+                <strong>Biến thiên theo hợp đồng cá nhân:</strong> Mức phí chuyển đổi, lãi suất trả góp hoặc lãi phạt
+                thực tế thay đổi theo hạng tài khoản, chương trình voucher và điều khoản hợp đồng tín dụng hiển thị trực
+                tiếp trong ứng dụng.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span
+                class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
               <p class="leading-relaxed">
-                <strong>Phạm vi giáo dục tài chính cá nhân:</strong> Công cụ nhằm nâng cao nhận thức về phí ẩn và rủi ro trễ hạn, <em>không thay thế</em> tư vấn pháp lý, tư vấn tài chính chuyên nghiệp hay văn bản hợp đồng chính thức của ngân hàng.
+                <strong>Phạm vi giáo dục tài chính cá nhân:</strong> Công cụ nhằm nâng cao nhận thức về phí ẩn và rủi ro
+                trễ hạn, <em>không thay thế</em> tư vấn pháp lý, tư vấn tài chính chuyên nghiệp hay văn bản hợp đồng
+                chính thức của ngân hàng.
               </p>
             </div>
           </div>
 
           <!-- Ghi chú định hướng duy trì dữ liệu tự động có kiểm duyệt con người -->
-          <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div
+            class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
             <strong class="text-navy-900">Định hướng duy trì &amp; kiểm soát dữ liệu:</strong>
-            Hệ thống tích hợp <strong>GitHub Actions</strong> tự động theo dõi biến động các trang nguồn chính thức mỗi ngày ở <em>chế độ chỉ cảnh báo</em> (tạo thông báo khi phát hiện thay đổi hoặc trang không đọc được tự động). Tuy nhiên, nhóm giữ nguyên tắc <strong>con người tự đối chiếu trực tiếp</strong> và lưu bản gốc vào thư mục <code>evidence/</code> trước khi cập nhật <code>du-lieu-cap-nhat.js</code> nhằm tránh tuyệt đối rủi ro dữ liệu sai do cào tự động.
+            Hệ thống tích hợp <strong>GitHub Actions</strong> tự động theo dõi biến động các trang nguồn chính thức mỗi
+            ngày ở <em>chế độ chỉ cảnh báo</em> (tạo thông báo khi phát hiện thay đổi hoặc trang không đọc được tự
+            động). Tuy nhiên, nhóm giữ nguyên tắc <strong>con người tự đối chiếu trực tiếp</strong> và lưu bản gốc vào
+            thư mục <code>evidence/</code> trước khi cập nhật <code>du-lieu-cap-nhat.js</code> nhằm tránh tuyệt đối rủi
+            ro dữ liệu sai do cào tự động.
           </div>
         </div>
 
@@ -2075,15 +2145,30 @@
           <ul class="mt-4 space-y-3 text-sm text-slate-700 leading-relaxed">
             <li class="p-3.5 rounded-xl bg-white border border-slate-200">
               <strong class="text-navy-900">Trả lời Câu hỏi 1 (Cơ cấu phí &amp; chênh lệch giữa 3 ví):</strong>
-              Cả 3 ví có cấu trúc phí khác biệt rõ rệt: MoMo thu phí dịch vụ <strong>33.000đ/tháng</strong> (từ 01/05/2026), chuyển đổi 3%/kỳ và phạt bậc tăng nhanh <strong>5,25%–21%</strong>; SPayLater <strong>0đ</strong> phí duy trì và phạt cố định <strong>30.000đ/kỳ</strong> nhưng khóa ví ngay khi trễ và phí chuyển đổi từ <strong>2,95%/kỳ</strong>; ZaloPay thu quản lý <strong>20.000đ/kỳ</strong>, lãi trả góp CIMB tham khảo ~3%/tháng dư nợ giảm dần và phạt <strong>30k–129k + ~0,17%/ngày</strong>. Chỉ 1 giao dịch trả góp 5 triệu/6 kỳ kèm trễ lương 5 ngày có thể làm phát sinh thêm khoảng <strong>712.000 – 1.185.500 VNĐ</strong>.
+              Cả 3 ví có cấu trúc phí khác biệt rõ rệt: MoMo thu phí dịch vụ <strong>33.000đ/tháng</strong> (từ
+              01/05/2026), chuyển đổi 3%/kỳ và phạt bậc tăng nhanh <strong>5,25%–21%</strong>; SPayLater
+              <strong>0đ</strong> phí duy trì và phạt cố định <strong>30.000đ/kỳ</strong> nhưng khóa ví ngay khi trễ và
+              phí chuyển đổi từ <strong>2,95%/kỳ</strong>; ZaloPay thu quản lý <strong>20.000đ/kỳ</strong>, lãi trả góp
+              CIMB tham khảo ~3%/tháng dư nợ giảm dần và phạt <strong>30k–129k + ~0,17%/ngày</strong>. Chỉ 1 giao dịch
+              trả góp 5 triệu/6 kỳ kèm trễ lương 5 ngày có thể làm phát sinh thêm khoảng <strong>712.000 – 1.185.500
+                VNĐ</strong>.
             </li>
             <li class="p-3.5 rounded-xl bg-white border border-slate-200">
-              <strong class="text-navy-900">Trả lời Câu hỏi 2 (Rủi ro CIC &amp; tác động tài chính với thu nhập 6–10 triệu/tháng):</strong>
-              Cả 3 sản phẩm trả sau đều do ngân hàng/TCTD đối tác (TPBank, MBV, VPBank, CIMB...) cấp hạn mức và <strong>có báo cáo CIC</strong>. Với thu nhập 7 triệu/tháng, khoản phí đội thêm có thể chiếm <strong>10%–17% lương tháng</strong>; trễ 1–9 ngày đã bị phạt và có thể bị tạm khóa ví, còn chạm mốc <strong>từ 10 ngày trở lên</strong> sẽ đối mặt nguy cơ rơi vào <strong>Nhóm 2 (Nợ cần chú ý)</strong> theo Thông tư 31/2024/TT-NHNN (từ 91 ngày là Nợ xấu Nhóm 3–5).
+              <strong class="text-navy-900">Trả lời Câu hỏi 2 (Rủi ro CIC &amp; tác động tài chính với thu nhập 6–10
+                triệu/tháng):</strong>
+              Cả 3 sản phẩm trả sau đều do ngân hàng/TCTD đối tác (TPBank, MBV, VPBank, CIMB...) cấp hạn mức và
+              <strong>có báo cáo CIC</strong>. Với thu nhập 7 triệu/tháng, khoản phí đội thêm có thể chiếm
+              <strong>10%–17% lương tháng</strong>; trễ 1–9 ngày đã bị phạt và có thể bị tạm khóa ví, còn chạm mốc
+              <strong>từ 10 ngày trở lên</strong> sẽ đối mặt nguy cơ rơi vào <strong>Nhóm 2 (Nợ cần chú ý)</strong> theo
+              Thông tư 31/2024/TT-NHNN (từ 91 ngày là Nợ xấu Nhóm 3–5).
             </li>
             <li class="p-3.5 rounded-xl bg-white border border-slate-200">
               <strong class="text-navy-900">Trả lời Câu hỏi 3 (Cách chọn ví &amp; kiểm soát lịch thanh toán):</strong>
-              Chỉ dùng ví trả sau khi chắc chắn trả đủ 100% trong 1 kỳ miễn lãi và có quỹ đệm phòng lương về chậm; chọn ShopeePay khi mua Shopee có voucher bù phí, MoMo cho hóa đơn/chi tiêu rộng (lưu ý phí duy trì 33k/tháng), ZaloPay cho thao tác nhanh trên Zalo (lưu ý giới hạn 5 lần rút miễn phí/tháng); luôn đặt lịch nhắc thanh toán trước hạn 3–5 ngày và kiểm tra tổng chi phí thực tế bằng <em>La Bàn Ví Điện Tử</em> trước khi bấm trả góp.
+              Chỉ dùng ví trả sau khi chắc chắn trả đủ 100% trong 1 kỳ miễn lãi và có quỹ đệm phòng lương về chậm; chọn
+              ShopeePay khi mua Shopee có voucher bù phí, MoMo cho hóa đơn/chi tiêu rộng (lưu ý phí duy trì 33k/tháng),
+              ZaloPay cho thao tác nhanh trên Zalo (lưu ý giới hạn 5 lần rút miễn phí/tháng); luôn đặt lịch nhắc thanh
+              toán trước hạn 3–5 ngày và kiểm tra tổng chi phí thực tế bằng <em>La Bàn Ví Điện Tử</em> trước khi bấm trả
+              góp.
             </li>
           </ul>
         </div>
@@ -2096,7 +2181,8 @@
               Tra cứu tính minh bạch của nguồn dữ liệu &amp; quá trình làm việc với AI
             </h3>
             <p class="mt-1 text-sm text-slate-600">
-              Xem bảng kiểm chứng 6 số liệu trọng yếu, 6 đơn vị công bố chính thức và toàn bộ 8 giai đoạn làm việc với AI của nhóm.
+              Xem bảng kiểm chứng 6 số liệu trọng yếu, 6 đơn vị công bố chính thức và toàn bộ 8 giai đoạn làm việc với
+              AI của nhóm.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">

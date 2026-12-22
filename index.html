@@ -1,21 +1,28 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trang chủ &amp; Cổng Nộp Bài — kthuxinhiu.name.vn</title>
-  <meta
-    name="description"
-    content="Trang chủ giới thiệu cá nhân và cổng nộp 4 sản phẩm dự án La Bàn Ví Điện Tử tại kthuxinhiu.name.vn"
-  />
+  <meta name="description"
+    content="Trang chủ giới thiệu cá nhân (Phạm Khánh Thư — MSSV 65133464) và cổng nộp 4 sản phẩm dự án La Bàn Ví Điện Tử: phân tích phí, tiện ích ví điện tử, trắc nghiệm rủi ro và công cụ canh ngày lương." />
+  <meta property="og:title" content="La Bàn Ví Điện Tử — Trang chủ &amp; Cổng Nộp Bài (kthuxinhiu.name.vn)" />
+  <meta property="og:description"
+    content="Phân tích biểu phí thực tế 2026 của MoMo, ShopeePay, ZaloPay; chẩn đoán rủi ro dòng tiền, mô phỏng chi phí và tiện ích nhắc lịch thanh toán (.ics)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.kthuxinhiu.name.vn/" />
+  <meta property="og:locale" content="vi_VN" />
+  <!-- Bỏ chú thích dòng dưới sau khi xác nhận ảnh bg-sakura.png đã có trên thư mục gốc GitHub Pages:
+  <meta property="og:image" content="https://www.kthuxinhiu.name.vn/bg-sakura.png" />
+  -->
 
   <!-- Google Fonts: Playfair Display (Tiêu đề) & Be Vietnam Pro (Nội dung tiếng Việt sắc nét) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
   <!-- Tailwind CSS qua CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,7 +52,20 @@
 
   <!-- CSS tùy chỉnh dùng chung -->
   <link rel="stylesheet" href="style.css" />
+  <!-- Thư viện tạo mã QR nhẹ qua CDN (qrcodejs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Áp dụng nhanh chế độ giao diện đã lưu để tránh nhấp nháy màu -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('laban_theme') === 'academic') {
+          document.documentElement.setAttribute('data-theme', 'academic');
+        }
+      } catch (e) { }
+    })();
+  </script>
 </head>
+
 <body class="min-h-screen flex flex-col text-[#2D1B3D] bg-[#FFFDF9]">
   <!-- Hiệu ứng cánh hoa anh đào rơi nhẹ bằng CSS thuần (tự tắt khi bật prefers-reduced-motion) -->
   <div class="sakura-petals-layer" aria-hidden="true">
@@ -63,19 +83,21 @@
        ======================================================================= -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+      <div class="site-header-row">
         <!-- Logo & Tên miền chính thức -->
-        <a href="index.html" class="flex items-center gap-2.5 group">
+        <a href="index.html" class="site-brand flex items-center gap-2.5 group">
           <span
-            class="sakura-brand-emblem w-9 h-9 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105"
-            aria-hidden="true"
-          >
+            class="sakura-brand-emblem w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+            aria-hidden="true">
             <!-- Huy hiệu la bàn cánh sao nét vàng ánh kim / tím than -->
             <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
-              <path d="M5 13C2.5 13 1.5 15 2.5 16.5C3.5 18 6.5 18 8.5 16.5" stroke="#E8C670" stroke-width="1.3" stroke-linecap="round" />
-              <path d="M27 13C29.5 13 30.5 15 29.5 16.5C28.5 18 25.5 18 23.5 16.5" stroke="#E8C670" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M5 13C2.5 13 1.5 15 2.5 16.5C3.5 18 6.5 18 8.5 16.5" stroke="#E8C670" stroke-width="1.3"
+                stroke-linecap="round" />
+              <path d="M27 13C29.5 13 30.5 15 29.5 16.5C28.5 18 25.5 18 23.5 16.5" stroke="#E8C670" stroke-width="1.3"
+                stroke-linecap="round" />
               <circle cx="16" cy="16" r="8.5" stroke="#E8C670" stroke-width="1.4" />
-              <polygon points="16,9 18,14 23,16 18,18 16,23 14,18 9,16 14,14" fill="#E8C670" stroke="#2D1B3D" stroke-width="0.6" />
+              <polygon points="16,9 18,14 23,16 18,18 16,23 14,18 9,16 14,14" fill="#E8C670" stroke="#2D1B3D"
+                stroke-width="0.6" />
               <circle cx="16" cy="16" r="2" fill="#8E2443" stroke="#FFFDF9" stroke-width="0.7" />
             </svg>
           </span>
@@ -83,95 +105,76 @@
             <span class="block text-sm sm:text-base font-bold text-navy-900 tracking-tight">
               kthuxinhiu.name.vn
             </span>
-            <span class="block text-[11px] text-[#8E2443] font-semibold">
+            <span class="site-brand-sub block text-[11px] text-[#8E2443] font-semibold">
               La Bàn Ví Điện Tử
             </span>
           </div>
         </a>
 
         <!-- Menu trên máy tính (Desktop) -->
-        <nav class="hidden md:flex items-center gap-1.5" aria-label="Điều hướng chính">
-          <a
-            href="index.html"
-            aria-current="page"
-            class="nav-link nav-link-active px-3.5 py-2 rounded-lg text-sm"
-          >
+        <nav class="site-desktop-nav" aria-label="Điều hướng chính">
+          <a href="index.html" aria-current="page"
+            class="nav-link nav-link-active whitespace-nowrap px-3 py-2 rounded-lg text-sm">
             Trang chủ &amp; Nộp bài
           </a>
-          <a
-            href="du-an.html"
-            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
-          >
+          <a href="du-an.html"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Trình bày Dự án
           </a>
-          <a
-            href="khao-sat.html"
-            class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35"
-          >
+          <a href="khao-sat.html"
+            class="nav-link nav-game-pill whitespace-nowrap px-3 py-2 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35">
             ✦ Khảo sát Game
           </a>
-          <a
-            href="nhat-ky-ai.html"
-            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
-          >
+          <a href="nhat-ky-ai.html"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Nhật ký AI
           </a>
-          <a
-            href="kiem-chung.html"
-            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
-          >
+          <a href="kiem-chung.html"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Bảng Kiểm chứng
           </a>
         </nav>
 
-        <!-- Nút mở menu trên điện thoại (Mobile) -->
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-navy-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-600"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Mở menu điều hướng"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        <!-- Công tắc giao diện + Nút mở menu trên điện thoại -->
+        <div class="site-nav-actions">
+          <button type="button" data-theme-toggle class="theme-toggle-btn" aria-pressed="false"
+            aria-label="Chuyển đổi chế độ giao diện Sakura và Học thuật tối giản"
+            title="Chuyển đổi giao diện Sakura / Học thuật tối giản">
+            <span class="theme-toggle-icon" aria-hidden="true">🌸</span>
+            <span class="theme-toggle-text">Sakura</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button"
+            class="site-mobile-btn p-2 rounded-lg text-slate-600 hover:text-navy-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-600"
+            aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu điều hướng">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Danh sách menu trên điện thoại -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white">
+    <div id="mobile-menu" class="site-mobile-menu hidden border-t border-slate-200 bg-white">
       <nav class="px-4 py-3 space-y-1" aria-label="Điều hướng di động">
-        <a
-          href="index.html"
-          aria-current="page"
-          class="block px-3.5 py-2.5 rounded-lg text-sm nav-link-active"
-        >
+        <a href="index.html" aria-current="page" class="block px-3.5 py-2.5 rounded-lg text-sm nav-link-active">
           Trang chủ &amp; Nộp bài
         </a>
-        <a
-          href="du-an.html"
-          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
+        <a href="du-an.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
           Trình bày Dự án
         </a>
-        <a
-          href="khao-sat.html"
-          class="block px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35"
-        >
+        <a href="khao-sat.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35">
           ✦ Khảo sát Game
         </a>
-        <a
-          href="nhat-ky-ai.html"
-          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
+        <a href="nhat-ky-ai.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
           Nhật ký AI
         </a>
-        <a
-          href="kiem-chung.html"
-          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
+        <a href="kiem-chung.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
           Bảng Kiểm chứng
         </a>
       </nav>
@@ -198,28 +201,30 @@
               <div class="shrink-0 flex flex-col items-center">
                 <div class="sakura-avatar-ring">
                   <div class="sakura-avatar-inner">
-                    <img
-                      id="profile-avatar-img"
-                      src="avatar.jpg"
-                      alt="Ảnh đại diện"
-                      class="sakura-avatar-img"
-                    />
+                    <img id="profile-avatar-img" src="avatar.jpg" alt="Ảnh đại diện Phạm Khánh Thư"
+                      class="sakura-avatar-img" />
                   </div>
                   <!-- Hoa anh đào nhỏ bằng SVG ở góc trên phải -->
                   <span class="sakura-avatar-ornament top-right" aria-hidden="true">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
-                      <path d="M12 2.5C13.6 5.2 14.3 7.5 12 10.2C9.7 7.5 10.4 5.2 12 2.5Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
-                      <path d="M21 9.5C18.3 10.8 16.2 11.4 13.6 10.1C15.5 7.9 18 7.8 21 9.5Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
-                      <path d="M17.5 20C15.2 17.9 14.1 16.1 13.8 13.3C16.5 14 18 16.5 17.5 20Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
-                      <path d="M6.5 20C6 16.5 7.5 14 10.2 13.3C9.9 16.1 8.8 17.9 6.5 20Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
-                      <path d="M3 9.5C6 7.8 8.5 7.9 10.4 10.1C7.8 11.4 5.7 10.8 3 9.5Z" fill="#F5B8CC" stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M12 2.5C13.6 5.2 14.3 7.5 12 10.2C9.7 7.5 10.4 5.2 12 2.5Z" fill="#F5B8CC"
+                        stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M21 9.5C18.3 10.8 16.2 11.4 13.6 10.1C15.5 7.9 18 7.8 21 9.5Z" fill="#F5B8CC"
+                        stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M17.5 20C15.2 17.9 14.1 16.1 13.8 13.3C16.5 14 18 16.5 17.5 20Z" fill="#F5B8CC"
+                        stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M6.5 20C6 16.5 7.5 14 10.2 13.3C9.9 16.1 8.8 17.9 6.5 20Z" fill="#F5B8CC"
+                        stroke="#8E2443" stroke-width="0.9" />
+                      <path d="M3 9.5C6 7.8 8.5 7.9 10.4 10.1C7.8 11.4 5.7 10.8 3 9.5Z" fill="#F5B8CC" stroke="#8E2443"
+                        stroke-width="0.9" />
                       <circle cx="12" cy="11.8" r="2" fill="#C89B3C" />
                     </svg>
                   </span>
                   <!-- Ngôi sao 4 cánh ánh kim ở góc dưới trái -->
                   <span class="sakura-avatar-ornament bottom-left" aria-hidden="true">✦</span>
                 </div>
-                <span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/55">
+                <span
+                  class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/55">
                   <span class="text-[#C89B3C]" aria-hidden="true">✦</span>
                   Hồ sơ học thuật
                 </span>
@@ -227,46 +232,55 @@
 
               <!-- Thông tin sinh viên & Đề tài -->
               <div class="flex-1 text-center md:text-left">
-                <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy-700 bg-navy-50 px-3 py-1 rounded-md border border-navy-100 mb-3">
+                <div
+                  class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy-700 bg-navy-50 px-3 py-1 rounded-md border border-navy-100 mb-3">
                   Trang Chủ Cá Nhân &amp; Cổng Nộp Sản Phẩm
                 </div>
 
-                <!-- CẦN ĐIỀN: Thay "[Điền Họ và Tên]" bằng họ tên đầy đủ của bạn -->
                 <h1 id="profile-name-display" class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
-                  [Điền Họ và Tên]
+                  Phạm Khánh Thư
                 </h1>
 
                 <!-- Thẻ thông tin MSSV và Lớp/Ngành -->
                 <div class="mt-3 flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-sm">
-                  <!-- CẦN ĐIỀN: Thay "[Điền MSSV]" bằng Mã số sinh viên của bạn -->
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
-                    <svg class="w-4 h-4 text-navy-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0" />
+                  <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                    <svg class="w-4 h-4 text-navy-700" fill="none" stroke="currentColor" stroke-width="2"
+                      viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0" />
                     </svg>
-                    MSSV: <strong id="profile-mssv-display" class="text-navy-900">[Điền MSSV]</strong>
+                    MSSV: <strong id="profile-mssv-display" class="text-navy-900">65133464</strong>
                   </span>
 
-                  <!-- CẦN ĐIỀN: Thay "[Điền Lớp - Ngành]" bằng Lớp và Ngành học của bạn -->
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
-                    <svg class="w-4 h-4 text-navy-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                    <svg class="w-4 h-4 text-navy-700" fill="none" stroke="currentColor" stroke-width="2"
+                      viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z" />
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z" />
                     </svg>
-                    Lớp/Ngành: <strong id="profile-class-display" class="text-navy-900">[Điền Lớp - Ngành]</strong>
+                    Lớp/Ngành: <strong id="profile-class-display" class="text-navy-900">65_CNTC</strong>
                   </span>
                 </div>
 
                 <!-- CẦN ĐIỀN: Có thể điều chỉnh đoạn giới thiệu bản thân ngắn gọn theo phong cách cá nhân -->
                 <p id="profile-bio-display" class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
-                  Xin chào Thầy/Cô và các bạn! Mình là sinh viên thực hiện bài tập lớn ứng dụng công nghệ web và AI có kiểm chứng dữ liệu. Website này tổng hợp đầy đủ trang trình bày kết quả nghiên cứu, nguồn dữ liệu gốc, nhật ký cộng tác với AI và bảng đối chiếu nguồn chính thống để phục vụ công tác chấm điểm và tra cứu minh bạch.
+                  Xin chào Thầy/Cô và các bạn! Mình là sinh viên thực hiện bài tập lớn ứng dụng công nghệ web và AI có
+                  kiểm chứng dữ liệu. Website này tổng hợp đầy đủ trang trình bày kết quả nghiên cứu, nguồn dữ liệu gốc,
+                  nhật ký cộng tác với AI và bảng đối chiếu nguồn chính thống để phục vụ công tác chấm điểm và tra cứu
+                  minh bạch.
                 </p>
 
                 <!-- Khung nổi bật Tên đề tài nhóm -->
                 <div class="mt-5 p-4 rounded-xl bg-navy-50/80 border border-navy-200/80 text-left">
                   <div class="flex items-start gap-3">
-                    <div class="shrink-0 w-9 h-9 rounded-lg bg-navy-800 text-white flex items-center justify-center mt-0.5">
+                    <div
+                      class="shrink-0 w-9 h-9 rounded-lg bg-navy-800 text-white flex items-center justify-center mt-0.5">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                       </svg>
                     </div>
                     <div>
@@ -282,170 +296,36 @@
 
                 <!-- Nút hành động chính (CTA) -->
                 <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
-                  <a
-                    href="du-an.html"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-navy-800 text-white text-sm sm:text-base font-semibold shadow-sm hover:bg-navy-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-600 transition-colors"
-                  >
+                  <a href="du-an.html"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-navy-800 text-white text-sm sm:text-base font-semibold shadow-sm hover:bg-navy-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-600 transition-colors">
                     <span>Xem Trang Trình Bày Dự Án</span>
                     <span aria-hidden="true">&rarr;</span>
                   </a>
-                  <a
-                    href="#cong-nop-bai"
-                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-navy-800 border border-slate-300 text-sm sm:text-base font-medium hover:bg-slate-50 hover:border-navy-600 transition-colors"
-                  >
+                  <a href="khao-sat.html"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FDE8EE] text-[#8E2443] border-2 border-[#C89B3C] text-sm sm:text-base font-bold shadow-sm hover:bg-[#F5B8CC]/45 transition-colors">
+                    <span>✦ Mở Khảo Sát Lá Bài &amp; Mã QR</span>
+                  </a>
+                  <a href="#cong-nop-bai"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-navy-800 border border-slate-300 text-sm sm:text-base font-medium hover:bg-slate-50 hover:border-navy-600 transition-colors">
                     Đi tới Cổng nộp 4 sản phẩm
                   </a>
-                  <button
-                    id="btn-toggle-profile-editor"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="profile-editor-panel"
-                    class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/70 text-sm font-semibold hover:bg-[#FDE8EE] transition-colors cursor-pointer"
-                  >
-                    <span aria-hidden="true">✦</span>
-                    <span>Cập nhật ảnh &amp; thông tin</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- ===============================================================
-                 MỤC CẬP NHẬT HÌNH ẢNH & GHI THÔNG TIN CÁ NHÂN (Mặc định thu gọn)
-                 =============================================================== -->
-            <div
-              id="profile-editor-panel"
-              class="hidden mt-8 pt-6 border-t border-[#C89B3C]/40"
-            >
-              <div class="rounded-2xl bg-[#FFF7F9] border border-[#C89B3C]/60 p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#C89B3C]/30">
-                  <div>
-                    <h2 class="text-lg font-bold text-navy-900">
-                      ✦ Cập nhật ảnh đại diện &amp; thông tin cá nhân
-                    </h2>
-                    <p class="mt-0.5 text-xs text-slate-600">
-                      Chọn ảnh từ máy tính và điền Họ tên, MSSV, Lớp/Ngành để xem thay đổi trực tiếp trên trang chủ.
-                    </p>
-                  </div>
-                  <button
-                    id="btn-close-profile-editor"
-                    type="button"
-                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
-                  >
-                    Ẩn khung
-                  </button>
                 </div>
 
-                <form id="profile-editor-form" class="mt-4 space-y-4">
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Chọn ảnh đại diện từ máy -->
-                    <div class="md:col-span-2">
-                      <label for="input-profile-avatar" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
-                        1. Chọn ảnh đại diện (JPG / PNG)
-                      </label>
-                      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                        <input
-                          id="input-profile-avatar"
-                          type="file"
-                          accept="image/*"
-                          class="block w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border file:border-[#C89B3C] file:text-xs file:font-semibold file:bg-white file:text-[#8E2443] hover:file:bg-[#FDE8EE] cursor-pointer"
-                        />
-                        <button
-                          id="btn-clear-avatar"
-                          type="button"
-                          class="shrink-0 px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
-                        >
-                          Dùng lại avatar.jpg
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- Họ và Tên -->
-                    <div>
-                      <label for="input-profile-name" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
-                        2. Họ và tên
-                      </label>
-                      <input
-                        id="input-profile-name"
-                        type="text"
-                        placeholder="VD: Nguyễn Khánh Thư"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm font-medium text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
-                      />
-                    </div>
-
-                    <!-- MSSV -->
-                    <div>
-                      <label for="input-profile-mssv" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
-                        3. Mã số sinh viên (MSSV)
-                      </label>
-                      <input
-                        id="input-profile-mssv"
-                        type="text"
-                        placeholder="VD: 22123456"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm font-medium text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
-                      />
-                    </div>
-
-                    <!-- Lớp / Ngành -->
-                    <div>
-                      <label for="input-profile-class" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
-                        4. Lớp / Ngành học
-                      </label>
-                      <input
-                        id="input-profile-class"
-                        type="text"
-                        placeholder="VD: DH22KT - Tài chính Ngân hàng"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm font-medium text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
-                      />
-                    </div>
-
-                    <!-- Link Thư mục dữ liệu gốc -->
-                    <div>
-                      <label for="input-profile-drive" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
-                        5. Link Thư mục dữ liệu gốc (Drive / GitHub)
-                      </label>
-                      <input
-                        id="input-profile-drive"
-                        type="url"
-                        placeholder="https://drive.google.com/... hoặc https://github.com/..."
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm font-medium text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
-                      />
-                    </div>
-
-                    <!-- Giới thiệu ngắn -->
-                    <div class="md:col-span-2">
-                      <label for="input-profile-bio" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">
-                        6. Giới thiệu ngắn về bản thân
-                      </label>
-                      <textarea
-                        id="input-profile-bio"
-                        rows="3"
-                        placeholder="Viết vài dòng giới thiệu ngắn về bản thân và đề tài của bạn..."
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#C89B3C]/50 bg-white text-sm text-[#2D1B3D] focus:outline-none focus:ring-2 focus:ring-[#8E2443]"
-                      ></textarea>
-                    </div>
-                  </div>
-
-                  <!-- Nút lưu & khôi phục -->
-                  <div class="pt-2 flex flex-wrap items-center gap-3">
-                    <button
-                      type="submit"
-                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-bold cursor-pointer"
-                    >
-                      <span>✦ Lưu &amp; Áp dụng ngay</span>
-                    </button>
-                    <button
-                      id="btn-reset-profile"
-                      type="button"
-                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
-                    >
-                      Khôi phục mặc định
-                    </button>
-                  </div>
-
-                  <p class="text-[11px] text-slate-600 leading-relaxed">
-                    <strong>Lưu ý khi nộp bài lên GitHub:</strong> Thay đổi ở đây được lưu ngay trên trình duyệt của bạn để xem trước. Để giảng viên mở <code>kthuxinhiu.name.vn</code> trên máy khác cũng thấy đúng tên &amp; ảnh đại diện, hãy đặt file ảnh tên <code>avatar.jpg</code> vào kho GitHub và điền cố định Họ tên/MSSV/Lớp vào <code>index.html</code>.
-                  </p>
-                </form>
+                <!-- Dòng liên kết công khai trang Khảo Sát Game kèm nút Copy link nhanh -->
+                <div
+                  class="mt-3.5 inline-flex flex-wrap items-center justify-center md:justify-start gap-2 px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-xs text-slate-600">
+                  <span class="font-semibold text-navy-900">Link công khai Khảo sát:</span>
+                  <a href="https://www.kthuxinhiu.name.vn/khao-sat.html" target="_blank" rel="noopener noreferrer"
+                    class="font-semibold text-[#8E2443] underline break-all hover:opacity-80">
+                    https://www.kthuxinhiu.name.vn/khao-sat.html
+                  </a>
+                  <button type="button"
+                    class="copy-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors cursor-pointer"
+                    data-copy-link="https://www.kthuxinhiu.name.vn/khao-sat.html"
+                    aria-label="Sao chép link công khai trang khảo sát">
+                    <span>Copy link</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -483,10 +363,12 @@
               <div class="flex items-start justify-between gap-4">
                 <div class="w-12 h-12 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center shrink-0">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-800 border border-navy-100">
+                <span
+                  class="px-2.5 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-800 border border-navy-100">
                   Sản phẩm 01
                 </span>
               </div>
@@ -495,32 +377,30 @@
                 1. Trang web trình bày kết quả
               </h3>
               <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                Trang trình bày dự án <strong>“La Bàn Ví Điện Tử”</strong> gồm tổng quan vấn đề, công cụ chẩn đoán sức khỏe ví thang điểm 100, thanh trượt mô phỏng chi phí trả góp/trễ hạn và bảng khung so sánh biểu phí.
+                Trang trình bày dự án <strong>“La Bàn Ví Điện Tử”</strong> gồm tổng quan vấn đề, công cụ chẩn đoán sức
+                khỏe ví thang điểm 100, thanh trượt mô phỏng chi phí trả góp/trễ hạn và bảng khung so sánh biểu phí.
               </p>
 
-              <div class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+              <div
+                class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
                 https://kthuxinhiu.name.vn/du-an.html
               </div>
             </div>
 
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
-              <a
-                href="du-an.html"
-                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
-              >
+              <a href="du-an.html"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors">
                 <span>Mở sản phẩm</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </a>
-              <button
-                type="button"
-                data-copy-link="https://kthuxinhiu.name.vn/du-an.html"
+              <button type="button" data-copy-link="https://kthuxinhiu.name.vn/du-an.html"
                 class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
-                title="Sao chép đường dẫn sản phẩm 1"
-              >
+                title="Sao chép đường dẫn sản phẩm 1">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
                 <span>Copy link</span>
               </button>
@@ -533,10 +413,12 @@
               <div class="flex items-start justify-between gap-4">
                 <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                   </svg>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+                <span
+                  class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
                   Sản phẩm 02
                 </span>
               </div>
@@ -545,51 +427,49 @@
                 2. Thư mục dữ liệu gốc (Drive hoặc GitHub)
               </h3>
               <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                Lưu trữ toàn bộ bằng chứng kiểm chứng biểu phí (ảnh chụp màn hình), tài liệu thu thập dữ liệu gốc và mã nguồn của dự án để phục vụ hậu kiểm.
+                Lưu trữ toàn bộ bằng chứng kiểm chứng biểu phí (ảnh chụp màn hình), tài liệu thu thập dữ liệu gốc và mã
+                nguồn của dự án để phục vụ hậu kiểm.
               </p>
 
               <!-- Ghi chú nhắc cấp quyền xem công khai -->
-              <div class="mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-2 text-xs text-amber-900">
-                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+              <div
+                class="mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-2 text-xs text-amber-900">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                 </svg>
                 <span>
                   <strong>Lưu ý quyền truy cập:</strong> Vui lòng bật chế độ chia sẻ công khai
-                  (<em>“Bất kỳ ai có đường liên kết đều có thể xem”</em> trên Google Drive hoặc repo <em>Public</em> trên GitHub) trước khi nộp cho giảng viên.
+                  (<em>“Bất kỳ ai có đường liên kết đều có thể xem”</em> trên Google Drive hoặc repo <em>Public</em>
+                  trên GitHub) trước khi nộp cho giảng viên.
                 </span>
               </div>
 
-              <!-- CẦN ĐIỀN: Dán link Google Drive hoặc GitHub thật vào thuộc tính href và data-copy-link bên dưới -->
-              <div id="drive-url-display" class="mt-3 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
-                [DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]
+              <!-- Đường dẫn thư mục dữ liệu gốc trên GitHub (có thể đổi sang Google Drive nếu cần) -->
+              <div id="drive-url-display"
+                class="mt-3 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+                https://github.com/phamkhanhthu010305/la-ban-vi-dien-tu/tree/main/evidence
               </div>
             </div>
 
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
-              <!-- CẦN ĐIỀN: Thay "[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]" bằng URL thật -->
-              <a
-                id="drive-open-link"
-                href="[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-placeholder-link="true"
-                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
-              >
+              <a id="drive-open-link" href="https://github.com/phamkhanhthu010305/la-ban-vi-dien-tu/tree/main/evidence"
+                target="_blank" rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors">
                 <span>Mở sản phẩm</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                 </svg>
               </a>
-              <!-- CẦN ĐIỀN: Cập nhật cùng URL thật vào data-copy-link -->
-              <button
-                id="drive-copy-btn"
-                type="button"
-                data-copy-link="[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]"
+              <button id="drive-copy-btn" type="button"
+                data-copy-link="https://github.com/phamkhanhthu010305/la-ban-vi-dien-tu/tree/main/evidence"
                 class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
-                title="Sao chép đường dẫn thư mục dữ liệu gốc"
-              >
+                title="Sao chép đường dẫn thư mục dữ liệu gốc">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
                 <span>Copy link</span>
               </button>
@@ -600,12 +480,15 @@
           <article class="academic-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-4">
-                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                <div
+                  class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                <span
+                  class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
                   Sản phẩm 03
                 </span>
               </div>
@@ -614,32 +497,30 @@
                 3. Nhật ký làm việc với AI
               </h3>
               <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                Ghi chép minh bạch 6 giai đoạn phối hợp với AI (ngày 18/12/2026): yêu cầu đầu vào, kết quả hỗ trợ, các lỗi/hạn chế đã phát hiện và lý do nhóm chủ động điều chỉnh.
+                Ghi chép minh bạch 6 giai đoạn phối hợp với AI (ngày 18/12/2026): yêu cầu đầu vào, kết quả hỗ trợ, các
+                lỗi/hạn chế đã phát hiện và lý do nhóm chủ động điều chỉnh.
               </p>
 
-              <div class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+              <div
+                class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
                 https://kthuxinhiu.name.vn/nhat-ky-ai.html
               </div>
             </div>
 
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
-              <a
-                href="nhat-ky-ai.html"
-                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
-              >
+              <a href="nhat-ky-ai.html"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors">
                 <span>Mở sản phẩm</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </a>
-              <button
-                type="button"
-                data-copy-link="https://kthuxinhiu.name.vn/nhat-ky-ai.html"
+              <button type="button" data-copy-link="https://kthuxinhiu.name.vn/nhat-ky-ai.html"
                 class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
-                title="Sao chép đường dẫn Nhật ký AI"
-              >
+                title="Sao chép đường dẫn Nhật ký AI">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
                 <span>Copy link</span>
               </button>
@@ -650,12 +531,15 @@
           <article class="academic-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-4">
-                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                <div
+                  class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                   </svg>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span
+                  class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
                   Sản phẩm 04
                 </span>
               </div>
@@ -664,37 +548,77 @@
                 4. Bảng kiểm chứng
               </h3>
               <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                Hệ thống đối chiếu 6 nguồn công bố chính thức gồm NAPAS, MoMo, ShopeePay, ZaloPay, Ngân hàng Nhà nước VN (SBV) và Trung tâm Thông tin Tín dụng Quốc gia (CIC).
+                Hệ thống đối chiếu 6 nguồn công bố chính thức gồm NAPAS, MoMo, ShopeePay, ZaloPay, Ngân hàng Nhà nước VN
+                (SBV) và Trung tâm Thông tin Tín dụng Quốc gia (CIC).
               </p>
 
-              <div class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
+              <div
+                class="mt-4 text-xs text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 truncate">
                 https://kthuxinhiu.name.vn/kiem-chung.html
               </div>
             </div>
 
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2.5">
-              <a
-                href="kiem-chung.html"
-                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
-              >
+              <a href="kiem-chung.html"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors">
                 <span>Mở sản phẩm</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </a>
-              <button
-                type="button"
-                data-copy-link="https://kthuxinhiu.name.vn/kiem-chung.html"
+              <button type="button" data-copy-link="https://kthuxinhiu.name.vn/kiem-chung.html"
                 class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors"
-                title="Sao chép đường dẫn Bảng kiểm chứng"
-              >
+                title="Sao chép đường dẫn Bảng kiểm chứng">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
                 <span>Copy link</span>
               </button>
             </div>
           </article>
+        </div>
+
+        <!-- KHUNG NỔI BẬT: MÃ QR CHƠI THỬ TRẮC NGHIỆM LÁ BÀI VÍ ĐIỆN TỬ (150x150px) -->
+        <div class="mt-8 sakura-frame rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+            <div class="shrink-0 p-2.5 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <div id="qrcode-index-khao-sat"
+                class="mx-auto w-[150px] h-[150px] flex items-center justify-center bg-white">
+                <span class="text-[11px] text-slate-400">Đang tạo mã QR...</span>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span
+                class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FDE8EE] text-[#8E2443] border border-[#C89B3C]/50">
+                Trải nghiệm tương tác • Quét bằng camera điện thoại
+              </span>
+              <h3 class="mt-2 text-lg sm:text-xl font-extrabold text-navy-900">
+                📊 TRẮC NGHIỆM LÁ BÀI VÍ ĐIỆN TỬ — QUÉT MÃ CHƠI THỬ
+              </h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                Trả lời nhanh 5–7 lá bài phân nhánh (Ví thường vs. Ví trả sau) trong 1 phút để nhận diện rủi ro phí ẩn,
+                xem gợi ý ví phù hợp và xuất ngay <strong>Phiếu Kết Quả PDF (1 trang A4)</strong>.
+              </p>
+              <div class="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <a href="khao-sat.html"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-bold hover:bg-navy-600 transition-colors">
+                  <span>✦ Vào chơi trực tiếp &rarr;</span>
+                </a>
+                <button type="button" data-copy-link="https://www.kthuxinhiu.name.vn/khao-sat.html"
+                  class="copy-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors cursor-pointer">
+                  <span>Copy link khảo sát</span>
+                </button>
+              </div>
+              <p class="mt-2.5 text-xs text-slate-500 break-all">
+                URL công khai:
+                <a href="https://www.kthuxinhiu.name.vn/khao-sat.html" target="_blank" rel="noopener noreferrer"
+                  class="font-semibold text-[#8E2443] underline">
+                  https://www.kthuxinhiu.name.vn/khao-sat.html
+                </a>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -724,13 +648,10 @@
   </footer>
 
   <!-- Thông báo nổi (Toast) khi sao chép liên kết -->
-  <div
-    id="copy-toast"
-    role="status"
-    aria-live="polite"
-    class="copy-toast bg-navy-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5"
-  >
-    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+  <div id="copy-toast" role="status" aria-live="polite"
+    class="copy-toast bg-navy-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"
+      viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
     </svg>
     <span id="copy-toast-text">Đã sao chép đường dẫn!</span>
@@ -789,10 +710,6 @@
       document.querySelectorAll('.copy-btn').forEach(function (button) {
         button.addEventListener('click', function () {
           const link = button.getAttribute('data-copy-link') || '';
-          if (link.includes('[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]')) {
-            showToast('Chưa dán link Drive/GitHub thật trong index.html!');
-            return;
-          }
           copyTextToClipboard(link)
             .then(function () {
               showToast('Đã sao chép đường dẫn: ' + link);
@@ -803,65 +720,19 @@
         });
       });
 
-      // Nhắc nhẹ nếu người dùng bấm mở liên kết Drive/GitHub khi chưa thay placeholder
-      document.querySelectorAll('a[data-placeholder-link="true"]').forEach(function (anchor) {
-        anchor.addEventListener('click', function (event) {
-          const href = anchor.getAttribute('href') || '';
-          if (href.includes('[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]')) {
-            event.preventDefault();
-            showToast('Hãy bấm "Cập nhật ảnh & thông tin" hoặc dán link thật vào index.html.');
-          }
-        });
-      });
-
-      // 3. MỤC CẬP NHẬT ẢNH ĐẠI DIỆN & GHI TÊN (LƯU TRÊN TRÌNH DUYỆT)
-      const STORAGE_KEY = 'kthuxinhiu_profile_v1';
-      const FALLBACK_AVATAR_SVG =
-        'data:image/svg+xml;charset=UTF-8,' +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+      // 3. Hình dự phòng nhẹ nhàng nếu máy chưa chép sẵn avatar.jpg (không ghi đè thông tin từ localStorage)
+      const avatarImgEl = document.getElementById('profile-avatar-img');
+      if (avatarImgEl) {
+        const FALLBACK_AVATAR_SVG =
+          'data:image/svg+xml;charset=UTF-8,' +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
             '<rect width="200" height="200" fill="#FFF7F9"/>' +
             '<circle cx="100" cy="76" r="34" fill="#F5B8CC" stroke="#C89B3C" stroke-width="3"/>' +
             '<path d="M40 176c8-36 32-54 60-54s52 18 60 54" fill="#F5B8CC" stroke="#C89B3C" stroke-width="3"/>' +
-            '<text x="100" y="190" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#8E2443">Chọn ảnh đại diện</text>' +
-          '</svg>'
-        );
-
-      const avatarImgEl = document.getElementById('profile-avatar-img');
-      const nameDisplayEl = document.getElementById('profile-name-display');
-      const mssvDisplayEl = document.getElementById('profile-mssv-display');
-      const classDisplayEl = document.getElementById('profile-class-display');
-      const bioDisplayEl = document.getElementById('profile-bio-display');
-      const driveUrlDisplayEl = document.getElementById('drive-url-display');
-      const driveOpenLinkEl = document.getElementById('drive-open-link');
-      const driveCopyBtnEl = document.getElementById('drive-copy-btn');
-
-      const toggleBtn = document.getElementById('btn-toggle-profile-editor');
-      const closeBtn = document.getElementById('btn-close-profile-editor');
-      const editorPanel = document.getElementById('profile-editor-panel');
-      const editorForm = document.getElementById('profile-editor-form');
-      const inputAvatar = document.getElementById('input-profile-avatar');
-      const btnClearAvatar = document.getElementById('btn-clear-avatar');
-      const inputName = document.getElementById('input-profile-name');
-      const inputMssv = document.getElementById('input-profile-mssv');
-      const inputClass = document.getElementById('input-profile-class');
-      const inputDrive = document.getElementById('input-profile-drive');
-      const inputBio = document.getElementById('input-profile-bio');
-      const btnResetProfile = document.getElementById('btn-reset-profile');
-
-      const DEFAULTS = {
-        name: nameDisplayEl ? nameDisplayEl.textContent.trim() : '[Điền Họ và Tên]',
-        mssv: mssvDisplayEl ? mssvDisplayEl.textContent.trim() : '[Điền MSSV]',
-        className: classDisplayEl ? classDisplayEl.textContent.trim() : '[Điền Lớp - Ngành]',
-        bio: bioDisplayEl ? bioDisplayEl.textContent.trim() : '',
-        driveUrl: driveUrlDisplayEl ? driveUrlDisplayEl.textContent.trim() : '[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]',
-        avatarDataUrl: '',
-      };
-
-      let pendingAvatarDataUrl = '';
-
-      // Nếu chưa có file avatar.jpg trên máy thì hiển thị hình minh họa sakura gọn gàng
-      if (avatarImgEl) {
+            '<text x="100" y="190" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#8E2443">Phạm Khánh Thư</text>' +
+            '</svg>'
+          );
         avatarImgEl.addEventListener('error', function () {
           if (avatarImgEl.src !== FALLBACK_AVATAR_SVG) {
             avatarImgEl.src = FALLBACK_AVATAR_SVG;
@@ -869,143 +740,73 @@
         });
       }
 
-      function applyProfileToUI(profile) {
-        const data = Object.assign({}, DEFAULTS, profile || {});
-        if (nameDisplayEl) nameDisplayEl.textContent = data.name || DEFAULTS.name;
-        if (mssvDisplayEl) mssvDisplayEl.textContent = data.mssv || DEFAULTS.mssv;
-        if (classDisplayEl) classDisplayEl.textContent = data.className || DEFAULTS.className;
-        if (bioDisplayEl) bioDisplayEl.textContent = data.bio || DEFAULTS.bio;
+      // 4. Công tắc chuyển đổi giao diện Sakura ↔ Học thuật tối giản (lưu vào localStorage)
+      if (!window.__labanThemeInit) {
+        window.__labanThemeInit = true;
+        const THEME_KEY = 'laban_theme';
+        const rootEl = document.documentElement;
+        const themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-theme-toggle]'));
 
-        const finalDrive = data.driveUrl || DEFAULTS.driveUrl;
-        if (driveUrlDisplayEl) driveUrlDisplayEl.textContent = finalDrive;
-        if (driveOpenLinkEl) driveOpenLinkEl.setAttribute('href', finalDrive);
-        if (driveCopyBtnEl) driveCopyBtnEl.setAttribute('data-copy-link', finalDrive);
-
-        if (avatarImgEl) {
-          avatarImgEl.src = data.avatarDataUrl ? data.avatarDataUrl : 'avatar.jpg';
-        }
-
-        // Đồng bộ vào các ô nhập của form
-        if (inputName) inputName.value = data.name === '[Điền Họ và Tên]' ? '' : data.name;
-        if (inputMssv) inputMssv.value = data.mssv === '[Điền MSSV]' ? '' : data.mssv;
-        if (inputClass) inputClass.value = data.className === '[Điền Lớp - Ngành]' ? '' : data.className;
-        if (inputDrive) {
-          inputDrive.value =
-            data.driveUrl === '[DÁN_LINK_DRIVE_HOẶC_GITHUB_TẠI_ĐÂY]' ? '' : data.driveUrl;
-        }
-        if (inputBio) inputBio.value = data.bio || '';
-        pendingAvatarDataUrl = data.avatarDataUrl || '';
-      }
-
-      function loadSavedProfile() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            applyProfileToUI(JSON.parse(raw));
+        function syncThemeUI(isAcademic) {
+          if (isAcademic) {
+            rootEl.setAttribute('data-theme', 'academic');
           } else {
-            applyProfileToUI(DEFAULTS);
+            rootEl.removeAttribute('data-theme');
           }
+          themeBtns.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(isAcademic));
+            btn.setAttribute(
+              'title',
+              isAcademic
+                ? 'Đang ở chế độ Học thuật tối giản — Bấm để quay về Sakura'
+                : 'Đang ở chế độ Sakura — Bấm để chuyển sang Học thuật tối giản'
+            );
+            const iconEl = btn.querySelector('.theme-toggle-icon');
+            const textEl = btn.querySelector('.theme-toggle-text');
+            if (iconEl) iconEl.textContent = isAcademic ? '☀️' : '🌸';
+            if (textEl) textEl.textContent = isAcademic ? 'Tối giản' : 'Sakura';
+          });
+        }
+
+        let savedTheme = '';
+        try {
+          savedTheme = localStorage.getItem(THEME_KEY) || '';
         } catch (err) {
-          applyProfileToUI(DEFAULTS);
+          savedTheme = '';
+        }
+        syncThemeUI(savedTheme === 'academic');
+
+        themeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const nextAcademic = rootEl.getAttribute('data-theme') !== 'academic';
+            try {
+              localStorage.setItem(THEME_KEY, nextAcademic ? 'academic' : 'sakura');
+            } catch (err) { }
+            syncThemeUI(nextAcademic);
+          });
+        });
+      }
+
+      // 5. Khởi tạo mã QR 150x150px trên Trang chủ trỏ tới https://www.kthuxinhiu.name.vn/khao-sat.html
+      const indexQrEl = document.getElementById('qrcode-index-khao-sat');
+      if (indexQrEl) {
+        indexQrEl.innerHTML = '';
+        if (typeof window.QRCode !== 'undefined') {
+          new window.QRCode(indexQrEl, {
+            text: 'https://www.kthuxinhiu.name.vn/khao-sat.html',
+            width: 150,
+            height: 150,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel.H,
+          });
+        } else {
+          indexQrEl.innerHTML =
+            '<span class="text-[11px] text-slate-500 px-2">Chế độ ngoại tuyến:<br/>dùng link bên cạnh</span>';
         }
       }
-
-      function toggleEditor(forceOpen) {
-        if (!editorPanel || !toggleBtn) return;
-        const shouldOpen =
-          typeof forceOpen === 'boolean'
-            ? forceOpen
-            : editorPanel.classList.contains('hidden');
-        editorPanel.classList.toggle('hidden', !shouldOpen);
-        toggleBtn.setAttribute('aria-expanded', String(shouldOpen));
-        if (shouldOpen) {
-          editorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function () {
-          toggleEditor();
-        });
-      }
-      if (closeBtn) {
-        closeBtn.addEventListener('click', function () {
-          toggleEditor(false);
-        });
-      }
-
-      // Nén nhẹ ảnh khi người dùng chọn từ máy để lưu bền trong localStorage
-      if (inputAvatar) {
-        inputAvatar.addEventListener('change', function () {
-          const file = inputAvatar.files && inputAvatar.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function (ev) {
-            const img = new Image();
-            img.onload = function () {
-              const maxSide = 420;
-              const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-              const canvas = document.createElement('canvas');
-              canvas.width = Math.round(img.width * scale);
-              canvas.height = Math.round(img.height * scale);
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              pendingAvatarDataUrl = canvas.toDataURL('image/jpeg', 0.85);
-              if (avatarImgEl) avatarImgEl.src = pendingAvatarDataUrl;
-              showToast('Đã xem trước ảnh đại diện — bấm "Lưu & Áp dụng ngay" để lưu!');
-            };
-            img.src = ev.target.result;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      if (btnClearAvatar) {
-        btnClearAvatar.addEventListener('click', function () {
-          pendingAvatarDataUrl = '';
-          if (inputAvatar) inputAvatar.value = '';
-          if (avatarImgEl) avatarImgEl.src = 'avatar.jpg';
-          showToast('Đã chuyển về ảnh mặc định avatar.jpg.');
-        });
-      }
-
-      if (editorForm) {
-        editorForm.addEventListener('submit', function (event) {
-          event.preventDefault();
-          const updated = {
-            name: (inputName && inputName.value.trim()) || DEFAULTS.name,
-            mssv: (inputMssv && inputMssv.value.trim()) || DEFAULTS.mssv,
-            className: (inputClass && inputClass.value.trim()) || DEFAULTS.className,
-            driveUrl: (inputDrive && inputDrive.value.trim()) || DEFAULTS.driveUrl,
-            bio: (inputBio && inputBio.value.trim()) || DEFAULTS.bio,
-            avatarDataUrl: pendingAvatarDataUrl,
-          };
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-          } catch (err) {
-            showToast('Ảnh hơi lớn so với bộ nhớ trình duyệt, hãy chọn ảnh nhẹ hơn.');
-          }
-          applyProfileToUI(updated);
-          toggleEditor(false);
-          showToast('Đã lưu ảnh đại diện & thông tin cá nhân!');
-        });
-      }
-
-      if (btnResetProfile) {
-        btnResetProfile.addEventListener('click', function () {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (err) {
-            // Bỏ qua nếu trình duyệt chặn storage
-          }
-          if (inputAvatar) inputAvatar.value = '';
-          applyProfileToUI(DEFAULTS);
-          showToast('Đã khôi phục thông tin mặc định.');
-        });
-      }
-
-      loadSavedProfile();
     })();
   </script>
 </body>
+
 </html>

@@ -14,7 +14,7 @@
  */
 
 /* ============================================================================
-   1. THÔNG TIN 3 ỨNG DỤNG VÍ ĐỂ HIỂN THỊ GỢI Ý KẾT QUẢ
+   1. THÔNG TIN 3 ỨNG DỤNG VÍ ĐỂ HIỂN THỊ GỢI Ý KẾT QUẢ (ĐỒNG BỘ SỐ LIỆU 2026 TỪ du-an.html)
    ============================================================================ */
 const WALLET_PROFILES = {
   momo: {
@@ -26,11 +26,11 @@ const WALLET_PROFILES = {
     normalReason:
       'Hệ sinh thái điểm chấp nhận thanh toán cực rộng (ăn uống, siêu thị, điện nước, quét QR ngoài đời) và thường xuyên có hoàn tiền/ưu đãi hóa đơn.',
     bnplReason:
-      'Phù hợp cho nhu cầu đóng hóa đơn, ăn uống và chi tiêu đa nền tảng khi cần linh hoạt nguồn thanh toán.',
+      'Phù hợp cho nhu cầu đóng hóa đơn, ăn uống và chi tiêu đa nền tảng (đối tác cấp hạn mức TPBank / MBV).',
     normalCaution:
-      'Lưu ý theo dõi hạn mức rút tiền miễn phí về ngân hàng mỗi tháng để tránh bị trừ phí giao dịch nhỏ lẻ.',
+      'Hạn mức rút tiền miễn phí về ngân hàng liên kết: tối đa 10 lần/tháng VÀ 30.000.000 VNĐ/tháng (hết 1 trong 2 ngưỡng trước sẽ tính phí 0,5%/giao dịch).',
     bnplCaution:
-      'Cần kiểm tra kỹ phí duy trì hàng tháng khi phát sinh dư nợ và phí chuyển đổi nếu chia trả góp nhiều kỳ.',
+      'Phí duy trì 33.000 VNĐ/tháng khi phát sinh giao dịch (áp dụng từ 01/05/2026; miễn 5 GD đầu TK mới), phí chuyển đổi 3% × số tiền × số kỳ và phí chậm trả 5,25%–21%.',
   },
   shopeepay: {
     id: 'shopeepay',
@@ -41,11 +41,11 @@ const WALLET_PROFILES = {
     normalReason:
       'Tối ưu nhất khi mua sắm trên sàn TMĐT Shopee với nhiều mã freeship, mã giảm giá độc quyền và thao tác thanh toán 1 chạm.',
     bnplReason:
-      'Phù hợp nhất khi mua sắm trên Shopee có voucher giảm giá bù chi phí và bạn chủ động thanh toán đúng hạn.',
+      'Phù hợp nhất khi mua sắm trên Shopee với 0 VNĐ phí duy trì hàng tháng, trả sau 1 kỳ 0% (đơn đủ điều kiện) và có voucher bù chi phí.',
     normalCaution:
-      'Kiểm tra số lần rút tiền miễn phí về ngân hàng trong tháng và hạn chế nạp dư quá nhiều nếu ít mua sắm.',
+      'Miễn phí rút tiền từ ví ShopeePay về ngân hàng liên kết (tối thiểu 50.000đ/lần, tối đa 10 triệu/lần); riêng chuyển tiền VietQR/ngân hàng bất kỳ áp dụng hạn mức miễn phí tháng riêng trên app.',
     bnplCaution:
-      'Lưu ý kỹ mức phí chuyển đổi trả góp theo từng kỳ hạn (3/6/12 tháng) — tránh trả góp dài hạn khi không có voucher bù phí.',
+      'Phí duy trì 0 VNĐ nhưng trả góp nhiều kỳ từ 2,95%/kỳ (đã gồm VAT); trễ hạn từ ngày thứ 1 bị phạt cố định 30.000 VNĐ/kỳ và tạm đóng băng tài khoản SPayLater.',
   },
   zalopay: {
     id: 'zalopay',
@@ -54,13 +54,13 @@ const WALLET_PROFILES = {
     bnplLabel: 'ZaloPay (Tài khoản Trả Sau)',
     color: '#0068FF',
     normalReason:
-      'Tích hợp trực tiếp ngay trong ứng dụng Zalo, cực kỳ tiện chuyển tiền nhanh cho bạn bè, đồng nghiệp và thanh toán gọn nhẹ ít phí lặt vặt.',
+      'Tích hợp trực tiếp ngay trong ứng dụng Zalo, cực kỳ tiện chuyển tiền nhanh cho bạn bè, đồng nghiệp và thanh toán gọn nhẹ.',
     bnplReason:
-      'Thuận tiện cho người dùng quen thao tác nhanh gọn ngay trong hệ sinh thái Zalo mà không cần chuyển đổi nhiều ứng dụng.',
+      'Thuận tiện cho người dùng quen thao tác nhanh gọn trong hệ sinh thái Zalo (đối tác cấp hạn mức Ngân hàng CIMB Việt Nam).',
     normalCaution:
-      'Nên nắm rõ hạn mức rút/chuyển tiền miễn phí hàng tháng và tận dụng chuyển khoản trực tiếp qua tài khoản ngân hàng liên kết khi cần.',
+      'Miễn phí 5 giao dịch rút tiền đầu tiên/tháng về ngân hàng liên kết (từ lần thứ 6 thu 0,5%/giao dịch); chuyển nhanh ngoài NH liên kết có hạn mức miễn phí riêng ~5 triệu/tháng.',
     bnplCaution:
-      'Đọc kỹ điều khoản phí phạt chậm trả, đối tác tài chính cấp hạn mức và hạn mức rút tiền trước khi kích hoạt trả sau.',
+      'Phí quản lý 20.000 VNĐ/kỳ sao kê khi có giao dịch/dư nợ; phí chậm trả 30.000–129.000 VNĐ theo bậc dư nợ + lãi quá hạn ~0,17%/ngày; lãi trả góp CIMB tham khảo ~3%/tháng dư nợ giảm dần (xem cụ thể trên app).',
   },
 };
 
@@ -847,6 +847,12 @@ function initSakuraCardGame() {
       detailTipsListEl.appendChild(li);
     });
 
+    // Điền Phiếu Kết Quả PDF 1 trang A4 đồng bộ với kết quả vừa tính
+    state.lastResult = result;
+    state.hasSubmittedResult = false;
+    populatePrintResultSheet(result);
+    document.body.classList.add('has-print-result');
+
     showOnlyScreen(screenReveal);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -869,6 +875,12 @@ function initSakuraCardGame() {
       resultDetailsPanel.classList.remove('hidden');
       resultDetailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 520);
+
+    // Gửi kết quả ẩn danh về Google Sheets (nếu đã cấu hình GOOGLE_SHEETS_WEBAPP_URL)
+    if (state.lastResult && !state.hasSubmittedResult) {
+      state.hasSubmittedResult = true;
+      submitAnonymousResultToSheet(state.lastResult);
+    }
   }
 
   // Reset toàn bộ trò chơi về màn hình chào (Intro)
@@ -883,6 +895,9 @@ function initSakuraCardGame() {
     tarotFlipperEl.classList.remove('is-flipped');
     tarotStageEl.classList.remove('has-flipped');
     resultDetailsPanel.classList.add('hidden');
+    document.body.classList.remove('has-print-result');
+    state.lastResult = null;
+    state.hasSubmittedResult = false;
     showOnlyScreen(screenIntro);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -927,4 +942,461 @@ function initSakuraCardGame() {
   if (btnRestart) {
     btnRestart.addEventListener('click', resetGame);
   }
+
+  /* ==========================================================================
+     PHẦN BỔ SUNG: MÃ QR CÔNG KHAI (180x180 + TẢI PNG) & XUẤT PHIẾU PDF 1 TRANG A4
+     (Không thay đổi thang điểm 80đ/100đ và logic phân nhánh ở trên)
+     ========================================================================== */
+  const QUIZ_PUBLIC_URL = 'https://www.kthuxinhiu.name.vn/khao-sat.html';
+
+  function formatVietnamTimestamp(dateObj) {
+    const pad = function (n) {
+      return n < 10 ? '0' + n : String(n);
+    };
+    return (
+      pad(dateObj.getHours()) +
+      ':' +
+      pad(dateObj.getMinutes()) +
+      ' — ' +
+      pad(dateObj.getDate()) +
+      '/' +
+      pad(dateObj.getMonth() + 1) +
+      '/' +
+      dateObj.getFullYear()
+    );
+  }
+
+  // Tạo mã QR sắc nét vào khung đích (#qrcode-khao-sat giữ trực tiếp canvas/img để taiAnhQR() đọc được)
+  function renderQrIntoContainer(containerEl, sizePx, keepDirectNodes) {
+    if (!containerEl) return;
+    containerEl.innerHTML = '';
+
+    if (typeof window.QRCode === 'undefined') {
+      containerEl.innerHTML =
+        '<div style="font-size:11px;color:#475569;text-align:center;padding:8px;line-height:1.4;">' +
+        'Chế độ ngoại tuyến:<br />dùng link chữ bên dưới' +
+        '</div>';
+      return;
+    }
+
+    if (keepDirectNodes) {
+      // eslint-disable-next-line no-new
+      new window.QRCode(containerEl, {
+        text: QUIZ_PUBLIC_URL,
+        width: sizePx,
+        height: sizePx,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: window.QRCode.CorrectLevel.H,
+      });
+      return;
+    }
+
+    const tempHolder = document.createElement('div');
+    tempHolder.style.position = 'fixed';
+    tempHolder.style.left = '-9999px';
+    tempHolder.style.top = '-9999px';
+    document.body.appendChild(tempHolder);
+
+    try {
+      // eslint-disable-next-line no-new
+      new window.QRCode(tempHolder, {
+        text: QUIZ_PUBLIC_URL,
+        width: sizePx,
+        height: sizePx,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: window.QRCode.CorrectLevel.H,
+      });
+
+      const canvas = tempHolder.querySelector('canvas');
+      if (canvas) {
+        const img = document.createElement('img');
+        img.src = canvas.toDataURL('image/png');
+        img.alt = 'Mã QR chơi thử Trắc Nghiệm Lá Bài Ví Điện Tử';
+        img.width = sizePx;
+        img.height = sizePx;
+        img.style.width = sizePx + 'px';
+        img.style.height = sizePx + 'px';
+        img.style.display = 'block';
+        containerEl.appendChild(img);
+      } else {
+        const fallbackImg = tempHolder.querySelector('img');
+        if (fallbackImg) {
+          fallbackImg.alt = 'Mã QR chơi thử Trắc Nghiệm Lá Bài Ví Điện Tử';
+          fallbackImg.style.width = sizePx + 'px';
+          fallbackImg.style.height = sizePx + 'px';
+          fallbackImg.style.display = 'block';
+          containerEl.appendChild(fallbackImg);
+        }
+      }
+    } finally {
+      document.body.removeChild(tempHolder);
+    }
+  }
+
+  // Hàm toàn cục taiAnhQR(): lấy dữ liệu từ canvas/img trong #qrcode-khao-sat và tải xuống PNG có lề trắng sắc nét
+  function taiAnhQR() {
+    const qrBox = document.getElementById('qrcode-khao-sat');
+    const sourceCanvas = qrBox ? qrBox.querySelector('canvas') : null;
+    const sourceImg = qrBox ? qrBox.querySelector('img') : null;
+
+    if (!sourceCanvas && !sourceImg) {
+      window.alert(
+        'Chưa có mã QR để tải (trình duyệt có thể đang ngoại tuyến). Hãy kết nối mạng rồi tải lại trang.'
+      );
+      return;
+    }
+
+    const fileName = 'QR-Khao-Sat-La-Ban-Vi-Dien-Tu.png';
+    const exportSize = 560;
+    const quietZone = 40;
+    const drawSize = exportSize - quietZone * 2;
+
+    const triggerDownload = function (dataUrl) {
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    try {
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = exportSize;
+      exportCanvas.height = exportSize;
+      const ctx = exportCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, exportSize, exportSize);
+      ctx.imageSmoothingEnabled = false;
+
+      if (sourceCanvas) {
+        ctx.drawImage(sourceCanvas, quietZone, quietZone, drawSize, drawSize);
+        triggerDownload(exportCanvas.toDataURL('image/png'));
+        return;
+      }
+
+      if (sourceImg && sourceImg.src) {
+        if (sourceImg.complete && sourceImg.naturalWidth > 0) {
+          ctx.drawImage(sourceImg, quietZone, quietZone, drawSize, drawSize);
+          triggerDownload(exportCanvas.toDataURL('image/png'));
+        } else {
+          triggerDownload(sourceImg.src);
+        }
+      }
+    } catch (err) {
+      if (sourceCanvas) {
+        triggerDownload(sourceCanvas.toDataURL('image/png'));
+      } else if (sourceImg && sourceImg.src) {
+        triggerDownload(sourceImg.src);
+      }
+    }
+  }
+
+  window.taiAnhQR = taiAnhQR;
+
+  // Điền đầy đủ nội dung vào Phiếu Kết Quả 1 trang A4 trước khi in/xuất PDF
+  function populatePrintResultSheet(result) {
+    const pdfBranchEl = document.getElementById('pdf-branch-text');
+    const pdfScoreRiskEl = document.getElementById('pdf-score-risk');
+    const pdfCardNameEl = document.getElementById('pdf-card-name');
+    const pdfSummaryEl = document.getElementById('pdf-summary-text');
+    const pdfWalletLineEl = document.getElementById('pdf-wallet-line');
+    const pdfHighRiskNoteEl = document.getElementById('pdf-high-risk-note');
+    const pdfTipsListEl = document.getElementById('pdf-tips-list');
+    const pdfCompletedAtEl = document.getElementById('pdf-completed-at');
+
+    if (pdfBranchEl) pdfBranchEl.textContent = result.branchLabel;
+    if (pdfScoreRiskEl) pdfScoreRiskEl.textContent = result.scorePillText;
+    if (pdfCardNameEl) pdfCardNameEl.textContent = result.cardName;
+    if (pdfSummaryEl) pdfSummaryEl.textContent = result.summary;
+    if (pdfWalletLineEl) {
+      pdfWalletLineEl.textContent =
+        'Ứng dụng ví đề xuất: ' +
+        result.walletDisplayName +
+        ' — ' +
+        result.walletCaution;
+    }
+
+    if (pdfHighRiskNoteEl) {
+      if (result.showHighRiskBox) {
+        pdfHighRiskNoteEl.classList.remove('hidden');
+      } else {
+        pdfHighRiskNoteEl.classList.add('hidden');
+      }
+    }
+
+    if (pdfTipsListEl) {
+      pdfTipsListEl.innerHTML = '';
+      result.tips.slice(0, 3).forEach(function (tip) {
+        const li = document.createElement('li');
+        li.textContent = tip;
+        pdfTipsListEl.appendChild(li);
+      });
+    }
+
+    const completedAtStr = formatVietnamTimestamp(new Date());
+    if (pdfCompletedAtEl) {
+      pdfCompletedAtEl.textContent = completedAtStr;
+    }
+    const detailCompletedAtEl = document.getElementById('detail-completed-at');
+    if (detailCompletedAtEl) {
+      detailCompletedAtEl.textContent = completedAtStr;
+    }
+
+    // Cập nhật Biểu đồ 1 trên Phiếu PDF (tự động nhận diện Nhánh A thang 80đ hoặc Nhánh B thang 100đ)
+    const chart1TitleEl = document.getElementById('pdf-chart1-title');
+    const chart1BadgeEl = document.getElementById('pdf-chart1-badge');
+    const chart1ZonesEl = document.getElementById('pdf-chart1-zones');
+    const chart1TicksEl = document.getElementById('pdf-chart1-ticks');
+    const chart1LegendEl = document.getElementById('pdf-chart1-legend');
+    const scoreFillEl = document.getElementById('pdf-score-fill');
+    const scoreMarkerEl = document.getElementById('pdf-score-marker');
+    const scoreMarkerLabelEl = document.getElementById('pdf-score-marker-label');
+
+    const isBranchA = state.branch === 'A';
+    const rawPct = Math.max(0, Math.min(100, Number(result.barPercent) || 0));
+    const markerLeftPct = Math.max(4, Math.min(96, rawPct));
+    const shortScoreLabel = String(result.scoreText || '0').split('/')[0].trim() + 'đ';
+
+    if (chart1TitleEl) {
+      chart1TitleEl.textContent = isBranchA
+        ? '1. Vị trí điểm hao hụt của bạn (Thang 0–80đ)'
+        : '1. Vị trí điểm rủi ro của bạn (Thang 0–100đ)';
+    }
+    if (chart1BadgeEl) {
+      chart1BadgeEl.textContent = result.scoreText;
+    }
+    if (scoreFillEl) {
+      scoreFillEl.style.width = rawPct + '%';
+      scoreFillEl.style.backgroundColor = result.barColor || '#0F172A';
+    }
+    if (scoreMarkerEl) {
+      scoreMarkerEl.style.left = markerLeftPct + '%';
+    }
+    if (scoreMarkerLabelEl) {
+      scoreMarkerLabelEl.textContent = shortScoreLabel;
+    }
+
+    if (chart1ZonesEl) {
+      if (isBranchA) {
+        chart1ZonesEl.innerHTML =
+          '<span class="print-zone-safe" style="width: 37.5%;"></span>' +
+          '<span class="print-zone-med" style="width: 62.5%;"></span>';
+      } else {
+        chart1ZonesEl.innerHTML =
+          '<span class="print-zone-safe" style="width: 35%;"></span>' +
+          '<span class="print-zone-med" style="width: 34%;"></span>' +
+          '<span class="print-zone-high" style="width: 31%;"></span>';
+      }
+    }
+
+    if (chart1TicksEl) {
+      chart1TicksEl.innerHTML = isBranchA
+        ? '<span>0đ</span><span>30đ (Ranh giới)</span><span>80đ</span>'
+        : '<span>0đ</span><span>35đ</span><span>69đ</span><span>100đ</span>';
+    }
+
+    if (chart1LegendEl) {
+      chart1LegendEl.innerHTML = isBranchA
+        ? '<span><i class="dot-safe"></i>Kiểm soát tốt (0–30đ)</span><span><i class="dot-med"></i>Cần tối ưu phí (31–80đ)</span>'
+        : '<span><i class="dot-safe"></i>An toàn (0–35)</span><span><i class="dot-med"></i>Trung bình (36–69)</span><span><i class="dot-high"></i>Rủi ro cao (70–100)</span>';
+    }
+  }
+
+  // Khởi tạo 3 vị trí mã QR (Màn hình chào 180px nét đen mức H, Màn hình kết quả 84px, Phiếu in PDF 84px)
+  renderQrIntoContainer(document.getElementById('qrcode-khao-sat'), 180, true);
+  renderQrIntoContainer(document.getElementById('qr-result-mini'), 84, false);
+  renderQrIntoContainer(document.getElementById('pdf-sheet-qr'), 84, false);
+
+  // Gắn sự kiện nút "Lưu kết quả thành PDF"
+  const btnExportPdf = document.getElementById('btn-export-pdf');
+  if (btnExportPdf) {
+    btnExportPdf.addEventListener('click', function () {
+      const nowStr = formatVietnamTimestamp(new Date());
+      const pdfCompletedAtEl = document.getElementById('pdf-completed-at');
+      if (pdfCompletedAtEl) pdfCompletedAtEl.textContent = nowStr;
+      const detailCompletedAtEl = document.getElementById('detail-completed-at');
+      if (detailCompletedAtEl) detailCompletedAtEl.textContent = nowStr;
+      window.print();
+    });
+  }
+
+  /* ==========================================================================
+     PHẦN BỔ SUNG: KẾT NỐI GOOGLE SHEETS (GỬI ẨN DANH + BIỂU ĐỒ REALTIME)
+     Hướng dẫn: Triển khai scripts/google-apps-script.gs rồi dán 2 đường dẫn
+     vào 2 hằng số ngay bên dưới.
+     ========================================================================== */
+  const GOOGLE_SHEETS_WEBAPP_URL = ''; // Dán URL Web App Apps Script (https://script.google.com/macros/s/.../exec)
+  const GOOGLE_SHEETS_VIEW_URL =
+    'https://docs.google.com/spreadsheets/d/1PzfGRaFHJEYMSNyHMEEMlElMIj79QRZeJ1goZcwIW98/edit?usp=sharing'; // Link xem công khai Google Sheet gốc
+
+  function buildAnonymousPayload(result) {
+    const isBranchA = state.branch === 'A';
+    const numericScore = Number(String(result.scoreText || '0').split('/')[0].trim()) || 0;
+    let riskCategory = 'Low Risk (0-35đ)';
+    if (isBranchA) {
+      riskCategory =
+        numericScore <= 30 ? 'Ví thường - Kiểm soát tốt (<=30đ)' : 'Ví thường - Cần tối ưu (>30đ)';
+    } else if (numericScore >= 70) {
+      riskCategory = 'High Risk (70-100đ)';
+    } else if (numericScore >= 36) {
+      riskCategory = 'Medium Risk (36-69đ)';
+    }
+
+    return {
+      branch: isBranchA ? 'Nhánh A (Ví thường)' : 'Nhánh B (Ví trả sau)',
+      score: numericScore,
+      maxScore: isBranchA ? 80 : 100,
+      riskLevel: riskCategory,
+      cardName: result.cardName,
+      walletName: result.wallet ? result.wallet.name : '',
+    };
+  }
+
+  function submitAnonymousResultToSheet(result) {
+    if (!GOOGLE_SHEETS_WEBAPP_URL || GOOGLE_SHEETS_WEBAPP_URL.indexOf('https://script.google.com/') !== 0) {
+      return;
+    }
+    const payload = buildAnonymousPayload(result);
+    try {
+      fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      })
+        .then(function () {
+          setTimeout(loadLiveSurveyStats, 1200);
+        })
+        .catch(function () {
+          // Không làm gián đoạn trải nghiệm người chơi nếu mạng lỗi
+        });
+    } catch (err) {
+      // Bỏ qua lỗi ngoại tuyến
+    }
+  }
+
+  function renderHorizontalBarRows(containerEl, items, total) {
+    if (!containerEl) return;
+    const safeTotal = total > 0 ? total : 1;
+    containerEl.innerHTML = items
+      .map(function (item) {
+        const pct = total > 0 ? Math.round((item.count / safeTotal) * 100) : 0;
+        const barWidth = item.count > 0 ? Math.max(4, pct) : 0;
+        return (
+          '<div>' +
+          '<div class="flex items-center justify-between gap-2 mb-1">' +
+          '<span class="font-semibold text-slate-700">' +
+          item.label +
+          '</span>' +
+          '<span class="font-bold text-[#0F172A] shrink-0">' +
+          item.count +
+          ' lượt (' +
+          pct +
+          '%)</span>' +
+          '</div>' +
+          '<div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">' +
+          '<div class="h-full rounded-full transition-all duration-500" style="width:' +
+          barWidth +
+          '%; background-color:' +
+          item.color +
+          ';"></div>' +
+          '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function loadLiveSurveyStats() {
+    const statusEl = document.getElementById('live-stats-status');
+    const dashboardEl = document.getElementById('live-stats-dashboard');
+    const sheetBtn = document.getElementById('btn-open-google-sheet');
+    if (!statusEl || !dashboardEl) return;
+
+    if (sheetBtn && GOOGLE_SHEETS_VIEW_URL && GOOGLE_SHEETS_VIEW_URL.indexOf('https://') === 0) {
+      sheetBtn.href = GOOGLE_SHEETS_VIEW_URL;
+      sheetBtn.classList.remove('hidden');
+    }
+
+    if (!GOOGLE_SHEETS_WEBAPP_URL || GOOGLE_SHEETS_WEBAPP_URL.indexOf('https://script.google.com/') !== 0) {
+      dashboardEl.classList.add('hidden');
+      statusEl.classList.remove('hidden');
+      statusEl.innerHTML =
+        '<strong>Chưa kích hoạt liên kết Google Sheets:</strong> Để tự động lưu lượt khảo sát ẩn danh và hiển thị biểu đồ realtime tại đây, hãy triển khai tệp <code>scripts/google-apps-script.gs</code> trên Google Sheet của bạn rồi dán đường link Web App vào biến <code>GOOGLE_SHEETS_WEBAPP_URL</code> trong <code>khao-sat.js</code>.';
+      return;
+    }
+
+    statusEl.classList.remove('hidden');
+    statusEl.textContent = 'Đang tải số liệu thống kê mới nhất từ Google Sheets...';
+
+    fetch(GOOGLE_SHEETS_WEBAPP_URL)
+      .then(function (resp) {
+        return resp.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) {
+          throw new Error('Dữ liệu phản hồi không hợp lệ');
+        }
+        statusEl.classList.add('hidden');
+        dashboardEl.classList.remove('hidden');
+
+        const total = Number(data.total || 0);
+        const branchA = Number(data.branchA || 0);
+        const branchB = Number(data.branchB || 0);
+        const avgB = Number(data.avgBranchBScore || 0);
+
+        const totalEl = document.getElementById('stat-total-count');
+        const ratioEl = document.getElementById('stat-branch-ratio');
+        const avgEl = document.getElementById('stat-avg-b-score');
+        const updatedEl = document.getElementById('live-stats-updated-at');
+
+        if (totalEl) totalEl.textContent = total + ' lượt';
+        if (ratioEl) ratioEl.textContent = 'A: ' + branchA + ' • B: ' + branchB;
+        if (avgEl) avgEl.textContent = branchB > 0 ? avgB + ' / 100đ' : 'Chưa có';
+        if (updatedEl) {
+          updatedEl.textContent = data.lastUpdated
+            ? 'Cập nhật gần nhất: ' + data.lastUpdated + ' (UTC+7)'
+            : 'Đã kết nối Google Sheets — chờ lượt khảo sát đầu tiên.';
+        }
+
+        const r = data.riskLevels || {};
+        renderHorizontalBarRows(
+          document.getElementById('live-chart-risk'),
+          [
+            { label: 'Ví thường — Kiểm soát tốt (≤30đ)', count: Number(r.normalGood || 0), color: '#10B981' },
+            { label: 'Ví thường — Cần tối ưu (>30đ)', count: Number(r.normalLoss || 0), color: '#F59E0B' },
+            { label: 'Trả sau — Low Risk (0–35đ)', count: Number(r.low || 0), color: '#059669' },
+            { label: 'Trả sau — Medium Risk (36–69đ)', count: Number(r.medium || 0), color: '#D97706' },
+            { label: 'Trả sau — High Risk (70–100đ)', count: Number(r.high || 0), color: '#9E2A4B' },
+          ],
+          total
+        );
+
+        const w = data.wallets || {};
+        renderHorizontalBarRows(
+          document.getElementById('live-chart-wallets'),
+          [
+            { label: 'MoMo', count: Number(w.MoMo || 0), color: '#A50064' },
+            { label: 'ShopeePay', count: Number(w.ShopeePay || 0), color: '#EE4D2D' },
+            { label: 'ZaloPay', count: Number(w.ZaloPay || 0), color: '#0068FF' },
+          ],
+          total
+        );
+      })
+      .catch(function () {
+        dashboardEl.classList.add('hidden');
+        statusEl.classList.remove('hidden');
+        statusEl.innerHTML =
+          '<strong>Không thể tải số liệu trực tiếp lúc này.</strong> Hãy kiểm tra lại quyền truy cập Web App Google Apps Script đã đặt là <em>Bất kỳ ai (Anyone)</em> và bấm nút <strong>Làm mới số liệu</strong>.';
+      });
+  }
+
+  const btnRefreshStats = document.getElementById('btn-refresh-live-stats');
+  if (btnRefreshStats) {
+    btnRefreshStats.addEventListener('click', loadLiveSurveyStats);
+  }
+  loadLiveSurveyStats();
 }

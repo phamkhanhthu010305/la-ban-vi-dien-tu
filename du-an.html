@@ -43,6 +43,16 @@
 
   <!-- CSS tùy chỉnh dùng chung -->
   <link rel="stylesheet" href="style.css" />
+  <!-- Áp dụng nhanh chế độ giao diện đã lưu để tránh nhấp nháy màu -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('laban_theme') === 'academic') {
+          document.documentElement.setAttribute('data-theme', 'academic');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body class="min-h-screen flex flex-col text-[#2D1B3D] bg-[#FFFDF9]">
@@ -62,11 +72,11 @@
        ======================================================================= -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+      <div class="site-header-row">
         <!-- Logo & Tên miền -->
-        <a href="index.html" class="flex items-center gap-2.5 group">
+        <a href="index.html" class="site-brand flex items-center gap-2.5 group">
           <span
-            class="sakura-brand-emblem w-9 h-9 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105"
+            class="sakura-brand-emblem w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
             aria-hidden="true">
             <!-- Huy hiệu la bàn cánh sao nét vàng ánh kim / tím than -->
             <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
@@ -84,48 +94,57 @@
             <span class="block text-sm sm:text-base font-bold text-navy-900 tracking-tight">
               kthuxinhiu.name.vn
             </span>
-            <span class="block text-[11px] text-[#8E2443] font-semibold">
+            <span class="site-brand-sub block text-[11px] text-[#8E2443] font-semibold">
               La Bàn Ví Điện Tử
             </span>
           </div>
         </a>
 
         <!-- Menu Desktop -->
-        <nav class="hidden md:flex items-center gap-1.5" aria-label="Điều hướng chính">
+        <nav class="site-desktop-nav" aria-label="Điều hướng chính">
           <a href="index.html"
-            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Trang chủ &amp; Nộp bài
           </a>
-          <a href="du-an.html" aria-current="page" class="nav-link nav-link-active px-3.5 py-2 rounded-lg text-sm">
+          <a href="du-an.html" aria-current="page" class="nav-link nav-link-active whitespace-nowrap px-3 py-2 rounded-lg text-sm">
             Trình bày Dự án
           </a>
           <a href="khao-sat.html"
-            class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35">
+            class="nav-link nav-game-pill whitespace-nowrap px-3 py-2 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35">
             ✦ Khảo sát Game
           </a>
           <a href="nhat-ky-ai.html"
-            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Nhật ký AI
           </a>
           <a href="kiem-chung.html"
-            class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Bảng Kiểm chứng
           </a>
         </nav>
 
-        <!-- Nút Menu Mobile -->
-        <button id="mobile-menu-btn" type="button"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-navy-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-600"
-          aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu điều hướng">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        <!-- Công tắc giao diện + Nút Menu Mobile -->
+        <div class="site-nav-actions">
+          <button type="button" data-theme-toggle class="theme-toggle-btn" aria-pressed="false"
+            aria-label="Chuyển đổi chế độ giao diện Sakura và Học thuật tối giản"
+            title="Chuyển đổi giao diện Sakura / Học thuật tối giản">
+            <span class="theme-toggle-icon" aria-hidden="true">🌸</span>
+            <span class="theme-toggle-text">Sakura</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button"
+            class="site-mobile-btn p-2 rounded-lg text-slate-600 hover:text-navy-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-600"
+            aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu điều hướng">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Menu Mobile -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white">
+    <div id="mobile-menu" class="site-mobile-menu hidden border-t border-slate-200 bg-white">
       <nav class="px-4 py-3 space-y-1" aria-label="Điều hướng di động">
         <a href="index.html"
           class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
@@ -275,6 +294,165 @@
           </div>
         </div>
 
+        <!-- Ví dụ kịch bản định lượng ngắn (tính đúng theo công thức script.js & bảng 2026) -->
+        <div class="mt-8 sakura-frame rounded-2xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#C89B3C]/35">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+                Minh họa định lượng theo biểu phí 2026
+              </span>
+              <h3 class="mt-0.5 text-base sm:text-lg font-extrabold text-navy-900">
+                Ví dụ thực tế: Mua món 5.000.000 VNĐ trả góp 6 kỳ, lương về trễ 5 ngày
+              </h3>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50 self-start sm:self-center">
+              So với thu nhập 7.000.000 VNĐ/tháng
+            </span>
+          </div>
+          <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Tính theo đúng công thức trong <code>script.js</code> (không tính phạt chậm trả chồng lên phí chuyển đổi trả góp; dư nợ gốc bình quân mỗi kỳ là <strong>833.333 VNĐ</strong>):
+          </p>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <p class="font-bold text-navy-900">MoMo (Ví Trả Sau)</p>
+              <ul class="mt-2 space-y-1 text-slate-600 list-disc pl-4">
+                <li>Phí chuyển đổi (18%): <strong>900.000 VNĐ</strong></li>
+                <li>Phạt trễ 5 ngày (10,5% gốc kỳ): <strong>87.500 VNĐ</strong></li>
+                <li><strong>Không giao dịch mới</strong> (0đ duy trì): tổng <strong>987.500 VNĐ</strong> (~<strong>14,1%</strong> lương tháng).</li>
+                <li><strong>Có giao dịch mới đều 6 tháng</strong> (+198.000đ duy trì): tổng <strong>1.185.500 VNĐ</strong> (~<strong>16,9%</strong> lương tháng).</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <p class="font-bold text-navy-900">ShopeePay (SPayLater)</p>
+              <ul class="mt-2 space-y-1 text-slate-600 list-disc pl-4">
+                <li>Phí chuyển đổi (từ 2,95%/kỳ = 17,7%): <strong>885.000 VNĐ</strong></li>
+                <li>Phí duy trì: <strong>0 VNĐ</strong></li>
+                <li>Phạt cố định trễ hạn: <strong>30.000 VNĐ</strong> (+ tạm đóng băng tài khoản).</li>
+                <li>Tổng phát sinh tối thiểu: <strong>915.000 VNĐ</strong> (~<strong>13,1%</strong> lương tháng).</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <p class="font-bold text-navy-900">ZaloPay (Trả Góp CIMB tham khảo)</p>
+              <ul class="mt-2 space-y-1 text-slate-600 list-disc pl-4">
+                <li>Lãi trả góp (~3%/tháng dư nợ giảm dần): <strong>525.000 VNĐ</strong></li>
+                <li>Phí quản lý 6 kỳ (20.000đ/kỳ): <strong>120.000 VNĐ</strong></li>
+                <li>Phạt bậc (60.000đ) + lãi 5 ngày (~0,17%/ngày gốc kỳ: 7.083đ): <strong>67.083 VNĐ</strong>.</li>
+                <li>Tổng tham khảo: <strong>712.083 VNĐ</strong> (~<strong>10,2%</strong> lương tháng).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu hỏi nghiên cứu (Research Questions) -->
+        <div class="mt-6 sakura-frame rounded-2xl p-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+            Định hướng giải quyết bài toán
+          </span>
+          <h3 class="mt-1 text-base sm:text-lg font-extrabold text-navy-900">
+            Câu hỏi nghiên cứu (Research Questions)
+          </h3>
+          <ol class="mt-3 space-y-2.5 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+            <li>Cơ cấu phí thực tế và mức chi phí cộng dồn khi trả góp / trễ hạn 3–5 ngày trên 3 ví phổ biến khác nhau như thế nào?</li>
+            <li>Mức độ rủi ro tín dụng (CIC) và tác động tài chính với người mới đi làm thu nhập 6–10 triệu/tháng ra sao?</li>
+            <li>Người dùng nên chọn ví và kiểm soát lịch thanh toán thế nào để giảm thiểu phí phát sinh?</li>
+          </ol>
+        </div>
+
+        <!-- Khối Bằng chứng thực tế vấn đề tồn tại (Số liệu chính thống & Quan sát thực địa — KHÔNG dùng khảo sát diện rộng) -->
+        <div class="mt-6 sakura-frame rounded-2xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+                Cơ sở thực chứng của đề tài • Mục 1.2
+              </span>
+              <h3 class="mt-0.5 text-base sm:text-lg font-extrabold text-navy-900">
+                Bằng chứng thực tế vấn đề tồn tại (Số liệu chính thống &amp; Quan sát thực địa)
+              </h3>
+            </div>
+            <span data-evidence-count class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300 self-start sm:self-center">
+              Chờ nhóm bổ sung minh chứng thật
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+            <strong>Phương pháp tiếp cận:</strong> Nhóm lựa chọn kết hợp dữ liệu biểu phí chính thức, số liệu thứ cấp từ cơ quan quản lý và quan sát thực địa (phù hợp với dự án phân tích công cụ tài chính thực tiễn) thay cho khảo sát xã hội học diện rộng.
+          </p>
+
+          <!-- Lưới minh chứng thật đọc tự động từ du-lieu-cap-nhat.js (ảnh có Lightbox phóng to; PDF dạng thẻ mở tab mới) -->
+          <div class="mb-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-2.5">
+              Tệp minh chứng bản gốc trong <code>evidence/</code> (đồng bộ từ <code>du-lieu-cap-nhat.js</code>)
+            </p>
+            <div data-evidence-gallery></div>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Nhóm (a): Số liệu thứ cấp từ cơ quan quản lý / hạ tầng thanh toán -->
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8E2443] mb-2.5">
+                (a) Số liệu thứ cấp từ cơ quan quản lý / hạ tầng thanh toán
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
+                  <div>
+                    <p class="font-bold text-navy-900">1. Thống kê thanh toán không tiền mặt / ví điện tử (NHNN)</p>
+                    <p class="mt-1.5 text-slate-600 leading-relaxed">
+                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Ghi con số công bố chính thức về tốc độ tăng trưởng hoặc quy mô giao dịch ví điện tử / thanh toán số tại Việt Nam.
+                    </p>
+                  </div>
+                  <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    Nguồn &amp; ngày xem: Chờ nhóm bổ sung minh chứng thật (đơn vị công bố, URL bài cụ thể &amp; ngày xem)
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
+                  <div>
+                    <p class="font-bold text-navy-900">2. Số liệu hạ tầng thanh toán / tín dụng tiêu dùng (NAPAS hoặc báo cáo chính thống)</p>
+                    <p class="mt-1.5 text-slate-600 leading-relaxed">
+                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Ghi số liệu thứ cấp đã kiểm chứng về tần suất giao dịch QR/chuyển mạch hoặc tăng trưởng dịch vụ trả sau.
+                    </p>
+                  </div>
+                  <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    Nguồn &amp; ngày xem: Chờ nhóm bổ sung minh chứng thật (đơn vị công bố, URL bài cụ thể &amp; ngày xem)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nhóm (b): Quan sát thực tế trải nghiệm ví & phản ánh người dùng công khai -->
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8E2443] mb-2.5">
+                (b) Quan sát thực tế trải nghiệm ví &amp; phản ánh người dùng công khai
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
+                  <div>
+                    <p class="font-bold text-navy-900">1. Ảnh màn hình bước xác nhận phí trong app</p>
+                    <p class="mt-1.5 text-slate-600 leading-relaxed">
+                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Quan sát vị trí hiển thị phí chuyển đổi trả góp, phí dịch vụ hàng tháng và tổng tiền thực trả tại bước xác nhận giao dịch trên MoMo / ShopeePay / ZaloPay.
+                    </p>
+                  </div>
+                  <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    Minh chứng: Chờ nhóm bổ sung minh chứng thật (chép ảnh chụp đã kiểm tra vào thư mục <code>evidence/</code>)
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-dashed border-[#C89B3C]/70 flex flex-col justify-between">
+                  <div>
+                    <p class="font-bold text-navy-900">2. Ảnh đánh giá công khai đã che thông tin cá nhân</p>
+                    <p class="mt-1.5 text-slate-600 leading-relaxed">
+                      <em>Chờ nhóm bổ sung minh chứng thật</em> — Tổng hợp phản ánh công khai trên kho ứng dụng/cộng đồng về tình huống bất ngờ với phí duy trì, phí trễ hạn hoặc tạm khóa hạn mức.
+                    </p>
+                  </div>
+                  <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    Minh chứng: Chờ nhóm bổ sung minh chứng thật (chép ảnh chụp đã che dữ liệu cá nhân vào <code>evidence/</code>)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Nút CTA cuộn xuống phần Khảo sát -->
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a href="#chan-doan"
@@ -309,6 +487,10 @@
             <strong>Dòng tiền &amp; Dự phòng (35%)</strong>,
             <strong>Mức độ dùng Ví trả sau (40%)</strong> và
             <strong>Tần suất giao dịch &amp; Nhận thức biểu phí (25%)</strong>.
+          </p>
+          <p class="mt-2.5 text-xs sm:text-sm text-[#4A2535] bg-[#FFF7F9] border border-[#C89B3C]/45 rounded-xl px-4 py-2.5">
+            <strong>Lưu ý phân biệt 2 công cụ trắc nghiệm:</strong> Phần 2.2 bên dưới là <em>bản biểu mẫu đánh giá nhanh trực tiếp trên trang dự án</em>; nếu muốn trải nghiệm <em>bản trắc nghiệm lá bài phân nhánh riêng 2 nhánh</em> (Ví Thường 5 câu vs Ví Trả Sau 7 câu) kèm hiệu ứng lật bài 3D, bạn có thể mở trang
+            <a href="khao-sat.html" class="font-bold text-[#8E2443] underline hover:opacity-80">✦ Khảo sát Game</a>.
           </p>
         </div>
 
@@ -614,6 +796,27 @@
             </h3>
             <ul id="result-action-list" class="space-y-2.5"></ul>
           </div>
+        </div>
+
+        <!-- Banner kêu gọi trải nghiệm Khảo Sát Game & xuất PDF 1 trang -->
+        <div class="mt-8 sakura-frame rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FDE8EE] text-[#8E2443] border border-[#C89B3C]/45 text-[11px] font-bold uppercase tracking-wider">
+              Trải nghiệm tương tác • Có mã QR &amp; Xuất PDF 1 trang
+            </span>
+            <h3 class="mt-1.5 text-base sm:text-lg font-extrabold text-navy-900">
+              Muốn làm bản trắc nghiệm lá bài phân nhánh 2 nhánh (Ví thường vs. Ví trả sau)?
+            </h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Chơi nhanh trong 1 phút, lật lá bài 3D và tải ngay <strong>Phiếu Kết Quả PDF (1 trang A4)</strong> hoặc chia sẻ link công khai
+              <a href="https://www.kthuxinhiu.name.vn/khao-sat.html" target="_blank" rel="noopener noreferrer"
+                class="font-semibold text-[#8E2443] underline break-all">https://www.kthuxinhiu.name.vn/khao-sat.html</a>.
+            </p>
+          </div>
+          <a href="khao-sat.html"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-800 text-white text-sm font-bold hover:bg-navy-600 transition-colors">
+            <span>✦ Chơi thử Khảo Sát Game &amp; Lưu PDF &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -981,17 +1184,38 @@
             </h2>
             <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
               Số liệu đối chiếu trực tiếp từ nguồn công bố chính thức của MoMo, ShopeePay, ZaloPay, ngân hàng đối tác và
-              Thông tư 31/2024/TT-NHNN (kiểm tra ngày <strong>18/12/2026</strong>). Các tiêu chí biến thiên theo hợp
+              Thông tư 31/2024/TT-NHNN (kiểm tra gần nhất ngày <strong data-last-updated>18/12/2026</strong>). Các tiêu chí biến thiên theo hợp
               đồng cá nhân đều được ghi chú minh bạch.
             </p>
           </div>
+          <div class="shrink-0">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              Dữ liệu cập nhật gần nhất: <strong data-last-updated>18/12/2026</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Khung nhỏ gọn: Nhật ký cập nhật dữ liệu theo ngày (tự đọc từ du-lieu-cap-nhat.js) -->
+        <div class="mb-6 sakura-frame rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-navy-600">
+                Theo dõi biến động biểu phí theo ngày
+              </span>
+              <h3 class="text-sm sm:text-base font-extrabold text-navy-900">
+                Nhật ký cập nhật dữ liệu theo ngày
+              </h3>
+            </div>
+            <span class="text-[11px] text-slate-500">
+              Đồng bộ tự động từ <code>du-lieu-cap-nhat.js</code>
+            </span>
+          </div>
+          <div data-update-log-list class="space-y-2.5"></div>
         </div>
 
         <!-- ===================================================================
-             CẦN ĐIỀN SỐ LIỆU BIỂU PHÍ THẬT:
-             Thay các giá trị "[Chờ điền số liệu kiểm chứng]" bên dưới sau khi
-             đối chiếu trực tiếp từ biểu phí chính thức và lưu ảnh chụp màn hình
-             vào Thư mục dữ liệu gốc (Sản phẩm 02).
+             BẢNG BIỂU PHÍ THỰC TẾ NĂM 2026 (ĐÃ ĐỐI CHIẾU NGÀY 18/12/2026)
              =================================================================== -->
         <div class="sakura-table-wrap rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
@@ -1265,6 +1489,39 @@
           </div>
         </div>
 
+        <!-- HỘP 3 PHÁT HIỆN CHÍNH CỦA NHÓM (KEY FINDINGS) — RÚT RA CHỈ TỪ BẢNG PHẦN 2.4 -->
+        <div class="mt-8 sakura-frame rounded-2xl p-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+            Phân tích rút ra từ bảng biểu phí 2026
+          </span>
+          <h3 class="mt-1 text-lg sm:text-xl font-extrabold text-navy-900">
+            3 Phát hiện chính của nhóm (Key Findings)
+          </h3>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#EE4D2D]">Phát hiện 1 • ShopeePay (SPayLater)</p>
+              <p class="mt-1.5 font-bold text-navy-900">Đánh đổi giữa 0 VNĐ phí duy trì và chế tài khóa ngay khi trễ hạn</p>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                SPayLater miễn phí duy trì (<strong>0 VNĐ</strong>), 0% cho trả sau 1 kỳ và phí trả chậm công bố cố định <strong>30.000 VNĐ/kỳ</strong>, nhưng <strong>tạm đóng băng tài khoản ngay từ ngày trễ thứ 1</strong> và trả góp nhiều kỳ áp phí từ <strong>2,95%/kỳ</strong> (chưa công bố cố định lãi quá hạn bổ sung nếu kéo dài).
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#A50064]">Phát hiện 2 • MoMo (Ví Trả Sau)</p>
+              <p class="mt-1.5 font-bold text-navy-900">Phí dịch vụ 33.000 VNĐ/tháng (từ 01/05/2026) &amp; phạt bậc tăng mạnh</p>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Dù ví thường có hạn mức rút miễn phí rộng (<strong>10 lần &amp; 30 triệu/tháng</strong>), Ví Trả Sau thu <strong>33.000 VNĐ/tháng</strong> khi phát sinh giao dịch (từ 01/05/2026), phí chuyển đổi <strong>3% × số tiền × số kỳ</strong> (9%–36%) và phạt chậm trả tăng gấp 4 lần từ <strong>5,25%</strong> (1–4 ngày) lên <strong>21%</strong> (≥15 ngày).
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#0068FF]">Phát hiện 3 • ZaloPay (TK Trả Sau CIMB)</p>
+              <p class="mt-1.5 font-bold text-navy-900">Phí quản lý 20.000 VNĐ/kỳ nhưng cần soi kỹ hợp đồng app &amp; số lần rút</p>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                ZaloPay có phí quản lý <strong>20.000 VNĐ/kỳ</strong> và lãi trả góp tham khảo ~3%/tháng dư nợ giảm dần, nhưng <strong>chưa công bố % chuyển đổi cố định</strong> cho từng mốc 3/6/12 tháng trên web công khai; đồng thời phí chậm trả kết hợp 2 tầng (bậc <strong>30k–129k</strong> + <strong>~0,17%/ngày</strong>) và ví thường chỉ miễn phí <strong>5 lần rút đầu/tháng</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <!-- ===================================================================
              KHẢO SÁT NHANH: NẾU TRỄ HẠN THÌ TỐN BAO NHIÊU?
              Đặt ngay bên dưới bảng Phần 2.4 — giữ nguyên 100% bảng so sánh trên
@@ -1367,6 +1624,25 @@
                   </button>
                 </div>
               </div>
+
+              <!-- Checkbox điều kiện phí duy trì MoMo (chỉ hiện khi đang chọn MoMo) -->
+              <label
+                id="late-momo-tx-wrap"
+                class="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950 cursor-pointer select-none"
+              >
+                <input
+                  id="late-momo-new-tx"
+                  type="checkbox"
+                  autocomplete="off"
+                  class="mt-0.5 h-4 w-4 rounded border-amber-400 text-[#8E2443] focus:ring-[#8E2443]"
+                />
+                <span>
+                  <strong>Có phát sinh giao dịch Ví Trả Sau mới trong kỳ sao kê này</strong>
+                  <span class="block text-[11px] text-amber-900/80 mt-0.5">
+                    Bỏ chọn: phí duy trì MoMo = 0 VNĐ. Chọn: cộng 33.000 VNĐ/tháng (áp dụng từ 01/05/2026) đồng nhất cho cả 3 mốc biểu đồ.
+                  </span>
+                </span>
+              </label>
 
               <!-- Ô tùy chọn nâng cao (mặc định thu gọn) -->
               <details class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs">
@@ -1512,6 +1788,306 @@
           </p>
         </div>
 
+        <!-- ===================================================================
+             CÔNG CỤ TIỆN ÍCH: CANH NGÀY LƯƠNG & TẢI LỊCH NHẮC THANH TOÁN (.ics)
+             =================================================================== -->
+        <div id="canh-ngay-luong" class="mt-8 sakura-frame rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+                Tiện ích phòng ngừa trễ hạn • Chạy hoàn toàn trên trình duyệt
+              </span>
+              <h3 class="mt-1 text-lg sm:text-xl font-extrabold text-navy-900">
+                Canh Ngày Lương &amp; Tải Lịch Nhắc Thanh Toán (.ics)
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600">
+                Kiểm tra khoảng đệm giữa ngày nhận lương và ngày đến hạn sao kê, đồng thời tạo tệp nhắc lịch tự động hằng tháng cho Google Calendar, Apple Calendar hoặc Outlook.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Cột trái: 4 ô nhập gọn gàng -->
+            <div class="lg:col-span-5 space-y-4">
+              <div>
+                <label for="ics-wallet" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  1. Ví cần nhắc thanh toán
+                </label>
+                <select id="ics-wallet"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-navy-600">
+                  <option value="momo">MoMo (Ví Trả Sau)</option>
+                  <option value="shopeepay">ShopeePay (SPayLater)</option>
+                  <option value="zalopay">ZaloPay (Tài khoản Trả Sau)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="ics-salary-day" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    2. Ngày nhận lương (1–28)
+                  </label>
+                  <select id="ics-salary-day"
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-navy-600">
+                  </select>
+                  <p class="mt-1 text-[11px] text-slate-500">
+                    Chọn ≤ 28 để tương thích cả tháng 2.
+                  </p>
+                </div>
+
+                <div>
+                  <label for="ics-due-day" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    3. Ngày đến hạn (1–28)
+                  </label>
+                  <select id="ics-due-day"
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-navy-600">
+                  </select>
+                  <p class="mt-1 text-[11px] text-slate-500">
+                    Theo ngày chốt/hạn trả trên app.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  4. Nhắc trước ngày đến hạn
+                </span>
+                <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Nhắc trước hạn">
+                  <button type="button" data-ics-remind="1"
+                    class="ics-remind-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-navy-600 transition-colors">
+                    1 ngày
+                  </button>
+                  <button type="button" data-ics-remind="3"
+                    class="ics-remind-btn px-3 py-2 rounded-xl border-2 border-navy-700 bg-navy-50 text-xs sm:text-sm font-bold text-navy-900 transition-colors">
+                    3 ngày
+                  </button>
+                  <button type="button" data-ics-remind="5"
+                    class="ics-remind-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-navy-600 transition-colors">
+                    5 ngày
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cột phải: Dải trực quan 28 ngày + Cảnh báo + Nút tải .ics -->
+            <div class="lg:col-span-7 space-y-4">
+              <!-- Dải trực quan ngang 28 ngày -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Dải dòng tiền trong tháng (Ngày 1 – Ngày 28)
+                  </p>
+                  <span id="ics-summary-badge"
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-300">
+                    Nhắc ngày 7 hằng tháng
+                  </span>
+                </div>
+
+                <!-- Thanh timeline CSS -->
+                <div class="relative pt-7 pb-6">
+                  <!-- Nền thanh 28 ngày -->
+                  <div class="relative h-4 rounded-full bg-slate-100 border border-slate-200 overflow-hidden">
+                    <!-- Vùng nhạy cảm trễ lương (+1 đến +5 ngày sau ngày lương) -->
+                    <div id="ics-zone-primary"
+                      class="absolute top-0 bottom-0 bg-amber-300/75 border-x border-amber-500/70 transition-all duration-300"
+                      style="left: 17.85%; width: 17.85%;"></div>
+                    <!-- Vùng tràn sang đầu tháng nếu ngày lương >= 24 -->
+                    <div id="ics-zone-wrap"
+                      class="hidden absolute top-0 bottom-0 bg-amber-300/75 border-r border-amber-500/70 transition-all duration-300"
+                      style="left: 0%; width: 0%;"></div>
+                  </div>
+
+                  <!-- Điểm đánh dấu Ngày nhận lương -->
+                  <div id="ics-marker-salary"
+                    class="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-all duration-300"
+                    style="left: 17.85%;">
+                    <span id="ics-label-salary"
+                      class="px-1.5 py-0.5 rounded bg-sky-700 text-white text-[10px] font-bold whitespace-nowrap shadow-sm">
+                      Lương: N5
+                    </span>
+                    <span class="w-0.5 h-3 bg-sky-700"></span>
+                    <span class="w-3 h-3 rounded-full bg-sky-600 border-2 border-white shadow"></span>
+                  </div>
+
+                  <!-- Điểm đánh dấu Ngày đến hạn -->
+                  <div id="ics-marker-due"
+                    class="absolute bottom-0 -translate-x-1/2 flex flex-col items-center transition-all duration-300"
+                    style="left: 35.71%;">
+                    <span class="w-3 h-3 rounded-full bg-red-600 border-2 border-white shadow"></span>
+                    <span class="w-0.5 h-2.5 bg-red-600"></span>
+                    <span id="ics-label-due"
+                      class="px-1.5 py-0.5 rounded bg-red-700 text-white text-[10px] font-bold whitespace-nowrap shadow-sm">
+                      Hạn: N10
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Thước đo ngày -->
+                <div class="flex items-center justify-between text-[11px] font-medium text-slate-400 pt-1 border-t border-slate-100">
+                  <span>Ngày 1</span>
+                  <span>Ngày 7</span>
+                  <span>Ngày 14</span>
+                  <span>Ngày 21</span>
+                  <span>Ngày 28</span>
+                </div>
+
+                <!-- Chú giải màu -->
+                <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>
+                    Ngày nhận lương
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-3 h-2.5 rounded bg-amber-300 border border-amber-500"></span>
+                    Vùng nhạy cảm nếu lương trễ 3–5 ngày
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                    Ngày đến hạn thanh toán
+                  </span>
+                </div>
+              </div>
+
+              <!-- Khung thông báo khoảng cách ngày lương & ngày hạn -->
+              <div id="ics-alert-box"
+                class="p-4 rounded-xl border text-xs sm:text-sm bg-amber-50 border-amber-300 text-amber-950">
+                <p id="ics-alert-title" class="font-bold">
+                  Khoảng đệm nhạy cảm (5 ngày sau ngày lương)
+                </p>
+                <p id="ics-alert-desc" class="mt-1 leading-relaxed"></p>
+                <p class="mt-1.5 text-[11px] opacity-80">
+                  * Đây là quy tắc nhắc lịch tham khảo giúp chủ động tránh trễ hạn; ngày chốt và hạn thanh toán chính thức căn cứ theo sao kê trên ứng dụng.
+                </p>
+              </div>
+
+              <!-- Nút tải file nhắc lịch .ics -->
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                <button id="ics-download-btn" type="button"
+                  class="no-print inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-800 text-white text-sm font-bold hover:bg-navy-600 transition-colors cursor-pointer">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-3.75h.008v.008H12v-.008z" />
+                  </svg>
+                  <span>Tải file nhắc lịch (.ics)</span>
+                </button>
+                <p id="ics-download-feedback" class="text-xs text-slate-600 leading-relaxed">
+                  Sau khi tải, mở tệp <code>.ics</code> hoặc nhập vào Google Calendar để tự động nhắc hàng tháng.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             KHUNG 3 BƯỚC: CÁCH DÙNG LA BÀN VÍ ĐIỆN TỬ TRONG 2 PHÚT
+             =================================================================== -->
+        <div class="mt-8 sakura-frame rounded-2xl p-6 sm:p-7">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+            Hướng dẫn áp dụng thực tế • Dành cho người mới đi làm (22–25 tuổi)
+          </span>
+          <h3 class="mt-1 text-lg sm:text-xl font-extrabold text-navy-900">
+            Cách dùng La Bàn Ví Điện Tử trong 2 phút
+          </h3>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
+                Bước 1 • Trước khi bấm trả góp
+              </span>
+              <p class="mt-2 font-bold text-navy-900">Đo sức khỏe dòng tiền cá nhân</p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Làm nhanh Phần 2.2 hoặc <a href="khao-sat.html" class="font-semibold text-[#8E2443] underline">✦ Khảo sát Game</a> (1 phút) để biết mình đang ở vùng An toàn, Nhạy cảm dòng tiền hay Cảnh báo đỏ trước khi mở hạn mức trả sau.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
+                Bước 2 • Khi chọn / so sánh ví
+              </span>
+              <p class="mt-2 font-bold text-navy-900">Kéo thanh trượt so sánh 3 ứng dụng</p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Nhập đúng giá món đồ, kỳ hạn và nhu cầu chính tại Phần 2.3 để đối chiếu tổng phí đội thêm giữa MoMo, ShopeePay và ZaloPay thay vì chỉ nhìn số tiền góp mỗi tháng.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF7F9] text-[#8E2443] border border-[#C89B3C]/50">
+                Bước 3 • Sắp tới ngày sao kê / lương trễ
+              </span>
+              <p class="mt-2 font-bold text-navy-900">Kiểm tra ngay thiệt hại &amp; mốc CIC</p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Dùng <em>Khảo sát nhanh trễ hạn</em> để thấy mức phạt ở mốc 5 ngày vs 10–30 ngày và chủ động thanh toán trước mốc ngày thứ 10 để bảo vệ điểm tín dụng CIC.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             KHUNG GIỚI HẠN & RỦI RO CỦA GIẢI PHÁP (4 Ý RÕ RÀNG)
+             =================================================================== -->
+        <div class="mt-6 sakura-frame rounded-2xl p-6 sm:p-7">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+            Đánh giá khách quan giải pháp công nghệ
+          </span>
+          <h3 class="mt-1 text-lg sm:text-xl font-extrabold text-navy-900">
+            Giới hạn &amp; Rủi ro của giải pháp
+          </h3>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-slate-700">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p class="leading-relaxed">
+                <strong>Biểu phí mang tính động:</strong> Các ví điện tử và ngân hàng đối tác có thể điều chỉnh phí dịch vụ, phí chuyển đổi hoặc hạn mức rút tiền miễn phí theo từng thời kỳ nên dữ liệu tĩnh trên web cần được rà soát và cập nhật định kỳ.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p class="leading-relaxed">
+                <strong>Phụ thuộc thông tin tự khai:</strong> Kết quả chẩn đoán thang điểm 100 phụ thuộc độ trung thực và khả năng ước lượng dòng tiền/quỹ dự phòng của chính người dùng khi nhập liệu.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p class="leading-relaxed">
+                <strong>Biến thiên theo hợp đồng cá nhân:</strong> Mức phí chuyển đổi, lãi suất trả góp hoặc lãi phạt thực tế thay đổi theo hạng tài khoản, chương trình voucher và điều khoản hợp đồng tín dụng hiển thị trực tiếp trong ứng dụng.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <p class="leading-relaxed">
+                <strong>Phạm vi giáo dục tài chính cá nhân:</strong> Công cụ nhằm nâng cao nhận thức về phí ẩn và rủi ro trễ hạn, <em>không thay thế</em> tư vấn pháp lý, tư vấn tài chính chuyên nghiệp hay văn bản hợp đồng chính thức của ngân hàng.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ghi chú định hướng duy trì dữ liệu tự động có kiểm duyệt con người -->
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-navy-900">Định hướng duy trì &amp; kiểm soát dữ liệu:</strong>
+            Hệ thống tích hợp <strong>GitHub Actions</strong> tự động theo dõi biến động các trang nguồn chính thức mỗi ngày ở <em>chế độ chỉ cảnh báo</em> (tạo thông báo khi phát hiện thay đổi hoặc trang không đọc được tự động). Tuy nhiên, nhóm giữ nguyên tắc <strong>con người tự đối chiếu trực tiếp</strong> và lưu bản gốc vào thư mục <code>evidence/</code> trước khi cập nhật <code>du-lieu-cap-nhat.js</code> nhằm tránh tuyệt đối rủi ro dữ liệu sai do cào tự động.
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             HỘP KẾT LUẬN & TRẢ LỜI 3 CÂU HỎI NGHIÊN CỨU
+             =================================================================== -->
+        <div class="mt-6 sakura-frame rounded-2xl p-6 sm:p-7">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy-600">
+            Tóm tắt cho người đọc nhanh
+          </span>
+          <h3 class="mt-1 text-lg sm:text-xl font-extrabold text-navy-900">
+            Kết luận &amp; Trả lời 3 câu hỏi nghiên cứu
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-700 leading-relaxed">
+            <li class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900">Trả lời Câu hỏi 1 (Cơ cấu phí &amp; chênh lệch giữa 3 ví):</strong>
+              Cả 3 ví có cấu trúc phí khác biệt rõ rệt: MoMo thu phí dịch vụ <strong>33.000đ/tháng</strong> (từ 01/05/2026), chuyển đổi 3%/kỳ và phạt bậc tăng nhanh <strong>5,25%–21%</strong>; SPayLater <strong>0đ</strong> phí duy trì và phạt cố định <strong>30.000đ/kỳ</strong> nhưng khóa ví ngay khi trễ và phí chuyển đổi từ <strong>2,95%/kỳ</strong>; ZaloPay thu quản lý <strong>20.000đ/kỳ</strong>, lãi trả góp CIMB tham khảo ~3%/tháng dư nợ giảm dần và phạt <strong>30k–129k + ~0,17%/ngày</strong>. Chỉ 1 giao dịch trả góp 5 triệu/6 kỳ kèm trễ lương 5 ngày có thể làm phát sinh thêm khoảng <strong>712.000 – 1.185.500 VNĐ</strong>.
+            </li>
+            <li class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900">Trả lời Câu hỏi 2 (Rủi ro CIC &amp; tác động tài chính với thu nhập 6–10 triệu/tháng):</strong>
+              Cả 3 sản phẩm trả sau đều do ngân hàng/TCTD đối tác (TPBank, MBV, VPBank, CIMB...) cấp hạn mức và <strong>có báo cáo CIC</strong>. Với thu nhập 7 triệu/tháng, khoản phí đội thêm có thể chiếm <strong>10%–17% lương tháng</strong>; trễ 1–9 ngày đã bị phạt và có thể bị tạm khóa ví, còn chạm mốc <strong>từ 10 ngày trở lên</strong> sẽ đối mặt nguy cơ rơi vào <strong>Nhóm 2 (Nợ cần chú ý)</strong> theo Thông tư 31/2024/TT-NHNN (từ 91 ngày là Nợ xấu Nhóm 3–5).
+            </li>
+            <li class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900">Trả lời Câu hỏi 3 (Cách chọn ví &amp; kiểm soát lịch thanh toán):</strong>
+              Chỉ dùng ví trả sau khi chắc chắn trả đủ 100% trong 1 kỳ miễn lãi và có quỹ đệm phòng lương về chậm; chọn ShopeePay khi mua Shopee có voucher bù phí, MoMo cho hóa đơn/chi tiêu rộng (lưu ý phí duy trì 33k/tháng), ZaloPay cho thao tác nhanh trên Zalo (lưu ý giới hạn 5 lần rút miễn phí/tháng); luôn đặt lịch nhắc thanh toán trước hạn 3–5 ngày và kiểm tra tổng chi phí thực tế bằng <em>La Bàn Ví Điện Tử</em> trước khi bấm trả góp.
+            </li>
+          </ul>
+        </div>
+
         <!-- Nút chuyển sang Bảng kiểm chứng & Nhật ký AI -->
         <div
           class="mt-8 sakura-frame rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -1520,7 +2096,7 @@
               Tra cứu tính minh bạch của nguồn dữ liệu &amp; quá trình làm việc với AI
             </h3>
             <p class="mt-1 text-sm text-slate-600">
-              Xem danh sách 6 đơn vị công bố chính thức và toàn bộ 6 giai đoạn kiểm soát kết quả AI của nhóm.
+              Xem bảng kiểm chứng 6 số liệu trọng yếu, 6 đơn vị công bố chính thức và toàn bộ 8 giai đoạn làm việc với AI của nhóm.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -1563,6 +2139,34 @@
     </div>
   </footer>
 
+  <!-- Modal phóng to ảnh minh chứng (Lightbox — bấm nền hoặc phím Esc để đóng) -->
+  <div id="evidence-lightbox"
+    class="evidence-lightbox hidden fixed inset-0 z-[80] bg-slate-950/80 backdrop-blur-sm p-4 flex items-center justify-center"
+    role="dialog" aria-modal="true" aria-hidden="true" aria-label="Xem ảnh minh chứng phóng to">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-200 bg-slate-50">
+        <p id="evidence-lightbox-caption" class="text-xs sm:text-sm font-semibold text-[#0F172A] truncate"></p>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="evidence-lightbox-open" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-navy-800 hover:bg-slate-100">
+            Mở bản gốc ↗
+          </a>
+          <button id="evidence-lightbox-close" type="button"
+            class="w-8 h-8 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold hover:bg-slate-100 cursor-pointer"
+            aria-label="Đóng khung xem ảnh">
+            &times;
+          </button>
+        </div>
+      </div>
+      <div class="p-3 sm:p-4 bg-slate-100 flex items-center justify-center max-h-[80vh] overflow-auto">
+        <img id="evidence-lightbox-img" src="" alt="Ảnh minh chứng phóng to"
+          class="max-w-full max-h-[72vh] object-contain rounded-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Dữ liệu cập nhật hằng ngày & minh chứng (tệp JS thuần, hoạt động tốt trên file://) -->
+  <script src="du-lieu-cap-nhat.js"></script>
   <!-- Logic chấm điểm rủi ro 100 điểm và Mini Calculator -->
   <script src="script.js"></script>
 </body>

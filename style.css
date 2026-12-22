@@ -473,3 +473,869 @@ footer {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   9. SỬA LỖI NAVBAR CHỐNG DÍNH CHỮ TRÊN CỬA SỔ HẸP (< 1150px) & NÚT ĐỔI CHẾ ĐỘ
+   ========================================================================== */
+.site-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+}
+
+.site-brand {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.site-desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.site-desktop-nav a {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-mobile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Dưới 1024px chuyển sang menu hamburger sớm để tuyệt đối không dính chữ hay rớt dòng */
+@media (min-width: 1024px) {
+  .site-desktop-nav {
+    display: flex;
+  }
+
+  .site-mobile-btn {
+    display: none !important;
+  }
+
+  .site-mobile-menu {
+    display: none !important;
+  }
+}
+
+/* Cửa sổ máy tính hẹp (1024px – 1150px): thu gọn nhẹ padding & cỡ chữ để giữ khoảng thoáng */
+@media (min-width: 1024px) and (max-width: 1150px) {
+  .site-header-row {
+    gap: 0.5rem;
+  }
+
+  .site-desktop-nav {
+    gap: 0.18rem;
+  }
+
+  .site-desktop-nav a {
+    padding: 0.42rem 0.55rem !important;
+    font-size: 0.8125rem !important;
+  }
+
+  .theme-toggle-btn {
+    padding: 0.38rem 0.55rem !important;
+    font-size: 0.75rem !important;
+  }
+}
+
+/* Nút gạt nhỏ gọn Sakura ↔ Học thuật tối giản */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  color: var(--sakura-wine);
+  background-color: #FFF2F6;
+  border: 1.5px solid rgba(200, 155, 60, 0.72);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: #FDE8EE;
+  border-color: var(--sakura-gold);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--sakura-gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   10. CHẾ ĐỘ HỌC THUẬT TỐI GIẢN (html[data-theme="academic"])
+   Ẩn ảnh nền & cánh hoa, dùng nền #F8FAFC, thẻ trắng #FFFFFF viền #E2E8F0,
+   tiêu đề/nút chính #0F172A; giữ nguyên màu badge ngữ nghĩa (xanh lá/vàng/đỏ)
+   ========================================================================== */
+html[data-theme="academic"] {
+  --sakura-gold: #CBD5E1;
+  --sakura-gold-soft: #E2E8F0;
+  --sakura-pink: #E2E8F0;
+  --sakura-blush: #F8FAFC;
+  --sakura-cream: #FFFFFF;
+  --sakura-wine: #0F172A;
+  --sakura-wine-dark: #1E293B;
+  --sakura-ink: #0F172A;
+  --sakura-plum: #334155;
+  --color-navy-900: #0F172A;
+  --color-navy-800: #0F172A;
+  --color-navy-700: #1E293B;
+}
+
+html[data-theme="academic"] body {
+  background-color: #F8FAFC !important;
+  background-image: none !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="academic"] .sakura-petals-layer,
+html[data-theme="academic"] .magic-circle-bg,
+html[data-theme="academic"] .sakura-corner-star,
+html[data-theme="academic"] .sakura-card::before {
+  display: none !important;
+}
+
+html[data-theme="academic"] main h1,
+html[data-theme="academic"] main h2,
+html[data-theme="academic"] .font-sakura-title {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="academic"] header {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-theme="academic"] #mobile-menu,
+html[data-theme="academic"] #sakura-mobile-menu {
+  background-color: #FFFFFF !important;
+  border-top: 1px solid #E2E8F0 !important;
+}
+
+html[data-theme="academic"] footer {
+  background-color: #FFFFFF !important;
+  border-top: 1px solid #E2E8F0 !important;
+  backdrop-filter: none;
+}
+
+html[data-theme="academic"] .sakura-brand-emblem {
+  background: #0F172A !important;
+  border-color: #334155 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="academic"] .site-brand-sub {
+  color: #475569 !important;
+}
+
+html[data-theme="academic"] .nav-link {
+  color: #334155;
+}
+
+html[data-theme="academic"] .nav-link:hover {
+  color: #0F172A;
+  background-color: #F1F5F9;
+}
+
+html[data-theme="academic"] .nav-link-active,
+html[data-theme="academic"] .sakura-nav-active {
+  color: #0F172A !important;
+  background-color: #E2E8F0 !important;
+  border: 1px solid #CBD5E1 !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="academic"] .nav-game-pill {
+  color: #0F172A !important;
+  background-color: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+}
+
+html[data-theme="academic"] .nav-game-pill:hover {
+  background-color: #E2E8F0 !important;
+}
+
+html[data-theme="academic"] .theme-toggle-btn {
+  color: #0F172A;
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+html[data-theme="academic"] .theme-toggle-btn:hover {
+  background-color: #E2E8F0;
+  border-color: #94A3B8;
+}
+
+html[data-theme="academic"] .academic-grid-bg,
+html[data-theme="academic"] section#mo-phong-chi-phi,
+html[data-theme="academic"] section#chan-doan,
+html[data-theme="academic"] section#bang-so-sanh {
+  background-color: #F8FAFC !important;
+  background-image: none !important;
+  border-color: #E2E8F0 !important;
+}
+
+html[data-theme="academic"] .sakura-frame,
+html[data-theme="academic"] .academic-card,
+html[data-theme="academic"] .sakura-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="academic"] .academic-card:hover {
+  border-color: #94A3B8 !important;
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme="academic"] .sakura-subpanel {
+  background-color: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+html[data-theme="academic"] .sakura-table-wrap {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-theme="academic"] .academic-table thead tr {
+  border-bottom: 2px solid #CBD5E1 !important;
+}
+
+html[data-theme="academic"] .academic-table th {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="academic"] .academic-table tbody tr:hover td {
+  background-color: #F8FAFC;
+}
+
+html[data-theme="academic"] a.bg-navy-800,
+html[data-theme="academic"] button.bg-navy-800,
+html[data-theme="academic"] .sakura-cta-btn {
+  background: #0F172A !important;
+  border: 1px solid #0F172A !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16) !important;
+}
+
+html[data-theme="academic"] a.bg-navy-800:hover,
+html[data-theme="academic"] button.bg-navy-800:hover,
+html[data-theme="academic"] .sakura-cta-btn:hover {
+  background: #1E293B !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22) !important;
+}
+
+html[data-theme="academic"] .sakura-avatar-ring {
+  background: #CBD5E1 !important;
+  box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 4px #E2E8F0 !important;
+}
+
+html[data-theme="academic"] .sakura-avatar-ornament {
+  display: none !important;
+}
+
+html[data-theme="academic"] .quiz-option-label:hover .quiz-option-box {
+  border-color: #64748B;
+  background-color: #F8FAFC;
+}
+
+html[data-theme="academic"] .quiz-option-input:checked + .quiz-option-box {
+  border-color: #0F172A;
+  background-color: #F1F5F9;
+  box-shadow: 0 0 0 1px #0F172A;
+}
+
+html[data-theme="academic"] input[type="range"].custom-slider {
+  background: #E2E8F0;
+}
+
+html[data-theme="academic"] input[type="range"].custom-slider::-webkit-slider-thumb {
+  background: #0F172A;
+  border-color: #FFFFFF;
+}
+
+html[data-theme="academic"] input[type="range"].custom-slider::-moz-range-thumb {
+  background: #0F172A;
+  border-color: #FFFFFF;
+}
+
+html[data-theme="academic"] .sakura-progress-fill {
+  background: #0F172A !important;
+}
+
+html[data-theme="academic"] .sakura-card-back {
+  background: linear-gradient(155deg, #0F172A 0%, #1E293B 100%) !important;
+  border-color: #94A3B8 !important;
+}
+
+/* ==========================================================================
+   11. CHẾ ĐỘ IN BÁO CÁO / XUẤT PDF (@media print)
+   Ẩn navbar, cánh hoa, nút tải file; giữ nền trắng chữ đen rõ ràng
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 1.2cm;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  header,
+  footer,
+  .sakura-petals-layer,
+  .magic-circle-bg,
+  .theme-toggle-btn,
+  .no-print,
+  #mobile-menu,
+  #sakura-mobile-menu,
+  .copy-toast,
+  .copy-btn,
+  #ics-download-btn,
+  #evidence-lightbox {
+    display: none !important;
+  }
+
+  body,
+  .academic-grid-bg,
+  section,
+  .sakura-frame,
+  .academic-card,
+  .sakura-card,
+  .sakura-table-wrap {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  .sakura-frame,
+  .academic-card,
+  .sakura-card,
+  .sakura-table-wrap {
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+  }
+
+  .academic-table th {
+    background-color: #F1F5F9 !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .academic-table td {
+    color: #000000 !important;
+  }
+
+  a {
+    color: #0F172A !important;
+    text-decoration: underline;
+  }
+}
+
+/* Khung mã QR chơi thử (.qr-welcome-box & .qr-box) viền đôi phong cách Sakura */
+.qr-welcome-box {
+  position: relative;
+  border-radius: 1.15rem;
+  border: 2px solid var(--sakura-gold);
+  background-color: var(--sakura-cream);
+  box-shadow:
+    inset 0 0 0 4px var(--sakura-cream),
+    inset 0 0 0 5px rgba(200, 155, 60, 0.42),
+    0 10px 24px -14px rgba(142, 36, 67, 0.22);
+}
+
+.qr-welcome-box .qr-box-inner {
+  background-color: transparent;
+}
+
+.qr-box #qrcode-khao-sat img,
+.qr-box #qrcode-khao-sat canvas,
+#qrcode-index-khao-sat img,
+#qrcode-index-khao-sat canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+html[data-theme="academic"] .qr-welcome-box {
+  background-color: #F8FAFC !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="academic"] .btn-download-qr {
+  background-color: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   12. PHIẾU KẾT QUẢ LÁ BÀI TÀI CHÍNH — XUẤT PDF 1 TRANG A4 (khao-sat.html)
+   Ẩn hoàn toàn trên màn hình; chỉ hiển thị gọn đúng 1 trang A4 khi in / PDF
+   ========================================================================== */
+.print-result-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.sakura-body.has-print-result #screen-intro,
+  body.sakura-body.has-print-result #screen-quiz,
+  body.sakura-body.has-print-result #screen-reveal {
+    display: none !important;
+  }
+
+  body.sakura-body.has-print-result main {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  body.sakura-body.has-print-result .print-result-sheet {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 274mm !important;
+    overflow: hidden !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1.5px solid #0F172A !important;
+    border-radius: 10px !important;
+    padding: 13px 16px !important;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-sheet-header {
+    border-bottom: 2px solid #0F172A;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+  }
+
+  .print-sheet-eyebrow {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #475569 !important;
+    margin: 0 0 3px 0;
+  }
+
+  .print-sheet-title {
+    font-family: 'Be Vietnam Pro', sans-serif !important;
+    font-size: 16.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.22 !important;
+    color: #0F172A !important;
+    margin: 0 0 4px 0;
+  }
+
+  .print-sheet-student {
+    font-size: 11px;
+    color: #1E293B !important;
+    margin: 0;
+  }
+
+  .print-sheet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .print-sheet-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 7px 10px;
+    background: #F8FAFC !important;
+  }
+
+  .print-sheet-label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #475569 !important;
+    margin: 0 0 3px 0;
+  }
+
+  .print-sheet-value {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0F172A !important;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .print-sheet-accent {
+    color: #8E2443 !important;
+  }
+
+  /* Khối 2 biểu đồ thanh ngang mini trong bản PDF 1 trang A4 */
+  .print-charts-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-bottom: 9px;
+    background: #F8FAFC !important;
+  }
+
+  .print-charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .print-chart-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+
+  .print-chart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .print-chart-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #0F172A !important;
+  }
+
+  .print-chart-score-pill,
+  .print-chart-unit {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1;
+    white-space: nowrap;
+  }
+
+  .print-score-stage {
+    position: relative;
+    padding-top: 22px;
+    margin-bottom: 5px;
+  }
+
+  .print-score-marker {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .print-score-marker-label {
+    font-size: 9px;
+    font-weight: 800;
+    background: #0F172A !important;
+    color: #FFFFFF !important;
+    padding: 1px 5px;
+    border-radius: 4px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .print-score-marker-pin {
+    width: 2px;
+    height: 7px;
+    background: #0F172A !important;
+  }
+
+  .print-score-zones {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1px solid #CBD5E1;
+  }
+
+  .print-zone-safe {
+    display: block;
+    height: 100%;
+    background: #10B981 !important;
+  }
+
+  .print-zone-med {
+    display: block;
+    height: 100%;
+    background: #F59E0B !important;
+  }
+
+  .print-zone-high {
+    display: block;
+    height: 100%;
+    background: #9E2A4B !important;
+  }
+
+  .print-score-fill-track {
+    margin-top: 4px;
+    width: 100%;
+    height: 5px;
+    border-radius: 9999px;
+    background: #E2E8F0 !important;
+    overflow: hidden;
+  }
+
+  .print-score-fill-bar {
+    height: 100%;
+    border-radius: 9999px;
+  }
+
+  .print-chart-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    font-weight: 600;
+    color: #475569 !important;
+    margin-bottom: 6px;
+  }
+
+  .print-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 8.5px;
+    color: #334155 !important;
+  }
+
+  .print-chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .print-chart-legend i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+  }
+
+  .dot-safe { background: #10B981 !important; }
+  .dot-med  { background: #F59E0B !important; }
+  .dot-high { background: #9E2A4B !important; }
+
+  .print-fee-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .print-fee-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 9px;
+    color: #0F172A !important;
+    margin-bottom: 2px;
+  }
+
+  .print-fee-bar-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 9999px;
+    background: #E2E8F0 !important;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .print-fee-bar-fill {
+    height: 100%;
+  }
+
+  .print-bar-momo      { background: #A50064 !important; border-radius: 9999px; }
+  .print-bar-shopee    { background: #EE4D2D !important; border-radius: 9999px; }
+  .print-bar-zalo      { background: #0068FF !important; }
+  .print-bar-zalo-late { background: #93C5FD !important; }
+
+  .print-fee-sub {
+    font-size: 8px;
+    color: #475569 !important;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  .print-chart-footnote {
+    font-size: 8px;
+    color: #64748B !important;
+    margin: 6px 0 0 0;
+    padding-top: 4px;
+    border-top: 1px dashed #E2E8F0;
+  }
+
+  .print-sheet-card-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    background: #FFFFFF !important;
+  }
+
+  .print-sheet-card-title {
+    font-family: 'Be Vietnam Pro', sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    color: #0F172A !important;
+    margin: 0 0 4px 0;
+  }
+
+  .print-sheet-body {
+    font-size: 10.5px;
+    line-height: 1.42;
+    color: #1E293B !important;
+    margin: 0 0 5px 0;
+  }
+
+  .print-sheet-wallet {
+    font-size: 10px;
+    line-height: 1.38;
+    color: #0F172A !important;
+    padding-top: 5px;
+    border-top: 1px dashed #CBD5E1;
+    margin: 0;
+  }
+
+  .print-sheet-warning {
+    border: 1.5px solid #B91C1C;
+    background: #FEF2F2 !important;
+    color: #7F1D1D !important;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 10px;
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+
+  .print-sheet-tips-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 8px 12px;
+    margin-bottom: 9px;
+  }
+
+  .print-sheet-tips {
+    margin: 4px 0 0 0;
+    padding-left: 16px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #0F172A !important;
+  }
+
+  .print-sheet-tips li {
+    margin-bottom: 3.5px;
+  }
+
+  .print-sheet-tips li:last-child {
+    margin-bottom: 0;
+  }
+
+  .print-sheet-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1.5px solid #CBD5E1;
+    padding-top: 8px;
+  }
+
+  .print-sheet-meta {
+    flex: 1;
+    font-size: 9.8px;
+    line-height: 1.42;
+    color: #334155 !important;
+  }
+
+  .print-sheet-meta p {
+    margin: 0 0 2px 0;
+  }
+
+  .print-sheet-disclaimer {
+    font-size: 8.8px;
+    color: #64748B !important;
+    margin-top: 3px !important;
+  }
+
+  .print-sheet-qr-wrap {
+    flex-shrink: 0;
+    text-align: center;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 4px;
+    background: #FFFFFF !important;
+  }
+
+  .print-sheet-qr {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .print-sheet-qr img {
+    width: 76px !important;
+    height: 76px !important;
+  }
+
+  .print-sheet-qr-caption {
+    display: block;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #0F172A !important;
+    margin-top: 2px;
+  }
+}

@@ -3,10 +3,12 @@
  * SCRIPT.JS — Logic tương tác cho trang du-an.html ("La Bàn Ví Điện Tử")
  * Website: https://kthuxinhiu.name.vn/
  * Bao gồm:
- *   1. Cấu hình giả định (Placeholder Config) cho Mini Calculator
- *   2. Điều hướng Mobile Menu
+ *   1. Cấu hình biểu phí thực tế năm 2026 cho từng ví (WALLET_FEE_CONFIGS)
+ *   2. Điều hướng Mobile Menu & Chuyển đổi giao diện Sakura / Học thuật tối giản
  *   3. Hệ thống Chẩn đoán Sức khỏe Ví (Thang điểm 100 — 5 câu hỏi)
- *   4. Mini Calculator — Thanh trượt mô phỏng chi phí thực tế
+ *   4. Mini Calculator — So sánh chi phí thực tế 3 ví & Đề xuất phù hợp
+ *   5. Khảo sát nhanh trễ hạn — Đối chiếu theo bảng biểu phí Phần 2.4
+ *   6. Tiện ích Canh ngày lương & Tải lịch nhắc thanh toán (.ics chuẩn RFC 5545)
  * ============================================================================
  */
 
@@ -156,11 +158,66 @@ function formatVND(amount) {
    KHỞI TẠO KHI TÀI LIỆU SẴN SÀNG
    ============================================================================ */
 document.addEventListener('DOMContentLoaded', function () {
+  initThemeToggle();
   initMobileMenu();
   initWalletHealthQuiz();
   initCostCalculator();
   initLateFeeQuickSurvey();
+  initSalaryCalendarTool();
 });
+
+/* ============================================================================
+   2A. CÔNG TẮC CHUYỂN ĐỔI GIAO DIỆN SAKURA ↔ HỌC THUẬT TỐI GIẢN (data-theme)
+   ============================================================================ */
+function initThemeToggle() {
+  if (window.__labanThemeInit) return;
+  window.__labanThemeInit = true;
+
+  var STORAGE_KEY = 'laban_theme';
+  var root = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-toggle]'));
+
+  function syncThemeUI(isAcademic) {
+    if (isAcademic) {
+      root.setAttribute('data-theme', 'academic');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(isAcademic));
+      btn.setAttribute(
+        'title',
+        isAcademic
+          ? 'Đang ở chế độ Học thuật tối giản — Bấm để quay về Sakura'
+          : 'Đang ở chế độ Sakura — Bấm để chuyển sang Học thuật tối giản'
+      );
+      var iconEl = btn.querySelector('.theme-toggle-icon');
+      var textEl = btn.querySelector('.theme-toggle-text');
+      if (iconEl) iconEl.textContent = isAcademic ? '☀️' : '🌸';
+      if (textEl) textEl.textContent = isAcademic ? 'Tối giản' : 'Sakura';
+    });
+  }
+
+  var saved = '';
+  try {
+    saved = localStorage.getItem(STORAGE_KEY) || '';
+  } catch (err) {
+    saved = '';
+  }
+  syncThemeUI(saved === 'academic');
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nextAcademic = root.getAttribute('data-theme') !== 'academic';
+      try {
+        localStorage.setItem(STORAGE_KEY, nextAcademic ? 'academic' : 'sakura');
+      } catch (err) {
+        // Bỏ qua nếu trình duyệt chặn localStorage
+      }
+      syncThemeUI(nextAcademic);
+    });
+  });
+}
 
 /* ============================================================================
    2. MENU ĐIỀU HƯỚNG TRÊN ĐIỆN THOẠI (MOBILE MENU)
@@ -387,13 +444,14 @@ function calculateWalletCost(wallet, principal, termMonths, delayDays) {
       (wallet.conversionFeeRates && wallet.conversionFeeRates[termMonths]) || 0.09;
   }
 
-  const conversionFee = principal * conversionRate;
-  const maintenanceFee = (wallet.monthlyMaintenanceFee || 0) * termMonths;
+  const conversionFee = Math.round(principal * conversionRate);
+  const maintenanceFee = Math.round((wallet.monthlyMaintenanceFee || 0) * termMonths);
   const totalConversionAndMaint = conversionFee + maintenanceFee;
 
   // Ước tính khoản góp mỗi tháng (chưa tính phạt trễ hạn)
-  const monthlyPayment = (principal + totalConversionAndMaint) / termMonths;
-  const installmentBase = (principal + conversionFee) / termMonths;
+  const monthlyPayment = Math.round((principal + totalConversionAndMaint) / termMonths);
+  // Tách riêng dư nợ gốc bình quân mỗi kỳ (không tính phạt chậm trả chồng lên phí chuyển đổi trả góp)
+  const principalPerMonth = principal / termMonths;
 
   // Tính phí phạt trễ hạn theo đúng cơ chế công bố của từng ứng dụng
   let lateFee = 0;
@@ -413,41 +471,44 @@ function calculateWalletCost(wallet, principal, termMonths, delayDays) {
         tierRate = 0.105;
         tierLabel = '5–9 ngày (10,5%)';
       }
-      // Tính trên khoản trả góp kỳ đến hạn bị quá hạn
-      lateFee = installmentBase * tierRate;
-      lateFeeExplain = 'Bậc trễ ' + tierLabel + ' trên khoản kỳ đến hạn';
+      // Tính trên phần dư nợ gốc của kỳ đến hạn (không tính chồng lên phí chuyển đổi trả góp)
+      lateFee = Math.round(principalPerMonth * tierRate);
+      lateFeeExplain = 'Bậc trễ ' + tierLabel + ' tính trên dư nợ gốc kỳ đến hạn';
     } else if (wallet.lateFeeMode === 'fixed_per_period') {
-      lateFee = wallet.latePaymentBaseFee || 30000;
+      lateFee = Math.round(wallet.latePaymentBaseFee || 30000);
       lateFeeExplain = 'Phí cố định 30.000đ/kỳ (gồm VAT) + tạm đóng băng ví';
     } else if (wallet.lateFeeMode === 'zalopay_tiered_plus_daily') {
       let tierFixed = 30000;
-      if (installmentBase >= 2500000) {
+      if (principalPerMonth >= 2500000) {
         tierFixed = 129000;
-      } else if (installmentBase >= 1500000) {
+      } else if (principalPerMonth >= 1500000) {
         tierFixed = 99000;
-      } else if (installmentBase >= 500000) {
+      } else if (principalPerMonth >= 500000) {
         tierFixed = 60000;
       }
-      const dailyInterest =
-        installmentBase * (wallet.latePaymentDailyRate || 0.0017) * delayDays;
+      // Lãi quá hạn ~0,17%/ngày tính trên dư nợ gốc kỳ đến hạn chưa thanh toán
+      const dailyInterest = Math.round(
+        principalPerMonth * (wallet.latePaymentDailyRate || 0.0017) * delayDays
+      );
       lateFee = tierFixed + dailyInterest;
       lateFeeExplain =
         'Phí bậc ' +
         formatVND(tierFixed) +
-        ' + lãi quá hạn ~0,17%/ngày (' +
+        ' + lãi quá hạn ~0,17%/ngày trên gốc kỳ đến hạn (' +
         delayDays +
         ' ngày)';
     } else {
-      const dailyPenalty =
-        installmentBase * (wallet.latePaymentDailyRate || 0) * delayDays;
-      lateFee = (wallet.latePaymentBaseFee || 0) + dailyPenalty;
+      const dailyPenalty = Math.round(
+        principalPerMonth * (wallet.latePaymentDailyRate || 0) * delayDays
+      );
+      lateFee = Math.round(wallet.latePaymentBaseFee || 0) + dailyPenalty;
       lateFeeExplain = 'Quá hạn ' + delayDays + ' ngày (phí cố định + lãi ngày)';
     }
   }
 
   const totalExtraCost = totalConversionAndMaint + lateFee;
   const extraPercent = principal > 0 ? (totalExtraCost / principal) * 100 : 0;
-  const grandTotal = principal + totalExtraCost;
+  const grandTotal = Math.round(principal) + totalExtraCost;
 
   return {
     wallet: wallet,
@@ -647,6 +708,9 @@ function initCostCalculator() {
         ') • Duy trì: ' +
         maintText +
         '</p>' +
+        (w.id === 'momo'
+          ? '<p class="mt-1 text-[10.5px] italic text-amber-900/70 leading-snug">Giả định có phát sinh giao dịch Ví Trả Sau mỗi tháng trong suốt kỳ hạn (0 VNĐ nếu tháng đó không giao dịch).</p>'
+          : '') +
         '</div>' +
         // 3. Phí phạt trễ hạn ước tính
         '<div class="p-3 rounded-xl ' +
@@ -933,6 +997,8 @@ function initLateFeeQuickSurvey() {
   const customTypeEl = document.getElementById('late-custom-type');
   const customValueEl = document.getElementById('late-custom-value');
   const customClearBtn = document.getElementById('late-custom-clear');
+  const momoTxWrapEl = document.getElementById('late-momo-tx-wrap');
+  const momoTxCheckboxEl = document.getElementById('late-momo-new-tx');
 
   // Phần tử hiển thị kết quả
   const outPenaltyEl = document.getElementById('late-out-penalty');
@@ -1024,40 +1090,50 @@ function initLateFeeQuickSurvey() {
     return prefix + formatVND(minVal) + ' – ' + formatVND(maxVal);
   }
 
-  function getMaintenanceInfo(walletId) {
+  function getMaintenanceInfo(walletId, hasMomoNewTx) {
     if (walletId === 'momo') {
+      if (hasMomoNewTx) {
+        return {
+          fee: 33000,
+          onTimeFee: 33000,
+          note: '33.000 VNĐ/tháng (từ 01/05/2026) do bạn đang chọn có phát sinh giao dịch Ví Trả Sau mới trong kỳ sao kê này (bỏ tick ở bên trái sẽ là 0 VNĐ).',
+        };
+      }
       return {
-        fee: 33000,
-        note: '33.000 VNĐ/tháng (từ 01/05/2026) nếu phát sinh giao dịch Ví Trả Sau trong kỳ mới; 0 VNĐ nếu không phát sinh giao dịch mới.',
+        fee: 0,
+        onTimeFee: 0,
+        note: '0 VNĐ do không phát sinh giao dịch Ví Trả Sau mới trong kỳ sao kê này (tick tùy chọn bên trái nếu có giao dịch mới để cộng 33.000 VNĐ/tháng).',
       };
     }
     if (walletId === 'shopeepay') {
       return {
         fee: 0,
+        onTimeFee: 0,
         note: '0 VNĐ — SPayLater miễn phí duy trì/quản lý hàng tháng theo biểu phí công bố.',
       };
     }
     return {
       fee: 20000,
-      note: '20.000 VNĐ/kỳ sao kê (CIMB) do vẫn còn dư nợ chuyển sang kỳ sao kê mới.',
+      onTimeFee: 0,
+      note: '20.000 VNĐ/kỳ sao kê (CIMB) do vẫn còn dư nợ chuyển sang kỳ sao kê mới (0 VNĐ nếu trả hết đúng hạn và không giao dịch kỳ mới).',
     };
   }
 
-  // Tính phí/lãi phạt chậm trả theo đúng từng ví và mốc ngày (không bịa số)
+  // Tính phí/lãi phạt chậm trả theo đúng từng ví và mốc ngày (làm tròn từng khoản trước khi cộng tổng)
   function computePenaltyForBucket(walletId, amount, bucket, customOverride) {
     // Nếu người dùng nhập mức tự chỉnh trong ô nâng cao
     if (customOverride && customOverride.active) {
-      const val =
+      const val = Math.round(
         customOverride.type === 'percent'
           ? (amount * customOverride.value) / 100
-          : customOverride.value;
+          : customOverride.value
+      );
       const unitLabel =
         customOverride.type === 'percent'
           ? customOverride.value + '% × ' + formatVND(amount)
           : formatVND(customOverride.value);
 
       if (walletId === 'shopeepay') {
-        // Đối với SPayLater: cộng thêm vào phí phạt cố định 30.000đ/kỳ nếu người dùng nhập lãi/phí bổ sung
         const base = bucket === '30+' ? 60000 : 30000;
         return {
           min: base + val,
@@ -1082,7 +1158,7 @@ function initLateFeeQuickSurvey() {
     // 1. MoMo (Ví Trả Sau) — nguồn: momo.vn/hoi-dap, tpb.vn
     if (walletId === 'momo') {
       if (bucket === '1-3') {
-        const fee = amount * 0.0525;
+        const fee = Math.round(amount * 0.0525);
         return {
           min: fee,
           max: fee,
@@ -1091,7 +1167,7 @@ function initLateFeeQuickSurvey() {
         };
       }
       if (bucket === '5' || bucket === '7') {
-        const fee = amount * 0.105;
+        const fee = Math.round(amount * 0.105);
         return {
           min: fee,
           max: fee,
@@ -1101,14 +1177,14 @@ function initLateFeeQuickSurvey() {
       }
       if (bucket === '10-30') {
         return {
-          min: amount * 0.1575,
-          max: amount * 0.21,
+          min: Math.round(amount * 0.1575),
+          max: Math.round(amount * 0.21),
           fromMinOnly: false,
           note: 'Biên độ theo bậc 10–14 ngày (15,75%) đến từ ngày 15 trở lên (21%) trên tổng dư nợ chậm trả (nguồn: momo.vn/hoi-dap).',
         };
       }
       // 30+
-      const fee30 = amount * 0.21;
+      const fee30 = Math.round(amount * 0.21);
       return {
         min: fee30,
         max: fee30,
@@ -1140,8 +1216,8 @@ function initLateFeeQuickSurvey() {
     const dailyRate = 0.0017; // ~0,17%/ngày trên dư nợ gốc chưa thanh toán
     if (bucket === '1-3') {
       return {
-        min: tierFee + amount * dailyRate * 1,
-        max: tierFee + amount * dailyRate * 3,
+        min: tierFee + Math.round(amount * dailyRate * 1),
+        max: tierFee + Math.round(amount * dailyRate * 3),
         fromMinOnly: false,
         note:
           'Phí bậc ' +
@@ -1150,7 +1226,7 @@ function initLateFeeQuickSurvey() {
       };
     }
     if (bucket === '5') {
-      const fee = tierFee + amount * dailyRate * 5;
+      const fee = tierFee + Math.round(amount * dailyRate * 5);
       return {
         min: fee,
         max: fee,
@@ -1162,7 +1238,7 @@ function initLateFeeQuickSurvey() {
       };
     }
     if (bucket === '7') {
-      const fee = tierFee + amount * dailyRate * 7;
+      const fee = tierFee + Math.round(amount * dailyRate * 7);
       return {
         min: fee,
         max: fee,
@@ -1175,8 +1251,8 @@ function initLateFeeQuickSurvey() {
     }
     if (bucket === '10-30') {
       return {
-        min: tierFee + amount * dailyRate * 10,
-        max: tierFee + amount * dailyRate * 30,
+        min: tierFee + Math.round(amount * dailyRate * 10),
+        max: tierFee + Math.round(amount * dailyRate * 30),
         fromMinOnly: false,
         note:
           'Phí bậc ' +
@@ -1185,7 +1261,7 @@ function initLateFeeQuickSurvey() {
       };
     }
     // 30+
-    const fee31 = tierFee + amount * dailyRate * 31;
+    const fee31 = tierFee + Math.round(amount * dailyRate * 31);
     return {
       min: fee31,
       max: fee31,
@@ -1204,7 +1280,7 @@ function initLateFeeQuickSurvey() {
       return { min: p.min + maintFee, max: p.max + maintFee };
     }
     if (walletId === 'momo') {
-      const fee = amount * 0.21 + maintFee;
+      const fee = Math.round(amount * 0.21) + maintFee;
       return { min: fee, max: fee };
     }
     if (walletId === 'shopeepay') {
@@ -1212,8 +1288,8 @@ function initLateFeeQuickSurvey() {
     }
     const tierFee = getZaloPayTierFee(amount);
     return {
-      min: tierFee + amount * 0.0017 * 15 + maintFee,
-      max: tierFee + amount * 0.0017 * 30 + maintFee,
+      min: tierFee + Math.round(amount * 0.0017 * 15) + maintFee,
+      max: tierFee + Math.round(amount * 0.0017 * 30) + maintFee,
     };
   }
 
@@ -1221,6 +1297,12 @@ function initLateFeeQuickSurvey() {
     const rawAmount = Number(amountSlider.value);
     const amount = Math.min(10000000, Math.max(500000, rawAmount || 3000000));
     updateAmountSliderFill();
+
+    // Chỉ hiện checkbox giao dịch Ví Trả Sau mới khi đang chọn MoMo
+    if (momoTxWrapEl) {
+      momoTxWrapEl.classList.toggle('hidden', selectedWallet !== 'momo');
+    }
+    const hasMomoNewTx = Boolean(momoTxCheckboxEl && momoTxCheckboxEl.checked);
 
     const customRaw = customValueEl ? customValueEl.value.trim() : '';
     const customNum = Number(customRaw);
@@ -1231,7 +1313,7 @@ function initLateFeeQuickSurvey() {
     };
 
     const penalty = computePenaltyForBucket(selectedWallet, amount, selectedBucket, customOverride);
-    const maint = getMaintenanceInfo(selectedWallet);
+    const maint = getMaintenanceInfo(selectedWallet, hasMomoNewTx);
 
     const totalMin = penalty.min + maint.fee;
     const totalMax = penalty.max + maint.fee;
@@ -1301,15 +1383,20 @@ function initLateFeeQuickSurvey() {
       }
     }
 
-    // 5. Biểu đồ thanh ngang 3 mốc: Đúng hạn (0 ngày) vs Trễ 5 ngày vs Trễ 15–30 ngày
+    // 5. Biểu đồ thanh ngang 3 mốc nhất quán điều kiện phí duy trì: Đúng hạn (0 ngày) vs Trễ 5 ngày vs Trễ 15–30 ngày
+    const totalDay0 = maint.onTimeFee;
     const day5Penalty = computePenaltyForBucket(selectedWallet, amount, '5', customOverride);
     const totalDay5 = day5Penalty.max + maint.fee;
     const day15to30 = computeChartMilestone15to30(selectedWallet, amount, customOverride, maint.fee);
-    const maxChartVal = Math.max(totalDay5, day15to30.max, 1);
+    const maxChartVal = Math.max(totalDay0, totalDay5, day15to30.max, 1);
 
     if (barLabel0 && barFill0) {
-      barLabel0.textContent = '0 VNĐ (0%)';
-      barFill0.style.width = '2%';
+      barLabel0.textContent =
+        totalDay0 > 0
+          ? '+' + formatVND(totalDay0) + ' (+' + ((totalDay0 / amount) * 100).toFixed(1) + '%)'
+          : '0 VNĐ (0%)';
+      barFill0.style.width =
+        totalDay0 > 0 ? Math.max(4, Math.round((totalDay0 / maxChartVal) * 100)) + '%' : '2%';
     }
     if (barLabel5 && barFill5) {
       barLabel5.textContent =
@@ -1341,6 +1428,7 @@ function initLateFeeQuickSurvey() {
     if (amountSlider) amountSlider.value = '3000000';
     if (amountInput) amountInput.value = '3000000';
     if (customValueEl) customValueEl.value = '';
+    if (momoTxCheckboxEl) momoTxCheckboxEl.checked = false;
     setButtonGroupState(walletBtns, 'data-late-wallet', selectedWallet);
     setButtonGroupState(daysBtns, 'data-late-bucket', selectedBucket);
     updateLateSurvey();
@@ -1387,7 +1475,8 @@ function initLateFeeQuickSurvey() {
     });
   }
 
-  // Gắn sự kiện cho tùy chọn nâng cao
+  // Gắn sự kiện cho checkbox điều kiện phí duy trì MoMo & tùy chọn nâng cao
+  if (momoTxCheckboxEl) momoTxCheckboxEl.addEventListener('change', updateLateSurvey);
   if (customTypeEl) customTypeEl.addEventListener('change', updateLateSurvey);
   if (customValueEl) customValueEl.addEventListener('input', updateLateSurvey);
   if (customClearBtn) {
@@ -1401,4 +1490,337 @@ function initLateFeeQuickSurvey() {
   window.addEventListener('pageshow', function () {
     applyDefaultLateSurveyState();
   });
+}
+
+/* ============================================================================
+   6. CÔNG CỤ CANH NGÀY LƯƠNG & TẢI LỊCH NHẮC THANH TOÁN (.ics — RFC 5545)
+   Hoạt động hoàn toàn phía trình duyệt (Vanilla JS), không cần máy chủ.
+   ============================================================================ */
+function initSalaryCalendarTool() {
+  var container = document.getElementById('canh-ngay-luong');
+  if (!container) return;
+
+  var walletSelect = document.getElementById('ics-wallet');
+  var salarySelect = document.getElementById('ics-salary-day');
+  var dueSelect = document.getElementById('ics-due-day');
+  var remindBtns = Array.prototype.slice.call(container.querySelectorAll('.ics-remind-btn'));
+  var downloadBtn = document.getElementById('ics-download-btn');
+  var feedbackEl = document.getElementById('ics-download-feedback');
+
+  var summaryBadgeEl = document.getElementById('ics-summary-badge');
+  var zonePrimaryEl = document.getElementById('ics-zone-primary');
+  var zoneWrapEl = document.getElementById('ics-zone-wrap');
+  var markerSalaryEl = document.getElementById('ics-marker-salary');
+  var labelSalaryEl = document.getElementById('ics-label-salary');
+  var markerDueEl = document.getElementById('ics-marker-due');
+  var labelDueEl = document.getElementById('ics-label-due');
+
+  var alertBoxEl = document.getElementById('ics-alert-box');
+  var alertTitleEl = document.getElementById('ics-alert-title');
+  var alertDescEl = document.getElementById('ics-alert-desc');
+
+  if (!walletSelect || !salarySelect || !dueSelect || !downloadBtn) return;
+
+  var WALLET_LABELS = {
+    momo: 'MoMo (Ví Trả Sau)',
+    shopeepay: 'ShopeePay (SPayLater)',
+    zalopay: 'ZaloPay (Tài khoản Trả Sau)',
+  };
+
+  // Khởi tạo danh sách ngày 1–28 cho 2 dropdown (tương thích cả tháng 2)
+  function populateDaySelect(selectEl, defaultDay) {
+    selectEl.innerHTML = '';
+    for (var d = 1; d <= 28; d += 1) {
+      var opt = document.createElement('option');
+      opt.value = String(d);
+      opt.textContent = 'Ngày ' + d;
+      if (d === defaultDay) opt.selected = true;
+      selectEl.appendChild(opt);
+    }
+  }
+
+  populateDaySelect(salarySelect, 5);
+  populateDaySelect(dueSelect, 10);
+
+  var remindBefore = 3; // Mặc định nhắc trước 3 ngày
+
+  function updateRemindButtons() {
+    remindBtns.forEach(function (btn) {
+      var val = Number(btn.getAttribute('data-ics-remind'));
+      var isActive = val === remindBefore;
+      btn.setAttribute('aria-pressed', String(isActive));
+      if (isActive) {
+        btn.className =
+          'ics-remind-btn px-3 py-2 rounded-xl border-2 border-navy-700 bg-navy-50 text-xs sm:text-sm font-bold text-navy-900 transition-colors cursor-pointer';
+      } else {
+        btn.className =
+          'ics-remind-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-navy-600 transition-colors cursor-pointer';
+      }
+    });
+  }
+
+  // Tính ngày nhắc hằng tháng (luôn nằm trong 1..28 để lặp chuẩn hàng tháng kể cả tháng 2)
+  function getReminderDay(dueDay, beforeDays) {
+    var diff = dueDay - beforeDays;
+    return diff >= 1 ? diff : 28 + diff;
+  }
+
+  function dayToPercent(day) {
+    var clamped = Math.min(28, Math.max(1, day));
+    return ((clamped - 1) / 27) * 100;
+  }
+
+  function renderSalaryTimeline() {
+    var salaryDay = Number(salarySelect.value) || 5;
+    var dueDay = Number(dueSelect.value) || 10;
+    var remindDay = getReminderDay(dueDay, remindBefore);
+
+    // Cập nhật nhãn ngày nhắc
+    if (summaryBadgeEl) {
+      summaryBadgeEl.textContent =
+        'Tự động nhắc ngày ' + remindDay + ' hằng tháng (trước hạn ' + remindBefore + ' ngày)';
+    }
+
+    // Cập nhật vị trí mốc ngày lương & ngày đến hạn
+    var salaryPct = dayToPercent(salaryDay);
+    var duePct = dayToPercent(dueDay);
+    if (markerSalaryEl) markerSalaryEl.style.left = salaryPct.toFixed(2) + '%';
+    if (labelSalaryEl) labelSalaryEl.textContent = 'Lương: N' + salaryDay;
+    if (markerDueEl) markerDueEl.style.left = duePct.toFixed(2) + '%';
+    if (labelDueEl) labelDueEl.textContent = 'Hạn: N' + dueDay;
+
+    // Cập nhật vùng nhạy cảm trễ lương (+5 ngày sau ngày lương)
+    var zoneStartDay = salaryDay;
+    var zoneSpanDays = 5;
+    if (zonePrimaryEl && zoneWrapEl) {
+      if (zoneStartDay + zoneSpanDays <= 28) {
+        var leftPct = dayToPercent(zoneStartDay);
+        var rightPct = dayToPercent(zoneStartDay + zoneSpanDays);
+        zonePrimaryEl.style.left = leftPct.toFixed(2) + '%';
+        zonePrimaryEl.style.width = Math.max(4, rightPct - leftPct).toFixed(2) + '%';
+        zoneWrapEl.classList.add('hidden');
+      } else {
+        var leftPrimary = dayToPercent(zoneStartDay);
+        zonePrimaryEl.style.left = leftPrimary.toFixed(2) + '%';
+        zonePrimaryEl.style.width = Math.max(2, 100 - leftPrimary).toFixed(2) + '%';
+
+        var overflowDays = zoneStartDay + zoneSpanDays - 28;
+        var wrapWidth = dayToPercent(overflowDays);
+        zoneWrapEl.style.left = '0%';
+        zoneWrapEl.style.width = Math.max(3, wrapWidth).toFixed(2) + '%';
+        zoneWrapEl.classList.remove('hidden');
+      }
+    }
+
+    // Đánh giá khoảng cách ngày lương và ngày đến hạn
+    var rawDiff = dueDay - salaryDay;
+    if (alertBoxEl && alertTitleEl && alertDescEl) {
+      if (rawDiff < 0) {
+        var daysBefore = Math.abs(rawDiff);
+        alertBoxEl.className =
+          'p-4 rounded-xl border text-xs sm:text-sm bg-red-50 border-red-300 text-red-950';
+        alertTitleEl.textContent =
+          'Cảnh báo Đỏ: Ngày đến hạn rơi trước ngày lương ' + daysBefore + ' ngày';
+        alertDescEl.textContent =
+          'Ngày đến hạn (ngày ' +
+          dueDay +
+          ') đến trước ngày nhận lương (ngày ' +
+          salaryDay +
+          ') trong tháng. Bạn cần trích sẵn tiền thanh toán từ kỳ lương tháng trước, tránh chờ kỳ lương mới dẫn tới trễ hạn.';
+      } else if (rawDiff === 0) {
+        alertBoxEl.className =
+          'p-4 rounded-xl border text-xs sm:text-sm bg-red-50 border-red-300 text-red-950';
+        alertTitleEl.textContent =
+          'Cảnh báo Đỏ: Ngày đến hạn trùng đúng ngày nhận lương (ngày ' + salaryDay + ')';
+        alertDescEl.textContent =
+          'Không có vùng đệm dòng tiền: chỉ cần lương về chậm 1–5 ngày hoặc trùng cuối tuần/ngày lễ là dễ phát sinh phí chậm trả và tạm khóa hạn mức.';
+      } else if (rawDiff <= 5) {
+        alertBoxEl.className =
+          'p-4 rounded-xl border text-xs sm:text-sm bg-amber-50 border-amber-300 text-amber-950';
+        alertTitleEl.textContent =
+          'Cảnh báo Vàng Cam: Khoảng đệm nhạy cảm (' + rawDiff + ' ngày sau ngày lương)';
+        alertDescEl.textContent =
+          'Ngày đến hạn (ngày ' +
+          dueDay +
+          ') chỉ cách sau ngày nhận lương (ngày ' +
+          salaryDay +
+          ') đúng ' +
+          rawDiff +
+          ' ngày. Nếu lương về trễ 3–5 ngày, bạn rất dễ dính phí phạt chậm trả — nên giữ sẵn quỹ dự phòng nhỏ và bật nhắc lịch sớm.';
+      } else {
+        alertBoxEl.className =
+          'p-4 rounded-xl border text-xs sm:text-sm bg-emerald-50 border-emerald-300 text-emerald-950';
+        alertTitleEl.textContent =
+          'Vùng đệm an toàn: Cách sau ngày nhận lương ' + rawDiff + ' ngày';
+        alertDescEl.textContent =
+          'Ngày đến hạn (ngày ' +
+          dueDay +
+          ') cách ngày nhận lương (ngày ' +
+          salaryDay +
+          ') ' +
+          rawDiff +
+          ' ngày (vượt ngưỡng nhạy cảm 5 ngày). Hãy đặt lịch nhắc vào ngày ' +
+          remindDay +
+          ' hằng tháng để không quên thanh toán.';
+      }
+    }
+  }
+
+  // Hỗ trợ sinh tệp .ics chuẩn RFC 5545 (CRLF \r\n, UTF-8 không BOM)
+  function pad2(num) {
+    return num < 10 ? '0' + num : String(num);
+  }
+
+  function formatIcsDate(dateObj) {
+    return (
+      dateObj.getFullYear() +
+      pad2(dateObj.getMonth() + 1) +
+      pad2(dateObj.getDate())
+    );
+  }
+
+  function formatIcsUtcStamp(dateObj) {
+    return (
+      dateObj.getUTCFullYear() +
+      pad2(dateObj.getUTCMonth() + 1) +
+      pad2(dateObj.getUTCDate()) +
+      'T' +
+      pad2(dateObj.getUTCHours()) +
+      pad2(dateObj.getUTCMinutes()) +
+      pad2(dateObj.getUTCSeconds()) +
+      'Z'
+    );
+  }
+
+  function escapeIcsText(str) {
+    return String(str)
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r?\n/g, '\\n');
+  }
+
+  function buildIcsContent() {
+    var walletKey = walletSelect.value || 'momo';
+    var walletLabel = WALLET_LABELS[walletKey] || 'Ví trả sau';
+    var salaryDay = Number(salarySelect.value) || 5;
+    var dueDay = Number(dueSelect.value) || 10;
+    var remindDay = getReminderDay(dueDay, remindBefore);
+
+    var now = new Date();
+    var startYear = now.getFullYear();
+    var startMonth = now.getMonth();
+    if (now.getDate() > remindDay) {
+      startMonth += 1;
+      if (startMonth > 11) {
+        startMonth = 0;
+        startYear += 1;
+      }
+    }
+    var startDate = new Date(startYear, startMonth, remindDay);
+    var endDate = new Date(startYear, startMonth, remindDay + 1);
+
+    var uid =
+      'laban-' +
+      walletKey +
+      '-due' +
+      dueDay +
+      '-rem' +
+      remindBefore +
+      '-' +
+      now.getTime() +
+      '@kthuxinhiu.name.vn';
+
+    var summary =
+      'Nhắc thanh toán ' + walletLabel + ' (Hạn ngày ' + dueDay + ')';
+    var description =
+      'Nhắc lịch từ La Bàn Ví Điện Tử (https://www.kthuxinhiu.name.vn/du-an.html)\n' +
+      '- Ví cần thanh toán: ' +
+      walletLabel +
+      '\n' +
+      '- Ngày nhận lương dự kiến: Ngày ' +
+      salaryDay +
+      ' hằng tháng\n' +
+      '- Ngày đến hạn thanh toán: Ngày ' +
+      dueDay +
+      ' hằng tháng\n' +
+      '- Lịch nhắc trước hạn: ' +
+      remindBefore +
+      ' ngày (nhắc vào ngày ' +
+      remindDay +
+      ' hằng tháng)\n' +
+      'Lưu ý: Kiểm tra đúng số tiền sao kê trên ứng dụng và thanh toán trước hạn để tránh phí phạt chậm trả và rủi ro CIC.';
+
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//La Ban Vi Dien Tu//kthuxinhiu.name.vn//VI',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:' + uid,
+      'DTSTAMP:' + formatIcsUtcStamp(now),
+      'DTSTART;VALUE=DATE:' + formatIcsDate(startDate),
+      'DTEND;VALUE=DATE:' + formatIcsDate(endDate),
+      'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + remindDay,
+      'SUMMARY:' + escapeIcsText(summary),
+      'DESCRIPTION:' + escapeIcsText(description),
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + escapeIcsText(summary),
+      'TRIGGER;RELATED=START:PT9H',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ];
+
+    return {
+      filename: 'nhac-thanh-toan-' + walletKey + '-ngay-' + dueDay + '.ics',
+      content: lines.join('\r\n') + '\r\n',
+      remindDay: remindDay,
+      walletLabel: walletLabel,
+    };
+  }
+
+  walletSelect.addEventListener('change', renderSalaryTimeline);
+  salarySelect.addEventListener('change', renderSalaryTimeline);
+  dueSelect.addEventListener('change', renderSalaryTimeline);
+
+  remindBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = Number(btn.getAttribute('data-ics-remind'));
+      if (val === 1 || val === 3 || val === 5) {
+        remindBefore = val;
+        updateRemindButtons();
+        renderSalaryTimeline();
+      }
+    });
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    var ics = buildIcsContent();
+    var blob = new Blob([ics.content], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = ics.filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+
+    if (feedbackEl) {
+      feedbackEl.innerHTML =
+        '<strong class="text-emerald-700">Đã tạo tệp ' +
+        ics.filename +
+        '</strong> (nhắc ngày ' +
+        ics.remindDay +
+        ' hằng tháng). Hãy mở tệp <code>.ics</code> hoặc nhập vào Google Calendar để tự động nhắc hàng tháng.';
+    }
+  });
+
+  updateRemindButtons();
+  renderSalaryTimeline();
 }

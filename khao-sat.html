@@ -46,6 +46,18 @@
 
   <!-- CSS dùng chung toàn website (hình nền bg-sakura.png, Navbar, cánh hoa rơi) -->
   <link rel="stylesheet" href="style.css" />
+  <!-- Thư viện tạo mã QR nhẹ qua CDN (qrcodejs) — có link chữ dự phòng khi offline -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Áp dụng nhanh chế độ giao diện đã lưu để tránh nhấp nháy màu -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('laban_theme') === 'academic') {
+          document.documentElement.setAttribute('data-theme', 'academic');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- =======================================================================
        CSS RIÊNG CHO HIỆU ỨNG LẬT LÁ BÀI 3D & VÒNG TRÒN MA PHÁP CỦA khao-sat.html
@@ -372,11 +384,11 @@
        ======================================================================= -->
   <header class="sticky top-0 z-50 bg-[#FFFDF9]/95 backdrop-blur border-b border-[#C89B3C]/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+      <div class="site-header-row">
         <!-- Logo & Tên miền -->
-        <a href="index.html" class="flex items-center gap-2.5 group">
+        <a href="index.html" class="site-brand flex items-center gap-2.5 group">
           <span
-            class="sakura-brand-emblem w-9 h-9 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105"
+            class="sakura-brand-emblem w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
             aria-hidden="true"
           >
             <!-- Huy hiệu la bàn cánh sao nét vàng ánh kim / tím than -->
@@ -392,65 +404,79 @@
             <span class="block text-sm sm:text-base font-bold text-[#2D1B3D] tracking-tight">
               kthuxinhiu.name.vn
             </span>
-            <span class="block text-[11px] text-[#8E2443] font-semibold">
+            <span class="site-brand-sub block text-[11px] text-[#8E2443] font-semibold">
               La Bàn Ví Điện Tử
             </span>
           </div>
         </a>
 
         <!-- Menu Desktop -->
-        <nav class="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
+        <nav class="site-desktop-nav" aria-label="Điều hướng chính">
           <a
             href="index.html"
-            class="px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
           >
             Trang chủ &amp; Nộp bài
           </a>
           <a
             href="du-an.html"
-            class="px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
           >
             Trình bày Dự án
           </a>
           <a
             href="khao-sat.html"
             aria-current="page"
-            class="sakura-nav-active px-3.5 py-2 rounded-lg text-sm transition"
+            class="sakura-nav-active whitespace-nowrap px-3 py-2 rounded-lg text-sm transition"
           >
             ✦ Khảo sát Game
           </a>
           <a
             href="nhat-ky-ai.html"
-            class="px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
           >
             Nhật ký AI
           </a>
           <a
             href="kiem-chung.html"
-            class="px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-[#4A2535]/80 hover:text-[#9E2A4B] hover:bg-[#FDE8EE]/60 transition"
           >
             Bảng Kiểm chứng
           </a>
         </nav>
 
-        <!-- Nút mở Menu Mobile -->
-        <button
-          id="sakura-mobile-btn"
-          type="button"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#4A2535] hover:bg-[#FDE8EE] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
-          aria-expanded="false"
-          aria-controls="sakura-mobile-menu"
-          aria-label="Mở menu điều hướng"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        <!-- Công tắc giao diện + Nút mở Menu Mobile -->
+        <div class="site-nav-actions">
+          <button
+            type="button"
+            data-theme-toggle
+            class="theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Chuyển đổi chế độ giao diện Sakura và Học thuật tối giản"
+            title="Chuyển đổi giao diện Sakura / Học thuật tối giản"
+          >
+            <span class="theme-toggle-icon" aria-hidden="true">🌸</span>
+            <span class="theme-toggle-text">Sakura</span>
+          </button>
+
+          <button
+            id="sakura-mobile-btn"
+            type="button"
+            class="site-mobile-btn p-2 rounded-lg text-[#4A2535] hover:bg-[#FDE8EE] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
+            aria-expanded="false"
+            aria-controls="sakura-mobile-menu"
+            aria-label="Mở menu điều hướng"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Menu Mobile -->
-    <div id="sakura-mobile-menu" class="hidden md:hidden border-t border-[#C89B3C]/20 bg-[#FFFDF9]">
+    <div id="sakura-mobile-menu" class="site-mobile-menu hidden border-t border-[#C89B3C]/20 bg-[#FFFDF9]">
       <nav class="px-4 py-3 space-y-1" aria-label="Điều hướng di động">
         <a href="index.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#4A2535] hover:bg-[#FDE8EE]/60">
           Trang chủ &amp; Nộp bài
@@ -514,6 +540,12 @@
           Trả lời nhanh 5–7 câu hỏi phân nhánh thông minh (1 phút) để biết hồ sơ rủi ro phí ẩn và ứng dụng ví phù hợp nhất với bạn.
         </p>
 
+        <!-- Giải thích lý do chọn thiết kế game hóa "Thủ Lĩnh Thẻ Bài" -->
+        <p class="mt-3 text-xs sm:text-sm text-[#4A2535]/80 leading-relaxed max-w-xl mx-auto bg-[#FFF7F9] border border-[#C89B3C]/40 rounded-xl px-4 py-3">
+          <strong class="text-[#8E2443]">Vì sao chọn định dạng lá bài “Thủ Lĩnh Thẻ Bài”?</strong>
+          Biểu phí, lãi phạt chậm trả và quy định CIC thường tạo cảm giác khô khan, dễ khiến người mới đi làm (22–25 tuổi) bỏ qua. Nhóm chọn cách game hóa nhẹ nhàng kết hợp rẽ nhánh theo hành vi thực tế để giảm rào cản tâm lý, giúp bạn tự khám phá mức rủi ro phí ẩn chỉ trong 1 phút trước khi đối chiếu bảng biểu phí học thuật.
+        </p>
+
         <!-- 2 nhánh tóm tắt tinh tế -->
         <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto text-left">
           <div class="p-4 rounded-xl bg-[#FFFDF9] border border-[#C89B3C]/35">
@@ -540,8 +572,57 @@
         </div>
 
         <p class="mt-5 text-xs text-[#4A2535]/65">
-          Không thu thập thông tin cá nhân • Kết quả tính toán trực tiếp trên trình duyệt
+          Ẩn danh 100% (không thu thập tên/SĐT/email) • Chỉ ghi nhận điểm tổng hợp khi bật kết nối Google Sheets
         </p>
+
+        <!-- KHUNG MÃ QR CÔNG KHAI (PHONG CÁCH SAKURA VIỀN ĐÔI) -->
+        <div class="qr-welcome-box qr-box no-print mt-8 max-w-xl mx-auto">
+          <div class="qr-box-inner p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+            <div class="shrink-0 p-2.5 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <div id="qrcode-khao-sat" class="mx-auto w-[180px] h-[180px] flex items-center justify-center bg-white">
+                <span class="text-[11px] text-slate-400">Đang tạo mã QR...</span>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FDE8EE] text-[#9E2A4B] border border-[#C89B3C]/35 text-[11px] font-bold uppercase tracking-wider">
+                Mời cả lớp quét thử
+              </span>
+              <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#4A2535] leading-snug">
+                ✦ QUÉT MÃ CHƠI NGAY TRÊN ĐIỆN THOẠI ✦
+              </h2>
+              <p class="mt-1 text-xs text-[#4A2535]/75 leading-relaxed">
+                Mã QR 180×180px độ sửa lỗi cao (mức H), quét trực tiếp bằng camera điện thoại khi chiếu lên slide thuyết trình.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <button
+                  type="button"
+                  onclick="taiAnhQR()"
+                  class="btn-download-qr inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#8E2443] text-white text-xs font-bold border border-[#C89B3C] hover:opacity-90 transition cursor-pointer"
+                >
+                  <span>✦ Tải ảnh mã QR (.png)</span>
+                </button>
+                <button
+                  type="button"
+                  data-copy-quiz-link
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-[#4A2535] text-xs font-bold border border-[#C89B3C]/70 hover:bg-[#FDE8EE] transition cursor-pointer"
+                >
+                  <span>📋 Copy link khảo sát</span>
+                </button>
+              </div>
+              <p class="mt-2.5 text-[11px] text-[#4A2535]/75 break-all">
+                Link trực tiếp:
+                <a
+                  href="https://www.kthuxinhiu.name.vn/khao-sat.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold text-[#9E2A4B] underline hover:opacity-80"
+                >
+                  https://www.kthuxinhiu.name.vn/khao-sat.html
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ===================================================================
@@ -728,6 +809,18 @@
           <span class="sakura-corner-star bl" aria-hidden="true">✦</span>
           <span class="sakura-corner-star br" aria-hidden="true">✦</span>
 
+          <!-- Thanh thông tin dự án & sinh viên + thời điểm hoàn thành -->
+          <div class="mb-5 pb-3.5 border-b border-[#C89B3C]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#4A2535]/80">
+            <div>
+              <span class="font-extrabold text-[#8E2443]">La Bàn Ví Điện Tử</span>
+              <span class="mx-1.5 opacity-50">•</span>
+              <span>Phạm Khánh Thư — MSSV: <strong>65133464</strong> — Lớp: <strong>65_CNTC</strong></span>
+            </div>
+            <div class="shrink-0">
+              Hoàn thành: <strong id="detail-completed-at">—</strong>
+            </div>
+          </div>
+
           <!-- Tóm tắt điểm & thanh mức độ -->
           <div class="pb-6 border-b border-[#C89B3C]/25">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -822,21 +915,306 @@
             <ul id="detail-tips-list" class="space-y-2.5 text-sm text-[#4A2535]"></ul>
           </div>
 
-          <!-- 2 NÚT HÀNH ĐỘNG SAU KHI LẬT LÁ BÀI (CẢ 2 NHÁNH) -->
-          <div class="mt-8 pt-6 border-t border-[#C89B3C]/25 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-            <a
-              href="du-an.html#mo-phong-chi-phi"
-              class="sakura-cta-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-center"
-            >
-              <span>✦ Mô phỏng chi phí 3 ví chi tiết &rarr;</span>
-            </a>
+          <!-- NÚT HÀNH ĐỘNG SAU KHI LẬT LÁ BÀI (CẢ 2 NHÁNH) -->
+          <div class="no-print mt-8 pt-6 border-t border-[#C89B3C]/25">
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
+              <button
+                id="btn-export-pdf"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-white bg-[#0F172A] border-2 border-[#C89B3C] hover:bg-[#1E293B] transition cursor-pointer shadow-sm"
+              >
+                <span>🖨️ Lưu kết quả thành PDF</span>
+              </button>
+              <a
+                href="du-an.html#mo-phong-chi-phi"
+                class="sakura-cta-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-center"
+              >
+                <span>✦ Mô phỏng chi phí 3 ví chi tiết &rarr;</span>
+              </a>
+              <button
+                id="btn-restart-game"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-[#9E2A4B] bg-[#FFFDF9] border-2 border-[#C89B3C] hover:bg-[#FDE8EE] transition cursor-pointer"
+              >
+                <span>Làm lại khảo sát</span>
+              </button>
+            </div>
+            <p class="mt-2.5 text-center text-xs text-[#4A2535]/75">
+              Trong hộp thoại in, chọn <strong>Save as PDF / Lưu dưới dạng PDF</strong> để tải về máy (gói gọn 1 trang A4).
+            </p>
+          </div>
+
+          <!-- BẢN MÃ QR NHỎ GÓC MÀN HÌNH KẾT QUẢ -->
+          <div class="no-print mt-6 pt-5 border-t border-[#C89B3C]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="shrink-0 p-1.5 rounded-lg bg-white border border-slate-200">
+                <div id="qr-result-mini" class="w-[84px] h-[84px] flex items-center justify-center bg-white"></div>
+              </div>
+              <div class="text-xs text-[#4A2535]/80 leading-relaxed">
+                <p class="font-bold text-[#4A2535]">Chia sẻ nhanh Trắc Nghiệm Lá Bài Ví Điện Tử</p>
+                <p class="mt-0.5 break-all">
+                  <a
+                    href="https://www.kthuxinhiu.name.vn/khao-sat.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-[#9E2A4B] underline"
+                  >
+                    https://www.kthuxinhiu.name.vn/khao-sat.html
+                  </a>
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="taiAnhQR()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#C89B3C] bg-[#FFFDF9] text-xs font-bold text-[#9E2A4B] hover:bg-[#FDE8EE] transition cursor-pointer"
+              >
+                <span>⬇ Tải ảnh mã QR (.png)</span>
+              </button>
+              <button
+                type="button"
+                data-copy-quiz-link
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-[#4A2535] hover:bg-slate-50 transition cursor-pointer"
+              >
+                <span>📋 Copy link khảo sát</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PHIẾU KẾT QUẢ LÁ BÀI TÀI CHÍNH (CHỈ HIỆN KHI IN / XUẤT PDF 1 TRANG A4)
+           =================================================================== -->
+      <section id="print-result-sheet" class="print-result-sheet" aria-hidden="true">
+        <div class="print-sheet-header">
+          <div>
+            <p class="print-sheet-eyebrow">PHIẾU KẾT QUẢ LÁ BÀI TÀI CHÍNH • KTHUXINHIU.NAME.VN</p>
+            <h1 class="print-sheet-title">La Bàn Ví Điện Tử — Kết Quả Chẩn Đoán Sức Khỏe Ví</h1>
+            <p class="print-sheet-student">
+              Sinh viên thực hiện: <strong>Phạm Khánh Thư</strong> — MSSV: <strong>65133464</strong> — Lớp: <strong>65_CNTC</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="print-sheet-grid">
+          <div class="print-sheet-box">
+            <span class="print-sheet-label">Nhánh đánh giá đã chọn</span>
+            <p id="pdf-branch-text" class="print-sheet-value">—</p>
+          </div>
+          <div class="print-sheet-box">
+            <span class="print-sheet-label">Điểm số &amp; Mức độ rủi ro</span>
+            <p id="pdf-score-risk" class="print-sheet-value print-sheet-accent">—</p>
+          </div>
+        </div>
+
+        <!-- KHỐI BIỂU ĐỒ TRỰC QUAN (2 BIỂU ĐỒ THANH NGANG MINI THUẦN HTML/CSS) -->
+        <div class="print-charts-box">
+          <p class="print-sheet-label">Biểu đồ So Sánh Chi Phí &amp; Mức Độ Rủi Ro</p>
+          <div class="print-charts-grid">
+            <!-- Biểu đồ 1: Vị trí điểm số của người chơi -->
+            <div class="print-chart-panel">
+              <div class="print-chart-head">
+                <span id="pdf-chart1-title" class="print-chart-title">1. Vị trí điểm số của bạn (Thang 0–100đ)</span>
+                <span id="pdf-chart1-badge" class="print-chart-score-pill">0 / 100đ</span>
+              </div>
+
+              <!-- Thanh vùng màu An toàn / Trung bình / Rủi ro cao + vạch đánh dấu điểm -->
+              <div class="print-score-stage">
+                <div id="pdf-score-marker" class="print-score-marker" style="left: 4%;">
+                  <span id="pdf-score-marker-label" class="print-score-marker-label">0đ</span>
+                  <span class="print-score-marker-pin"></span>
+                </div>
+                <div id="pdf-chart1-zones" class="print-score-zones">
+                  <span class="print-zone-safe" style="width: 35%;"></span>
+                  <span class="print-zone-med" style="width: 34%;"></span>
+                  <span class="print-zone-high" style="width: 31%;"></span>
+                </div>
+                <div class="print-score-fill-track">
+                  <div id="pdf-score-fill" class="print-score-fill-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div id="pdf-chart1-ticks" class="print-chart-ticks">
+                <span>0đ</span>
+                <span>35đ</span>
+                <span>69đ</span>
+                <span>100đ</span>
+              </div>
+
+              <div id="pdf-chart1-legend" class="print-chart-legend">
+                <span><i class="dot-safe"></i>An toàn</span>
+                <span><i class="dot-med"></i>Trung bình</span>
+                <span><i class="dot-high"></i>Rủi ro cao</span>
+              </div>
+            </div>
+
+            <!-- Biểu đồ 2: So sánh phí duy trì & phạt cố định 3 ví (VNĐ/kỳ) -->
+            <div class="print-chart-panel">
+              <div class="print-chart-head">
+                <span class="print-chart-title">2. So sánh phí duy trì &amp; phạt cố định 3 ví</span>
+                <span class="print-chart-unit">VNĐ/kỳ</span>
+              </div>
+
+              <div class="print-fee-bars">
+                <!-- MoMo -->
+                <div class="print-fee-row">
+                  <div class="print-fee-row-top">
+                    <strong>MoMo (Ví Trả Sau)</strong>
+                    <span>Duy trì: <strong>33.000đ</strong> (có ĐK)</span>
+                  </div>
+                  <div class="print-fee-bar-track">
+                    <div class="print-fee-bar-fill print-bar-momo" style="width: 55%;"></div>
+                  </div>
+                  <div class="print-fee-sub">0đ nếu không GD • Phạt chậm trả theo bậc 5,25%–21%</div>
+                </div>
+
+                <!-- ShopeePay -->
+                <div class="print-fee-row">
+                  <div class="print-fee-row-top">
+                    <strong>ShopeePay (SPayLater)</strong>
+                    <span>Duy trì: <strong>0đ</strong> / Phạt: <strong>30.000đ</strong></span>
+                  </div>
+                  <div class="print-fee-bar-track">
+                    <div class="print-fee-bar-fill print-bar-shopee" style="width: 50%;"></div>
+                  </div>
+                  <div class="print-fee-sub">Phạt cố định 30.000đ/kỳ + đóng băng TK từ ngày trễ thứ 1</div>
+                </div>
+
+                <!-- ZaloPay -->
+                <div class="print-fee-row">
+                  <div class="print-fee-row-top">
+                    <strong>ZaloPay (TK Trả Sau)</strong>
+                    <span>QL: <strong>20.000đ</strong> / Phạt: <strong>30k–60k+</strong></span>
+                  </div>
+                  <div class="print-fee-bar-track print-fee-bar-dual">
+                    <div class="print-fee-bar-fill print-bar-zalo" style="width: 33.3%;"></div>
+                    <div class="print-fee-bar-fill print-bar-zalo-late" style="width: 66.7%;"></div>
+                  </div>
+                  <div class="print-fee-sub">Phạt bậc 30k/60k/99k/129k theo dư nợ + ~0,17%/ngày</div>
+                </div>
+              </div>
+
+              <p class="print-chart-footnote">
+                Đơn vị: VNĐ/kỳ (thước so sánh chuẩn 60.000đ) • Số liệu công bố kiểm tra ngày 18/12/2026.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-sheet-card-box">
+          <p class="print-sheet-label">Lá bài kết quả</p>
+          <h2 id="pdf-card-name" class="print-sheet-card-title">—</h2>
+          <p id="pdf-summary-text" class="print-sheet-body">—</p>
+          <p id="pdf-wallet-line" class="print-sheet-wallet">—</p>
+        </div>
+
+        <div id="pdf-high-risk-note" class="print-sheet-warning hidden">
+          <strong>Cảnh báo quá hạn trên 5 ngày (High Risk):</strong> Trễ hạn có thể gây cộng dồn phí/lãi quá hạn theo ngày, tạm khóa hạn mức, áp lực nhắc nợ và nguy cơ chuyển Nhóm 2 (Nợ cần chú ý) trên CIC nếu kéo dài từ 10 ngày trở lên (Thông tư 31/2024/TT-NHNN).
+        </div>
+
+        <div class="print-sheet-tips-box">
+          <p class="print-sheet-label">3 Lời khuyên hành động quan trọng nhất</p>
+          <ol id="pdf-tips-list" class="print-sheet-tips"></ol>
+        </div>
+
+        <div class="print-sheet-footer">
+          <div class="print-sheet-meta">
+            <p><strong>Thời điểm hoàn thành:</strong> <span id="pdf-completed-at">—</span></p>
+            <p><strong>Đường dẫn chơi thử:</strong> https://www.kthuxinhiu.name.vn/khao-sat.html</p>
+            <p class="print-sheet-disclaimer">
+              * Kết quả mang tính giáo dục tài chính cá nhân và tham khảo học thuật, không thay thế hợp đồng chính thức của ngân hàng hoặc tổ chức tài chính đối tác.
+            </p>
+          </div>
+          <div class="print-sheet-qr-wrap">
+            <div id="pdf-sheet-qr" class="print-sheet-qr"></div>
+            <span class="print-sheet-qr-caption">Quét chơi thử</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           BẢNG ĐIỀU KHIỂN THỐNG KÊ TRỰC TIẾP TỪ GOOGLE SHEETS (ẨN DANH 100%)
+           =================================================================== -->
+      <section id="live-stats-section" class="no-print mt-10 sakura-card p-6 sm:p-8">
+        <span class="sakura-corner-star tl" aria-hidden="true">✦</span>
+        <span class="sakura-corner-star tr" aria-hidden="true">✦</span>
+        <span class="sakura-corner-star bl" aria-hidden="true">✦</span>
+        <span class="sakura-corner-star br" aria-hidden="true">✦</span>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#C89B3C]/25">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#9E2A4B]">
+              Cập nhật trực tiếp từ Google Sheets • Dữ liệu ẩn danh
+            </span>
+            <h2 class="mt-0.5 font-sakura-title text-xl sm:text-2xl font-bold text-[#4A2535]">
+              Biểu Đồ Thống Kê Người Đã Tham Gia Khảo Sát
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button
-              id="btn-restart-game"
+              id="btn-refresh-live-stats"
               type="button"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-[#9E2A4B] bg-[#FFFDF9] border-2 border-[#C89B3C] hover:bg-[#FDE8EE] transition cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#C89B3C]/65 text-xs font-bold text-[#4A2535] hover:bg-[#FDE8EE] transition cursor-pointer"
             >
-              <span>Làm lại khảo sát</span>
+              <span>🔄 Làm mới số liệu</span>
             </button>
+            <a
+              id="btn-open-google-sheet"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-[#1E293B] transition"
+            >
+              <span>📊 Mở Google Sheet gốc ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Trạng thái chưa cấu hình / đang tải -->
+        <div id="live-stats-status" class="mt-4 p-4 rounded-xl bg-[#FFFDF9] border border-dashed border-[#C89B3C]/60 text-xs sm:text-sm text-[#4A2535]/85 leading-relaxed">
+          Đang kiểm tra kết nối Google Sheets...
+        </div>
+
+        <!-- Nội dung biểu đồ thực tế (chỉ hiển thị khi đã dán URL Web App Google Sheets) -->
+        <div id="live-stats-dashboard" class="hidden mt-5 space-y-5">
+          <!-- 3 chỉ số tổng quan -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <span class="block text-[11px] font-semibold text-slate-500">Tổng lượt hoàn thành</span>
+              <strong id="stat-total-count" class="mt-1 block text-2xl font-extrabold text-[#9E2A4B]">0</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <span class="block text-[11px] font-semibold text-slate-500">Tỷ lệ Nhánh A / Nhánh B</span>
+              <strong id="stat-branch-ratio" class="mt-1 block text-base sm:text-lg font-extrabold text-[#4A2535]">0 / 0</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <span class="block text-[11px] font-semibold text-slate-500">Điểm rủi ro TB (Nhánh B)</span>
+              <strong id="stat-avg-b-score" class="mt-1 block text-xl font-extrabold text-[#0F172A]">—</strong>
+            </div>
+          </div>
+
+          <!-- 2 Biểu đồ thanh ngang trực quan -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Biểu đồ A: Phân bố mức độ rủi ro / kết quả -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                1. Phân bố mức độ rủi ro &amp; nhóm kết quả
+              </p>
+              <div id="live-chart-risk" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <!-- Biểu đồ B: Ứng dụng ví được đề xuất nhiều nhất -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                2. Ứng dụng ví phù hợp nhất (MoMo / ShopeePay / ZaloPay)
+              </p>
+              <div id="live-chart-wallets" class="space-y-3 text-xs"></div>
+              <p id="live-stats-updated-at" class="mt-4 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
+                Chưa có lượt gửi nào.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -865,5 +1243,95 @@
 
   <!-- Logic trắc nghiệm phân nhánh 2 nhánh & hiệu ứng lật lá bài 3D -->
   <script src="khao-sat.js"></script>
+
+  <!-- Công tắc chuyển chế độ Sakura ↔ Học thuật tối giản (không đụng tới khao-sat.js) -->
+  <script>
+    (function () {
+      if (window.__labanThemeInit) return;
+      window.__labanThemeInit = true;
+      var STORAGE_KEY = 'laban_theme';
+      var root = document.documentElement;
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-toggle]'));
+
+      function syncThemeUI(isAcademic) {
+        if (isAcademic) {
+          root.setAttribute('data-theme', 'academic');
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        buttons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(isAcademic));
+          btn.setAttribute(
+            'title',
+            isAcademic
+              ? 'Đang ở chế độ Học thuật tối giản — Bấm để quay về Sakura'
+              : 'Đang ở chế độ Sakura — Bấm để chuyển sang Học thuật tối giản'
+          );
+          var iconEl = btn.querySelector('.theme-toggle-icon');
+          var textEl = btn.querySelector('.theme-toggle-text');
+          if (iconEl) iconEl.textContent = isAcademic ? '☀️' : '🌸';
+          if (textEl) textEl.textContent = isAcademic ? 'Tối giản' : 'Sakura';
+        });
+      }
+
+      var saved = '';
+      try {
+        saved = localStorage.getItem(STORAGE_KEY) || '';
+      } catch (e) {}
+      syncThemeUI(saved === 'academic');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextAcademic = root.getAttribute('data-theme') !== 'academic';
+          try {
+            localStorage.setItem(STORAGE_KEY, nextAcademic ? 'academic' : 'sakura');
+          } catch (e) {}
+          syncThemeUI(nextAcademic);
+        });
+      });
+
+      // Nút "Copy link khảo sát" công khai để gửi nhanh qua Zalo/Messenger
+      var PUBLIC_QUIZ_URL = 'https://www.kthuxinhiu.name.vn/khao-sat.html';
+      var copyButtons = Array.prototype.slice.call(document.querySelectorAll('[data-copy-quiz-link]'));
+
+      function copyQuizLink(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            resolve();
+          } catch (err) {
+            reject(err);
+          } finally {
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var originalHtml = btn.innerHTML;
+          copyQuizLink(PUBLIC_QUIZ_URL)
+            .then(function () {
+              btn.innerHTML = '<span>✓ Đã copy link!</span>';
+              setTimeout(function () {
+                btn.innerHTML = originalHtml;
+              }, 2200);
+            })
+            .catch(function () {
+              window.prompt('Sao chép đường dẫn công khai:', PUBLIC_QUIZ_URL);
+            });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

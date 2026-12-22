@@ -326,7 +326,7 @@ button.bg-navy-800:hover {
   background-color: #FFF9FB;
 }
 
-.quiz-option-input:checked + .quiz-option-box {
+.quiz-option-input:checked+.quiz-option-box {
   border-color: var(--sakura-wine);
   background-color: #FFF2F6;
   box-shadow: 0 0 0 1.5px var(--sakura-gold);
@@ -428,12 +428,15 @@ input[type="range"].custom-slider::-moz-range-thumb {
     transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
+
   12% {
     opacity: 0.65;
   }
+
   85% {
     opacity: 0.55;
   }
+
   100% {
     transform: translate3d(60px, 108vh, 0) rotate(320deg);
     opacity: 0;
@@ -452,13 +455,61 @@ input[type="range"].custom-slider::-moz-range-thumb {
   animation: sakuraFall linear infinite;
 }
 
-.sakura-petal:nth-child(1) { left: 8%;  animation-duration: 14s; animation-delay: 0s;   width: 12px; height: 15px; }
-.sakura-petal:nth-child(2) { left: 22%; animation-duration: 17s; animation-delay: 3s;   width: 14px; height: 18px; }
-.sakura-petal:nth-child(3) { left: 38%; animation-duration: 15s; animation-delay: 6s;   width: 10px; height: 14px; }
-.sakura-petal:nth-child(4) { left: 54%; animation-duration: 19s; animation-delay: 1.5s; width: 13px; height: 17px; }
-.sakura-petal:nth-child(5) { left: 70%; animation-duration: 16s; animation-delay: 4.5s; width: 11px; height: 15px; }
-.sakura-petal:nth-child(6) { left: 84%; animation-duration: 18s; animation-delay: 2.2s; width: 14px; height: 18px; }
-.sakura-petal:nth-child(7) { left: 93%; animation-duration: 15s; animation-delay: 7.5s; width: 11px; height: 14px; }
+.sakura-petal:nth-child(1) {
+  left: 8%;
+  animation-duration: 14s;
+  animation-delay: 0s;
+  width: 12px;
+  height: 15px;
+}
+
+.sakura-petal:nth-child(2) {
+  left: 22%;
+  animation-duration: 17s;
+  animation-delay: 3s;
+  width: 14px;
+  height: 18px;
+}
+
+.sakura-petal:nth-child(3) {
+  left: 38%;
+  animation-duration: 15s;
+  animation-delay: 6s;
+  width: 10px;
+  height: 14px;
+}
+
+.sakura-petal:nth-child(4) {
+  left: 54%;
+  animation-duration: 19s;
+  animation-delay: 1.5s;
+  width: 13px;
+  height: 17px;
+}
+
+.sakura-petal:nth-child(5) {
+  left: 70%;
+  animation-duration: 16s;
+  animation-delay: 4.5s;
+  width: 11px;
+  height: 15px;
+}
+
+.sakura-petal:nth-child(6) {
+  left: 84%;
+  animation-duration: 18s;
+  animation-delay: 2.2s;
+  width: 14px;
+  height: 18px;
+}
+
+.sakura-petal:nth-child(7) {
+  left: 93%;
+  animation-duration: 15s;
+  animation-delay: 7.5s;
+  width: 11px;
+  height: 14px;
+}
 
 /* Đảm bảo nội dung chính luôn nổi trên lớp cánh hoa */
 main,
@@ -765,7 +816,7 @@ html[data-theme="academic"] .quiz-option-label:hover .quiz-option-box {
   background-color: #F8FAFC;
 }
 
-html[data-theme="academic"] .quiz-option-input:checked + .quiz-option-box {
+html[data-theme="academic"] .quiz-option-input:checked+.quiz-option-box {
   border-color: #0F172A;
   background-color: #F1F5F9;
   box-shadow: 0 0 0 1px #0F172A;
@@ -1164,9 +1215,17 @@ html[data-theme="academic"] .btn-download-qr {
     border-radius: 9999px;
   }
 
-  .dot-safe { background: #10B981 !important; }
-  .dot-med  { background: #F59E0B !important; }
-  .dot-high { background: #9E2A4B !important; }
+  .dot-safe {
+    background: #10B981 !important;
+  }
+
+  .dot-med {
+    background: #F59E0B !important;
+  }
+
+  .dot-high {
+    background: #9E2A4B !important;
+  }
 
   .print-fee-bars {
     display: flex;
@@ -1197,10 +1256,23 @@ html[data-theme="academic"] .btn-download-qr {
     height: 100%;
   }
 
-  .print-bar-momo      { background: #A50064 !important; border-radius: 9999px; }
-  .print-bar-shopee    { background: #EE4D2D !important; border-radius: 9999px; }
-  .print-bar-zalo      { background: #0068FF !important; }
-  .print-bar-zalo-late { background: #93C5FD !important; }
+  .print-bar-momo {
+    background: #A50064 !important;
+    border-radius: 9999px;
+  }
+
+  .print-bar-shopee {
+    background: #EE4D2D !important;
+    border-radius: 9999px;
+  }
+
+  .print-bar-zalo {
+    background: #0068FF !important;
+  }
+
+  .print-bar-zalo-late {
+    background: #93C5FD !important;
+  }
 
   .print-fee-sub {
     font-size: 8px;

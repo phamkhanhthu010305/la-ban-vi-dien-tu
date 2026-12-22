@@ -1410,14 +1410,14 @@ function initLateFeeQuickSurvey() {
         Math.round(day15to30.min) === Math.round(day15to30.max)
           ? '+' + formatVND(day15to30.max) + ' (+' + pct15Max + '%)'
           : '+' +
-            formatVND(day15to30.min) +
-            ' – ' +
-            formatVND(day15to30.max) +
-            ' (+' +
-            pct15Min +
-            '%–' +
-            pct15Max +
-            '%)';
+          formatVND(day15to30.min) +
+          ' – ' +
+          formatVND(day15to30.max) +
+          ' (+' +
+          pct15Min +
+          '%–' +
+          pct15Max +
+          '%)';
       barFill15.style.width = Math.max(8, Math.round((day15to30.max / maxChartVal) * 100)) + '%';
     }
   }

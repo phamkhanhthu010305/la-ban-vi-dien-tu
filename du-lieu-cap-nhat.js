@@ -155,8 +155,8 @@ const DANH_SACH_MINH_CHUNG = [
             '</p>' +
             (entry.nguonDoiChieu
               ? '<p class="mt-1 text-[11px] text-slate-500"><strong>Nguồn đối chiếu:</strong> ' +
-                escapeHtml(entry.nguonDoiChieu) +
-                '</p>'
+              escapeHtml(entry.nguonDoiChieu) +
+              '</p>'
               : '') +
             '</div>' +
             '</div>'

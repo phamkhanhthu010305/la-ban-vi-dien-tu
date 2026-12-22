@@ -1229,7 +1229,7 @@ function initSakuraCardGame() {
      vào 2 hằng số ngay bên dưới.
      ========================================================================== */
   const GOOGLE_SHEETS_WEBAPP_URL =
-    'https://script.google.com/a/macros/ntu.edu.vn/s/AKfycbwHn-2JUvi8dx6WKHXGqL--h240ohRVUWNRlML5qhqPc1PA3suSSK_zjyKWon_UN8Klyw/exec'; // URL Web App Apps Script chính thức
+    'https://script.google.com/a/macros/ntu.edu.vn/s/AKfycbzs_vvGDedLAE10t2Dbqo_h0e-icmSXHjQQFd8a36i1hp63KyMh-ux30ltS2ML2RMQFTg/exec'; // URL Web App Apps Script chính thức
   const GOOGLE_SHEETS_VIEW_URL =
     'https://docs.google.com/spreadsheets/d/1PzfGRaFHJEYMSNyHMEEMlElMIj79QRZeJ1goZcwIW98/edit?usp=sharing'; // Link xem công khai Google Sheet gốc
 

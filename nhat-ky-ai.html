@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nhật ký làm việc với AI — kthuxinhiu.name.vn</title>
-  <meta
-    name="description"
-    content="Bảng nhật ký làm việc với AI gồm 8 giai đoạn và vòng chốt cuối v1.0 (18/12/2026) của dự án La Bàn Ví Điện Tử tại kthuxinhiu.name.vn"
-  />
+  <meta name="description"
+    content="Bảng nhật ký làm việc với AI gồm 8 giai đoạn và vòng chốt cuối v1.0 (18/12/2026) của dự án La Bàn Ví Điện Tử tại kthuxinhiu.name.vn" />
 
   <!-- Google Fonts: Playfair Display (Tiêu đề) & Be Vietnam Pro (Nội dung & Bảng) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
   <!-- Tailwind CSS qua CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -52,10 +50,11 @@
         if (localStorage.getItem('laban_theme') === 'academic') {
           document.documentElement.setAttribute('data-theme', 'academic');
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 </head>
+
 <body class="min-h-screen flex flex-col text-[#2D1B3D] bg-[#FFFDF9]">
   <!-- Hiệu ứng cánh hoa anh đào rơi nhẹ bằng CSS thuần -->
   <div class="sakura-petals-layer" aria-hidden="true">
@@ -78,14 +77,16 @@
         <a href="index.html" class="site-brand flex items-center gap-2.5 group">
           <span
             class="sakura-brand-emblem w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
-            aria-hidden="true"
-          >
+            aria-hidden="true">
             <!-- Huy hiệu la bàn cánh sao nét vàng ánh kim / tím than -->
             <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
-              <path d="M5 13C2.5 13 1.5 15 2.5 16.5C3.5 18 6.5 18 8.5 16.5" stroke="#E8C670" stroke-width="1.3" stroke-linecap="round" />
-              <path d="M27 13C29.5 13 30.5 15 29.5 16.5C28.5 18 25.5 18 23.5 16.5" stroke="#E8C670" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M5 13C2.5 13 1.5 15 2.5 16.5C3.5 18 6.5 18 8.5 16.5" stroke="#E8C670" stroke-width="1.3"
+                stroke-linecap="round" />
+              <path d="M27 13C29.5 13 30.5 15 29.5 16.5C28.5 18 25.5 18 23.5 16.5" stroke="#E8C670" stroke-width="1.3"
+                stroke-linecap="round" />
               <circle cx="16" cy="16" r="8.5" stroke="#E8C670" stroke-width="1.4" />
-              <polygon points="16,9 18,14 23,16 18,18 16,23 14,18 9,16 14,14" fill="#E8C670" stroke="#2D1B3D" stroke-width="0.6" />
+              <polygon points="16,9 18,14 23,16 18,18 16,23 14,18 9,16 14,14" fill="#E8C670" stroke="#2D1B3D"
+                stroke-width="0.6" />
               <circle cx="16" cy="16" r="2" fill="#8E2443" stroke="#FFFDF9" stroke-width="0.7" />
             </svg>
           </span>
@@ -101,61 +102,40 @@
 
         <!-- Menu Desktop -->
         <nav class="site-desktop-nav" aria-label="Điều hướng chính">
-          <a
-            href="index.html"
-            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
-          >
+          <a href="index.html"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Trang chủ &amp; Nộp bài
           </a>
-          <a
-            href="du-an.html"
-            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
-          >
+          <a href="du-an.html"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Trình bày Dự án
           </a>
-          <a
-            href="khao-sat.html"
-            class="nav-link nav-game-pill whitespace-nowrap px-3 py-2 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35"
-          >
+          <a href="khao-sat.html"
+            class="nav-link nav-game-pill whitespace-nowrap px-3 py-2 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35">
             ✦ Khảo sát Game
           </a>
-          <a
-            href="nhat-ky-ai.html"
-            aria-current="page"
-            class="nav-link nav-link-active whitespace-nowrap px-3 py-2 rounded-lg text-sm"
-          >
+          <a href="nhat-ky-ai.html" aria-current="page"
+            class="nav-link nav-link-active whitespace-nowrap px-3 py-2 rounded-lg text-sm">
             Nhật ký AI
           </a>
-          <a
-            href="kiem-chung.html"
-            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100"
-          >
+          <a href="kiem-chung.html"
+            class="nav-link whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100">
             Bảng Kiểm chứng
           </a>
         </nav>
 
         <!-- Công tắc giao diện + Nút Menu Mobile -->
         <div class="site-nav-actions">
-          <button
-            type="button"
-            data-theme-toggle
-            class="theme-toggle-btn"
-            aria-pressed="false"
+          <button type="button" data-theme-toggle class="theme-toggle-btn" aria-pressed="false"
             aria-label="Chuyển đổi chế độ giao diện Sakura và Học thuật tối giản"
-            title="Chuyển đổi giao diện Sakura / Học thuật tối giản"
-          >
+            title="Chuyển đổi giao diện Sakura / Học thuật tối giản">
             <span class="theme-toggle-icon" aria-hidden="true">🌸</span>
             <span class="theme-toggle-text">Sakura</span>
           </button>
 
-          <button
-            id="mobile-menu-btn"
-            type="button"
+          <button id="mobile-menu-btn" type="button"
             class="site-mobile-btn p-2 rounded-lg text-slate-600 hover:text-navy-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-600"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            aria-label="Mở menu điều hướng"
-          >
+            aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu điều hướng">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -167,35 +147,23 @@
     <!-- Menu Mobile -->
     <div id="mobile-menu" class="site-mobile-menu hidden border-t border-slate-200 bg-white">
       <nav class="px-4 py-3 space-y-1" aria-label="Điều hướng di động">
-        <a
-          href="index.html"
-          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
+        <a href="index.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
           Trang chủ &amp; Nộp bài
         </a>
-        <a
-          href="du-an.html"
-          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
+        <a href="du-an.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
           Trình bày Dự án
         </a>
-        <a
-          href="khao-sat.html"
-          class="block px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35"
-        >
+        <a href="khao-sat.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#9E2A4B] bg-[#FDE8EE]/55 hover:bg-[#FDE8EE] border border-[#C89B3C]/35">
           ✦ Khảo sát Game
         </a>
-        <a
-          href="nhat-ky-ai.html"
-          aria-current="page"
-          class="block px-3.5 py-2.5 rounded-lg text-sm nav-link-active"
-        >
+        <a href="nhat-ky-ai.html" aria-current="page" class="block px-3.5 py-2.5 rounded-lg text-sm nav-link-active">
           Nhật ký AI
         </a>
-        <a
-          href="kiem-chung.html"
-          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
+        <a href="kiem-chung.html"
+          class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">
           Bảng Kiểm chứng
         </a>
       </nav>
@@ -211,15 +179,18 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold uppercase tracking-wider">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold uppercase tracking-wider">
               Sản phẩm 03 • Minh bạch quy trình cộng tác AI
             </div>
             <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
               Nhật Ký Làm Việc Với AI
             </h1>
             <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Ghi chép có hệ thống quá trình nhóm sử dụng AI làm trợ lý phản biện, thiết kế khung nghiên cứu và dựng mã nguồn cho dự án
-              <strong class="text-navy-900">“La Bàn Ví Điện Tử”</strong>, đồng thời làm rõ các lỗi/hạn chế của AI mà nhóm đã chủ động kiểm soát và điều chỉnh.
+              Ghi chép có hệ thống quá trình nhóm sử dụng AI làm trợ lý phản biện, thiết kế khung nghiên cứu và dựng mã
+              nguồn cho dự án
+              <strong class="text-navy-900">“La Bàn Ví Điện Tử”</strong>, đồng thời làm rõ các lỗi/hạn chế của AI mà
+              nhóm đã chủ động kiểm soát và điều chỉnh.
             </p>
           </div>
 
@@ -277,257 +248,328 @@
                 <!-- Giai đoạn 1 -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
                       1
                     </span>
                   </td>
                   <td class="py-4 px-4">
                     <p class="font-bold text-navy-900">Phản biện ý tưởng &amp; Xác định vấn đề</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Nhờ AI phản biện các hướng đề tài ban đầu liên quan đến ví điện tử, cầm cố trực tuyến và công cụ tương tác kiểu “tử vi tài chính” cho người trẻ.
+                    Nhờ AI phản biện các hướng đề tài ban đầu liên quan đến ví điện tử, cầm cố trực tuyến và công cụ
+                    tương tác kiểu “tử vi tài chính” cho người trẻ.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Gợi ý phân tích tính phù hợp học thuật, chỉ ra sự khác biệt giữa dịch vụ thanh toán thông thường với tín dụng tiêu dùng/BNPL và đề xuất định dạng công cụ đánh giá khách quan.
+                    Gợi ý phân tích tính phù hợp học thuật, chỉ ra sự khác biệt giữa dịch vụ thanh toán thông thường với
+                    tín dụng tiêu dùng/BNPL và đề xuất định dạng công cụ đánh giá khách quan.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
                       Đã điều chỉnh
                     </span>
                     <p>
-                      Loại bỏ ý tưởng <strong>“cầm cố”</strong>; đổi khái niệm <strong>“tử vi tài chính”</strong> sang <strong>bài trắc nghiệm sức khỏe tài chính</strong>; tách bạch rõ giữa <strong>ví thường</strong> và <strong>ví trả sau</strong>.
+                      Loại bỏ ý tưởng <strong>“cầm cố”</strong>; đổi khái niệm <strong>“tử vi tài chính”</strong> sang
+                      <strong>bài trắc nghiệm sức khỏe tài chính</strong>; tách bạch rõ giữa <strong>ví thường</strong>
+                      và <strong>ví trả sau</strong>.
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Đảm bảo tính chuẩn mực học thuật, tránh yếu tố cảm tính/mê tín và phản ánh đúng bản chất rủi ro phí – lãi phạt nằm chủ yếu ở phân hệ ví trả sau.
+                    Đảm bảo tính chuẩn mực học thuật, tránh yếu tố cảm tính/mê tín và phản ánh đúng bản chất rủi ro phí
+                    – lãi phạt nằm chủ yếu ở phân hệ ví trả sau.
                   </td>
                 </tr>
 
                 <!-- Giai đoạn 2 -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
                       2
                     </span>
                   </td>
                   <td class="py-4 px-4">
                     <p class="font-bold text-navy-900">Hoàn thiện khung 3 phần vấn đề</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Xây dựng cấu trúc bài toán nghiên cứu rõ đối tượng mục tiêu, bối cảnh phát sinh chi phí và các nhóm bằng chứng cần thu thập.
+                    Xây dựng cấu trúc bài toán nghiên cứu rõ đối tượng mục tiêu, bối cảnh phát sinh chi phí và các nhóm
+                    bằng chứng cần thu thập.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Hỗ trợ phác thảo khung 3 phần vấn đề, đề xuất phân nhóm tình huống sử dụng ví và danh mục tiêu chí bằng chứng đối chiếu.
+                    Hỗ trợ phác thảo khung 3 phần vấn đề, đề xuất phân nhóm tình huống sử dụng ví và danh mục tiêu chí
+                    bằng chứng đối chiếu.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
                       Đã điều chỉnh
                     </span>
                     <p>
-                      Thu hẹp đối tượng còn <strong>người mới đi làm 22–25 tuổi, thu nhập 6–10 triệu/tháng</strong>; chốt gọn <strong>3 hoàn cảnh phát sinh vấn đề</strong> và <strong>3 nhóm bằng chứng</strong> cụ thể.
+                      Thu hẹp đối tượng còn <strong>người mới đi làm 22–25 tuổi, thu nhập 6–10 triệu/tháng</strong>;
+                      chốt gọn <strong>3 hoàn cảnh phát sinh vấn đề</strong> và <strong>3 nhóm bằng chứng</strong> cụ
+                      thể.
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Phạm vi ban đầu quá rộng và dàn trải; thu hẹp chân dung giúp lập luận sắc bén, gắn sát hoàn cảnh thiếu thẻ tín dụng và quỹ dự phòng mỏng của sinh viên mới ra trường.
+                    Phạm vi ban đầu quá rộng và dàn trải; thu hẹp chân dung giúp lập luận sắc bén, gắn sát hoàn cảnh
+                    thiếu thẻ tín dụng và quỹ dự phòng mỏng của sinh viên mới ra trường.
                   </td>
                 </tr>
 
                 <!-- Giai đoạn 3 -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
                       3
                     </span>
                   </td>
                   <td class="py-4 px-4">
                     <p class="font-bold text-navy-900">Thiết kế khung bảng so sánh biểu phí</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Thiết kế bảng đối chiếu biểu phí và điều kiện của 3 ví điện tử phổ biến: MoMo (Ví Trả Sau), ShopeePay (SPayLater), ZaloPay (Tài khoản Trả Sau).
+                    Thiết kế bảng đối chiếu biểu phí và điều kiện của 3 ví điện tử phổ biến: MoMo (Ví Trả Sau),
+                    ShopeePay (SPayLater), ZaloPay (Tài khoản Trả Sau).
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Đề xuất bộ 6 tiêu chí so sánh trọng yếu (đối tác cấp hạn mức, phí duy trì, phí chuyển đổi 3/6/12 tháng, phí/lãi chậm trả, ảnh hưởng CIC, hạn mức rút tiền miễn phí).
+                    Đề xuất bộ 6 tiêu chí so sánh trọng yếu (đối tác cấp hạn mức, phí duy trì, phí chuyển đổi 3/6/12
+                    tháng, phí/lãi chậm trả, ảnh hưởng CIC, hạn mức rút tiền miễn phí).
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-semibold">
                       Kiểm soát ảo giác AI
                     </span>
                     <p>
-                      <strong>Không dùng số liệu AI tự nhớ</strong>; giữ toàn bộ ô giá trị ở trạng thái trống (<em>[Chờ điền số liệu kiểm chứng]</em>) để nhóm tự kiểm chứng bằng <strong>ảnh chụp màn hình</strong>.
+                      <strong>Không dùng số liệu AI tự nhớ</strong>; giữ toàn bộ ô giá trị ở trạng thái trống (<em>[Chờ
+                        điền số liệu kiểm chứng]</em>) để nhóm tự kiểm chứng bằng <strong>ảnh chụp màn hình</strong>.
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Biểu phí ví điện tử thay đổi thường xuyên theo chính sách từng thời điểm; AI có nguy cơ đưa số liệu cũ hoặc suy đoán không chính xác.
+                    Biểu phí ví điện tử thay đổi thường xuyên theo chính sách từng thời điểm; AI có nguy cơ đưa số liệu
+                    cũ hoặc suy đoán không chính xác.
                   </td>
                 </tr>
 
                 <!-- Giai đoạn 4 -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
                       4
                     </span>
                   </td>
                   <td class="py-4 px-4">
                     <p class="font-bold text-navy-900">Xây dựng logic web &amp; Thang điểm 100</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Thiết kế mô hình chấm điểm rủi ro dễ hiểu cho người dùng phổ thông kèm công cụ trực quan hóa tác động của phí trả góp và trễ hạn.
+                    Thiết kế mô hình chấm điểm rủi ro dễ hiểu cho người dùng phổ thông kèm công cụ trực quan hóa tác
+                    động của phí trả góp và trễ hạn.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Xây dựng bộ 5 câu hỏi trắc nghiệm, công thức cộng điểm và kịch bản phản hồi cảnh báo/hành động theo mức độ rủi ro.
+                    Xây dựng bộ 5 câu hỏi trắc nghiệm, công thức cộng điểm và kịch bản phản hồi cảnh báo/hành động theo
+                    mức độ rủi ro.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
                       Đã chuẩn hóa
                     </span>
                     <p>
-                      Chốt cơ cấu <strong>trọng số 35%–40%–25%</strong> (Dòng tiền – Ví trả sau – Phí &amp; Nhận thức), phân 3 ngưỡng rõ ràng <strong>0–35 / 36–69 / 70–100</strong> và bổ sung <strong>Mini Calculator</strong> kéo thanh trượt.
+                      Chốt cơ cấu <strong>trọng số 35%–40%–25%</strong> (Dòng tiền – Ví trả sau – Phí &amp; Nhận thức),
+                      phân 3 ngưỡng rõ ràng <strong>0–35 / 36–69 / 70–100</strong> và bổ sung <strong>Mini
+                        Calculator</strong> kéo thanh trượt.
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Giúp điểm số phản ánh đúng yếu tố rủi ro lớn nhất (Ví trả sau chiếm 40%), đồng thời giúp người đọc tự trải nghiệm trực quan chi phí đội thêm khi lương về trễ.
+                    Giúp điểm số phản ánh đúng yếu tố rủi ro lớn nhất (Ví trả sau chiếm 40%), đồng thời giúp người đọc
+                    tự trải nghiệm trực quan chi phí đội thêm khi lương về trễ.
                   </td>
                 </tr>
 
                 <!-- Giai đoạn 5 -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
                       5
                     </span>
                   </td>
                   <td class="py-4 px-4">
                     <p class="font-bold text-navy-900">Thu thập &amp; Kiểm chứng nguồn dữ liệu</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Tổng hợp danh sách cổng thông tin chính thống của các ví điện tử và cơ quan quản lý tài chính – ngân hàng tại Việt Nam để kiểm chứng chéo.
+                    Tổng hợp danh sách cổng thông tin chính thống của các ví điện tử và cơ quan quản lý tài chính – ngân
+                    hàng tại Việt Nam để kiểm chứng chéo.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Liệt kê hệ thống 6 đơn vị công bố chính thức (NAPAS, MoMo, ShopeePay, ZaloPay, SBV, CIC) và cấu trúc bảng kiểm chứng nguồn có ngày truy cập.
+                    Liệt kê hệ thống 6 đơn vị công bố chính thức (NAPAS, MoMo, ShopeePay, ZaloPay, SBV, CIC) và cấu trúc
+                    bảng kiểm chứng nguồn có ngày truy cập.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-semibold">
                       Minh bạch giới hạn
                     </span>
                     <p>
-                      Do <strong>AI không mở link trực tiếp</strong> để đọc nội dung cập nhật thời gian thực nên ghi rõ trạng thái <strong>“Chưa mở trực tiếp”</strong> trong bảng và phân công <strong>nhóm tự xác minh</strong> từng nguồn.
+                      Do <strong>AI không mở link trực tiếp</strong> để đọc nội dung cập nhật thời gian thực nên ghi rõ
+                      trạng thái <strong>“Chưa mở trực tiếp”</strong> trong bảng và phân công <strong>nhóm tự xác
+                        minh</strong> từng nguồn.
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Tránh tuyệt đối tình trạng trích dẫn mù hoặc gán nhãn “đã kiểm chứng” khi chưa có con người truy cập và đối chiếu thực tế trên trang chủ của đơn vị phát hành.
+                    Tránh tuyệt đối tình trạng trích dẫn mù hoặc gán nhãn “đã kiểm chứng” khi chưa có con người truy cập
+                    và đối chiếu thực tế trên trang chủ của đơn vị phát hành.
                   </td>
                 </tr>
 
                 <!-- Giai đoạn 6 -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
                       6
                     </span>
                   </td>
                   <td class="py-4 px-4">
                     <p class="font-bold text-navy-900">Viết Prompt dựng web trên Antigravity IDE</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Chuyển hóa toàn bộ yêu cầu dự án thành bản đặc tả/prompt chi tiết để triển khai website tĩnh 4 trang chuẩn bị đưa lên tên miền <code>kthuxinhiu.name.vn</code>.
+                    Chuyển hóa toàn bộ yêu cầu dự án thành bản đặc tả/prompt chi tiết để triển khai website tĩnh 4 trang
+                    chuẩn bị đưa lên tên miền <code>kthuxinhiu.name.vn</code>.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Tạo cấu trúc thư mục 6 file rõ ràng, chia 4 bước xây dựng kiểm duyệt từng phần và sinh mã nguồn HTML, Tailwind CSS, Vanilla JS đồng bộ.
+                    Tạo cấu trúc thư mục 6 file rõ ràng, chia 4 bước xây dựng kiểm duyệt từng phần và sinh mã nguồn
+                    HTML, Tailwind CSS, Vanilla JS đồng bộ.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
                       Kiểm soát mã nguồn
                     </span>
                     <p>
-                      Ở bản dựng đầu tiên, nhóm tách riêng khối biến cấu hình ban đầu trong <code>script.js</code> để kiểm soát dữ liệu trước khi thay thế bằng biểu phí thực tế 2026 (<code>WALLET_FEE_CONFIGS</code>).
+                      Ở bản dựng đầu tiên, nhóm tách riêng khối biến cấu hình ban đầu trong <code>script.js</code> để
+                      kiểm soát dữ liệu trước khi thay thế bằng biểu phí thực tế 2026 (<code>WALLET_FEE_CONFIGS</code>).
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Giúp nhóm kiểm soát chặt dữ liệu thật trước khi công bố lên tên miền chính thức, dễ dàng cập nhật biểu phí sau kiểm chứng mà không cần sửa sâu logic ứng dụng.
+                    Giúp nhóm kiểm soát chặt dữ liệu thật trước khi công bố lên tên miền chính thức, dễ dàng cập nhật
+                    biểu phí sau kiểm chứng mà không cần sửa sâu logic ứng dụng.
                   </td>
                 </tr>
 
                 <!-- Giai đoạn 7 -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
                       7
                     </span>
                   </td>
                   <td class="py-4 px-4">
-                    <p class="font-bold text-navy-900">Hoàn thiện so sánh 3 ví, Game lá bài phân nhánh Sakura, cập nhật biểu phí thực tế 2026 &amp; Khảo sát nhanh trễ hạn</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    <p class="font-bold text-navy-900">Hoàn thiện so sánh 3 ví, Game lá bài phân nhánh Sakura, cập nhật
+                      biểu phí thực tế 2026 &amp; Khảo sát nhanh trễ hạn</p>
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Nâng cấp Mini Calculator so sánh trực tiếp 3 ví kèm đề xuất theo nhu cầu; dựng trang <code>khao-sat.html</code> (2 nhánh Ví Thường / Ví Trả Sau + hiệu ứng lật bài 3D); đối chiếu biểu phí thực tế 2026 đưa lên <code>du-an.html</code> và bổ sung Khảo sát nhanh trễ hạn dưới Phần 2.4.
+                    Nâng cấp Mini Calculator so sánh trực tiếp 3 ví kèm đề xuất theo nhu cầu; dựng trang
+                    <code>khao-sat.html</code> (2 nhánh Ví Thường / Ví Trả Sau + hiệu ứng lật bài 3D); đối chiếu biểu
+                    phí thực tế 2026 đưa lên <code>du-an.html</code> và bổ sung Khảo sát nhanh trễ hạn dưới Phần 2.4.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Cài đặt cấu trúc <code>WALLET_FEE_CONFIGS</code> tách riêng 3 ví, dựng giao diện thẻ bài Sakura, cập nhật bảng Phần 2.4 với số liệu đối chiếu 2026 (MoMo, ShopeePay, ZaloPay, Thông tư 31/2024/TT-NHNN) và biểu đồ 3 mốc trễ hạn.
+                    Cài đặt cấu trúc <code>WALLET_FEE_CONFIGS</code> tách riêng 3 ví, dựng giao diện thẻ bài Sakura, cập
+                    nhật bảng Phần 2.4 với số liệu đối chiếu 2026 (MoMo, ShopeePay, ZaloPay, Thông tư 31/2024/TT-NHNN)
+                    và biểu đồ 3 mốc trễ hạn.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-semibold">
                       Sửa lỗi thực tế từ AI
                     </span>
                     <p>
-                      Phát hiện &amp; sửa 2 lỗi: (1) Mức phí duy trì MoMo ban đầu AI giả định <strong>20.000đ/tháng</strong> sai lệch so với mức thực tế <strong>33.000đ/tháng</strong> từ 01/05/2026; (2) Lỗi trạng thái mặc định của Mini Calculator (nút 12 tháng sáng &amp; thanh trượt nhảy về 10 ngày khi tải lại trang).
+                      Phát hiện &amp; sửa 2 lỗi: (1) Mức phí duy trì MoMo ban đầu AI giả định
+                      <strong>20.000đ/tháng</strong> sai lệch so với mức thực tế <strong>33.000đ/tháng</strong> từ
+                      01/05/2026; (2) Lỗi trạng thái mặc định của Mini Calculator (nút 12 tháng sáng &amp; thanh trượt
+                      nhảy về 10 ngày khi tải lại trang).
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Bảo đảm toàn bộ số liệu trên web khớp biểu phí công bố 2026 và giao diện mô phỏng hiển thị đúng trạng thái mặc định ngay khi mở trang.
+                    Bảo đảm toàn bộ số liệu trên web khớp biểu phí công bố 2026 và giao diện mô phỏng hiển thị đúng
+                    trạng thái mặc định ngay khi mở trang.
                   </td>
                 </tr>
 
                 <!-- Giai đoạn 8 -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-50 text-navy-800 border border-navy-100 text-xs font-bold">
                       8
                     </span>
                   </td>
                   <td class="py-4 px-4">
-                    <p class="font-bold text-navy-900">Tự rà soát theo barem 10 điểm, khôi phục bộ tệp chuẩn từ GitHub, sửa lỗi tính phạt chồng phí &amp; đồng bộ giao diện</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    <p class="font-bold text-navy-900">Tự rà soát theo barem 10 điểm, khôi phục bộ tệp chuẩn từ GitHub,
+                      sửa lỗi tính phạt chồng phí &amp; đồng bộ giao diện</p>
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Kiểm tra chéo mã nguồn theo barem chấm bài 10 điểm, khôi phục nguyên bản 7 tệp từ kho công khai GitHub, sửa lỗi công thức trong <code>script.js</code>, đồng bộ số liệu 2026 sang <code>khao-sat.js</code>, điền cứng thông tin sinh viên và trỏ tên miền <code>kthuxinhiu.name.vn</code> trên iNET.
+                    Kiểm tra chéo mã nguồn theo barem chấm bài 10 điểm, khôi phục nguyên bản 7 tệp từ kho công khai
+                    GitHub, sửa lỗi công thức trong <code>script.js</code>, đồng bộ số liệu 2026 sang
+                    <code>khao-sat.js</code>, điền cứng thông tin sinh viên và trỏ tên miền
+                    <code>kthuxinhiu.name.vn</code> trên iNET.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Phát hiện các điểm mất điểm tiềm ẩn, tách <code>principalPerMonth</code> để không tính phạt chồng phí chuyển đổi, làm tròn <code>Math.round()</code> từng khoản trước khi cộng tổng, bổ sung checkbox điều kiện phí duy trì MoMo và đồng bộ toàn bộ 5 trang theo phong cách Thủ Lĩnh Thẻ Bài.
+                    Phát hiện các điểm mất điểm tiềm ẩn, tách <code>principalPerMonth</code> để không tính phạt chồng
+                    phí chuyển đổi, làm tròn <code>Math.round()</code> từng khoản trước khi cộng tổng, bổ sung checkbox
+                    điều kiện phí duy trì MoMo và đồng bộ toàn bộ 5 trang theo phong cách Thủ Lĩnh Thẻ Bài.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-semibold">
                       Khắc phục sự cố thật
                     </span>
                     <p>
-                      Sửa lỗi tính phạt chậm trả chồng lên phí chuyển đổi trong <code>script.js</code>; khi triển khai DNS trên iNET, AI gợi ý tắt nút “Bảo vệ” (OneShield) cho 4 bản ghi <code>@</code> nhưng iNET khóa không cho tắt → nhóm chủ động chuyển cấu hình sang bản ghi CNAME <code>www</code> (<code>www.kthuxinhiu.name.vn</code>).
+                      Sửa lỗi tính phạt chậm trả chồng lên phí chuyển đổi trong <code>script.js</code>; khi triển khai
+                      DNS trên iNET, AI gợi ý tắt nút “Bảo vệ” (OneShield) cho 4 bản ghi <code>@</code> nhưng iNET khóa
+                      không cho tắt → nhóm chủ động chuyển cấu hình sang bản ghi CNAME <code>www</code>
+                      (<code>www.kthuxinhiu.name.vn</code>).
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
                     <p>
-                      Đảm bảo tính chính xác tuyệt đối của công thức tài chính, vượt qua kiểm tra DNS để kích hoạt HTTPS thành công trên GitHub Pages và chốt bản nộp bài hoàn chỉnh.
+                      Đảm bảo tính chính xác tuyệt đối của công thức tài chính, vượt qua kiểm tra DNS để kích hoạt HTTPS
+                      thành công trên GitHub Pages và chốt bản nộp bài hoàn chỉnh.
                     </p>
                   </td>
                 </tr>
@@ -535,32 +577,45 @@
                 <!-- Vòng chốt cuối (v1.0) -->
                 <tr>
                   <td class="py-4 px-4 text-center font-bold text-navy-900">
-                    <span class="inline-flex items-center justify-center px-2 h-7 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                    <span
+                      class="inline-flex items-center justify-center px-2 h-7 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
                       v1.0
                     </span>
                   </td>
                   <td class="py-4 px-4">
-                    <p class="font-bold text-navy-900">Vòng chốt cuối (v1.0) — Hoàn thiện thực chứng, tiện ích lịch .ics &amp; chế độ Học thuật tối giản</p>
-                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-medium">
+                    <p class="font-bold text-navy-900">Vòng chốt cuối (v1.0) — Hoàn thiện thực chứng, tiện ích lịch .ics
+                      &amp; chế độ Học thuật tối giản</p>
+                    <span
+                      class="inline-block mt-1.5 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-medium">
                       18/12/2026
                     </span>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Điều chỉnh hướng bằng chứng Mục 1.2 sang <strong>Số liệu chính thống + Quan sát thực địa</strong> (không làm khảo sát xã hội học diện rộng), bổ sung tiện ích Canh ngày lương &amp; tải lịch <code>.ics</code>, công tắc giao diện <strong>Sakura ↔ Học thuật tối giản</strong>, sửa dính chữ Navbar và đóng gói <code>README.md</code> + thẻ SEO/OG.
+                    Điều chỉnh hướng bằng chứng Mục 1.2 sang <strong>Số liệu chính thống + Quan sát thực địa</strong>
+                    (không làm khảo sát xã hội học diện rộng), bổ sung tiện ích Canh ngày lương &amp; tải lịch
+                    <code>.ics</code>, công tắc giao diện <strong>Sakura ↔ Học thuật tối giản</strong>, sửa dính chữ
+                    Navbar và đóng gói <code>README.md</code> + thẻ SEO/OG.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Dựng khung chờ minh chứng thật (không bịa số liệu/ảnh), viết bộ sinh tệp lịch <code>.ics</code> chuẩn RFC 5545 chạy thuần trình duyệt trong <code>script.js</code>, thêm chế độ <code>data-theme="academic"</code> + <code>@media print</code> tập trung trong <code>style.css</code> và tạo <code>README.md</code> chuẩn nộp bài.
+                    Dựng khung chờ minh chứng thật (không bịa số liệu/ảnh), viết bộ sinh tệp lịch <code>.ics</code>
+                    chuẩn RFC 5545 chạy thuần trình duyệt trong <code>script.js</code>, thêm chế độ
+                    <code>data-theme="academic"</code> + <code>@media print</code> tập trung trong
+                    <code>style.css</code> và tạo <code>README.md</code> chuẩn nộp bài.
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    <span class="inline-block mb-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+                    <span
+                      class="inline-block mb-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
                       Kiểm soát chống bịa &amp; UI
                     </span>
                     <p>
-                      Chặn tuyệt đối việc gắn liên kết ảo khi thư mục <code>evidence/</code> chưa có tệp thật; khắc phục lỗi dính chữ giữa logo và menu khi thu hẹp cửa sổ trình duyệt dưới 1150px.
+                      Chặn tuyệt đối việc gắn liên kết ảo khi thư mục <code>evidence/</code> chưa có tệp thật; khắc phục
+                      lỗi dính chữ giữa logo và menu khi thu hẹp cửa sổ trình duyệt dưới 1150px.
                     </p>
                   </td>
                   <td class="py-4 px-4 leading-relaxed">
-                    Phục vụ đồng thời 2 nhóm người xem: người mới đi làm (giao diện Sakura sinh động + nhắc lịch <code>.ics</code> thực dụng) và giảng viên chấm bài (chế độ Học thuật tối giản, in PDF gọn sạch và cấu trúc kho GitHub minh bạch).
+                    Phục vụ đồng thời 2 nhóm người xem: người mới đi làm (giao diện Sakura sinh động + nhắc lịch
+                    <code>.ics</code> thực dụng) và giảng viên chấm bài (chế độ Học thuật tối giản, in PDF gọn sạch và
+                    cấu trúc kho GitHub minh bạch).
                   </td>
                 </tr>
               </tbody>
@@ -580,36 +635,47 @@
           </div>
           <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
             <div class="p-4 rounded-xl bg-white border border-slate-200">
-              <span class="inline-block px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-bold mb-2">
+              <span
+                class="inline-block px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-bold mb-2">
                 Lỗi thực tế #1 • Sai số liệu phí
               </span>
               <p class="leading-relaxed">
-                Ban đầu AI giả định phí duy trì Ví Trả Sau MoMo là <strong>20.000đ/tháng</strong> thay vì mức thực tế <strong>33.000đ/tháng</strong> áp dụng từ <strong>01/05/2026</strong>.
+                Ban đầu AI giả định phí duy trì Ví Trả Sau MoMo là <strong>20.000đ/tháng</strong> thay vì mức thực tế
+                <strong>33.000đ/tháng</strong> áp dụng từ <strong>01/05/2026</strong>.
               </p>
               <p class="mt-2 text-xs text-slate-600">
-                <strong>Cách phát hiện:</strong> Nhóm đối chiếu trực tiếp biểu phí công bố chính thức của MoMo trước khi đưa số liệu lên bảng Phần 2.4 và <code>script.js</code>.
+                <strong>Cách phát hiện:</strong> Nhóm đối chiếu trực tiếp biểu phí công bố chính thức của MoMo trước khi
+                đưa số liệu lên bảng Phần 2.4 và <code>script.js</code>.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200">
-              <span class="inline-block px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-bold mb-2">
+              <span
+                class="inline-block px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-bold mb-2">
                 Lỗi thực tế #2 • Lỗi UI &amp; công thức JS
               </span>
               <p class="leading-relaxed">
-                AI tạo ra lỗi trạng thái mặc định ở Mini Calculator (nút <strong>12 tháng</strong> sáng viền xanh &amp; thanh trượt ngày trễ nhảy về <strong>10 ngày</strong> khi tải lại trang) và lỗi tính phạt chậm trả <strong>chồng lên phí chuyển đổi</strong> trong <code>script.js</code>.
+                AI tạo ra lỗi trạng thái mặc định ở Mini Calculator (nút <strong>12 tháng</strong> sáng viền xanh &amp;
+                thanh trượt ngày trễ nhảy về <strong>10 ngày</strong> khi tải lại trang) và lỗi tính phạt chậm trả
+                <strong>chồng lên phí chuyển đổi</strong> trong <code>script.js</code>.
               </p>
               <p class="mt-2 text-xs text-slate-600">
-                <strong>Cách phát hiện:</strong> Nhóm tự mở trình duyệt chạy thử từng thanh trượt và đọc kiểm tra lại từng công thức tính trong <code>script.js</code> để yêu cầu tách riêng <code>principalPerMonth</code>.
+                <strong>Cách phát hiện:</strong> Nhóm tự mở trình duyệt chạy thử từng thanh trượt và đọc kiểm tra lại
+                từng công thức tính trong <code>script.js</code> để yêu cầu tách riêng <code>principalPerMonth</code>.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200">
-              <span class="inline-block px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-bold mb-2">
+              <span
+                class="inline-block px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 text-xs font-bold mb-2">
                 Lỗi thực tế #3 • Hướng dẫn DNS iNET
               </span>
               <p class="leading-relaxed">
-                Khi trỏ tên miền trên iNET, AI hướng dẫn tắt nút <strong>“Bảo vệ” (OneShield)</strong> cho 4 bản ghi <code>@</code> nhưng hệ thống iNET khóa không cho tắt.
+                Khi trỏ tên miền trên iNET, AI hướng dẫn tắt nút <strong>“Bảo vệ” (OneShield)</strong> cho 4 bản ghi
+                <code>@</code> nhưng hệ thống iNET khóa không cho tắt.
               </p>
               <p class="mt-2 text-xs text-slate-600">
-                <strong>Cách phát hiện &amp; xử lý:</strong> Phát hiện ngay khi thao tác thực tế trên giao diện iNET; nhóm chủ động chuyển sang cấu hình bản ghi CNAME <code>www</code> (<code>www.kthuxinhiu.name.vn</code>) để vượt DNS check và kích hoạt HTTPS thành công.
+                <strong>Cách phát hiện &amp; xử lý:</strong> Phát hiện ngay khi thao tác thực tế trên giao diện iNET;
+                nhóm chủ động chuyển sang cấu hình bản ghi CNAME <code>www</code> (<code>www.kthuxinhiu.name.vn</code>)
+                để vượt DNS check và kích hoạt HTTPS thành công.
               </p>
             </div>
           </div>
@@ -620,25 +686,30 @@
           <div class="sakura-frame rounded-2xl p-5">
             <h2 class="text-sm font-bold text-navy-900">1. AI hỗ trợ cấu trúc, người quyết định</h2>
             <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              AI giúp tăng tốc phản biện và tổ chức giao diện, nhưng mọi tiêu chí học thuật, rà soát lỗi công thức và xử lý triển khai DNS đều do nhóm chủ động kiểm soát.
+              AI giúp tăng tốc phản biện và tổ chức giao diện, nhưng mọi tiêu chí học thuật, rà soát lỗi công thức và xử
+              lý triển khai DNS đều do nhóm chủ động kiểm soát.
             </p>
           </div>
           <div class="sakura-frame rounded-2xl p-5">
             <h2 class="text-sm font-bold text-navy-900">2. Chỉ công bố số liệu đã đối chiếu 2026</h2>
             <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Toàn bộ cấu hình trong <code>WALLET_FEE_CONFIGS</code> (<code>script.js</code>), <code>khao-sat.js</code> và bảng Phần 2.4 (<code>du-an.html</code>) đã được đồng bộ theo biểu phí công bố 2026; các mục biến thiên theo hợp đồng app đều ghi chú rõ ràng.
+              Toàn bộ cấu hình trong <code>WALLET_FEE_CONFIGS</code> (<code>script.js</code>), <code>khao-sat.js</code>
+              và bảng Phần 2.4 (<code>du-an.html</code>) đã được đồng bộ theo biểu phí công bố 2026; các mục biến thiên
+              theo hợp đồng app đều ghi chú rõ ràng.
             </p>
           </div>
           <div class="sakura-frame rounded-2xl p-5">
             <h2 class="text-sm font-bold text-navy-900">3. Ghi nhận trung thực trạng thái</h2>
             <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Mọi nguồn đã đối chiếu và các bằng chứng ảnh chụp màn hình đều được tổ chức minh bạch tại trang Bảng kiểm chứng và Thư mục dữ liệu gốc.
+              Mọi nguồn đã đối chiếu và các bằng chứng ảnh chụp màn hình đều được tổ chức minh bạch tại trang Bảng kiểm
+              chứng và Thư mục dữ liệu gốc.
             </p>
           </div>
         </div>
 
         <!-- Thanh chuyển trang cuối mục -->
-        <div class="mt-8 sakura-frame rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div
+          class="mt-8 sakura-frame rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-base font-bold text-navy-900">
               Tiếp tục đối chiếu nguồn công bố chính thức
@@ -648,17 +719,13 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href="kiem-chung.html"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors"
-            >
+            <a href="kiem-chung.html"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-600 transition-colors">
               <span>Xem Bảng Kiểm chứng</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-            <a
-              href="du-an.html"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-navy-800 border border-navy-300 text-sm font-semibold hover:bg-navy-100 transition-colors"
-            >
+            <a href="du-an.html"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-navy-800 border border-navy-300 text-sm font-semibold hover:bg-navy-100 transition-colors">
               <span>Quay lại Trình bày Dự án</span>
             </a>
           </div>
@@ -693,4 +760,5 @@
   <!-- Dùng chung script.js để điều khiển menu trên điện thoại -->
   <script src="script.js"></script>
 </body>
+
 </html>
